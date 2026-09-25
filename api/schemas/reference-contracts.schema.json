@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lizard-isana.github.io/orb.js-docs/schemas/reference-contracts.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "package", "resultDescriptions", "groups"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "resultDescriptions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/localized" }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/group" }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "ja"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "ja": { "type": "string", "minLength": 1 }
+      }
+    },
+    "localizedOrString": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "$ref": "#/$defs/localized" }
+      ]
+    },
+    "selectorList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "anchor", "title", "selectors", "signature", "summary"],
+      "properties": {
+        "page": { "type": "string", "pattern": "^reference/" },
+        "anchor": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "title": { "$ref": "#/$defs/localized" },
+        "selectors": { "$ref": "#/$defs/selectorList" },
+        "resultSelectors": { "$ref": "#/$defs/selectorList" },
+        "signature": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "summary": { "$ref": "#/$defs/localized" },
+        "visibility": { "const": "non-public" },
+        "inputs": { "$ref": "#/$defs/localizedOrString" },
+        "returns": { "$ref": "#/$defs/localizedOrString" },
+        "defaults": { "$ref": "#/$defs/localizedOrString" },
+        "units": { "$ref": "#/$defs/localizedOrString" },
+        "frame": { "$ref": "#/$defs/localizedOrString" },
+        "time": { "$ref": "#/$defs/localizedOrString" },
+        "model": { "$ref": "#/$defs/localizedOrString" },
+        "corrections": { "$ref": "#/$defs/localizedOrString" },
+        "validity": { "$ref": "#/$defs/localizedOrString" },
+        "errors": { "$ref": "#/$defs/localizedOrString" },
+        "mutability": { "$ref": "#/$defs/localizedOrString" },
+        "aliases": { "$ref": "#/$defs/localizedOrString" },
+        "relationships": { "$ref": "#/$defs/localizedOrString" },
+        "since": { "$ref": "#/$defs/localizedOrString" },
+        "example": { "type": "string", "pattern": "^examples/3\\.1\\.1/.+\\.mjs$" }
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
 const SNAPSHOT = 'api/snapshots/3.1.1';
+const DOCUMENTATION_STATUSES = new Set(['indexed', 'planned', 'complete']);
 const inventory = JSON.parse(await fs.readFile(`${SNAPSHOT}/package-exports.generated.json`, 'utf8'));
 const contract = JSON.parse(await fs.readFile(`${SNAPSHOT}/public-api.json`, 'utf8'));
 
@@ -36,7 +37,7 @@ for (const [subpath, module] of observedModules) {
   checkClassification(rule, `module ${subpath}`);
   assert.equal(rule.includeExports, '*', `module ${subpath}: D0 requires all observed exports`);
   assert.ok(rule.namespace, `module ${subpath}: missing namespace`);
-  assert.ok(['indexed', 'planned'].includes(rule.documentation?.status), `module ${subpath}: missing documentation status`);
+  assert.ok(DOCUMENTATION_STATUSES.has(rule.documentation?.status), `module ${subpath}: missing documentation status`);
   assert.ok(rule.documentation?.page, `module ${subpath}: missing documentation page`);
   const names = new Set(module.exports.map((entry) => entry.name));
   for (const name of names) {
@@ -73,6 +74,7 @@ for (const [key, sourceClass] of relevantClasses) {
   checkClassification(group, `member group ${key}`);
   assert.equal(group.includeMethods, '*', `${key}: all observed methods must be classified`);
   assert.equal(group.includeProperties, '*', `${key}: all observed properties must be classified`);
+  assert.ok(DOCUMENTATION_STATUSES.has(group.documentation?.status), `${key}: missing documentation status`);
   assert.ok(group.documentation?.page, `${key}: missing documentation page`);
   for (const member of [...sourceClass.members, ...sourceClass.properties.map((name) => ({ name, kind: 'property' }))]) {
     const override = group.overrides?.[member.name] ?? {};
@@ -91,6 +93,7 @@ for (const member of contract.members) {
   checkClassification(member, `member ${member.id}`);
   assert.ok(!ids.has(member.id), `duplicate API id ${member.id}`);
   ids.add(member.id);
+  assert.ok(DOCUMENTATION_STATUSES.has(member.documentation?.status), `member ${member.id}: missing documentation status`);
   assert.ok(member.documentation?.page, `member ${member.id}: missing documentation page`);
 }
 

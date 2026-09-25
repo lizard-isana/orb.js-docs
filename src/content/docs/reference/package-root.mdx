@@ -10,14 +10,19 @@ apiEntries:
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
 Importing `@lizard-isana/orb` provides the compatible API surface. The same
-names are exposed as the `Orb` global by `dist/orb.js`. This D0 index records
-the published names and stable IDs; semantic entries will add signatures,
-units, models, errors, and result contracts during D2–D3.
+names are exposed as the `Orb` global by `dist/orb.js`. The contracts below
+separate supported APIs from observable implementation state and make legacy
+units, models, aliases, and result shapes explicit.
 
 `legacy` and `deprecated` are different states. Compatible APIs remain
 supported unless an entry is explicitly marked deprecated.
+
+<ApiContracts page="reference/package-root" />
+
+## Observable inventory
 
 <ApiInventory subpaths={['.']} />

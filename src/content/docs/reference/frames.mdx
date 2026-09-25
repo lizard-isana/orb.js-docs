@@ -12,10 +12,15 @@ apiEntries:
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
 Import from `@lizard-isana/orb/frames`. State transformations preserve explicit
 time, frame, and center metadata. Mathematical helpers and their short aliases
 are indexed together; aliases do not receive duplicate reference prose.
+
+<ApiContracts page="reference/frames" />
+
+## Observable inventory
 
 <ApiInventory subpaths={['./frames']} />

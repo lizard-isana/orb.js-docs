@@ -7,9 +7,14 @@ contentType: reference
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
 Import from `@lizard-isana/orb/sgp4`. TLE and OMM values are mean elements;
 propagated states use TEME and the SGP4 WGS-72 gravity constants.
+
+<ApiContracts page="reference/sgp4" />
+
+## Observable inventory
 
 <ApiInventory subpaths={['./sgp4']} />

@@ -1,0 +1,152 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import inventory from '../../api/snapshots/3.1.1/package-exports.generated.json';
+import classification from '../../api/snapshots/3.1.1/public-api.json';
+import contractData from '../../api/reference/3.1.1/contracts.json';
+import { resolveContractGroups } from '../lib/reference-contracts.mjs';
+
+interface Props {
+  page: string;
+}
+
+interface LocalizedText {
+  en: string;
+  ja: string;
+}
+
+interface ApiEntry {
+  id: string;
+  kind: string;
+  audience: string;
+  lifecycle: string;
+  reason: string | null;
+}
+
+interface ResultEntry {
+  id: string;
+  fields: string[];
+  reason: string;
+}
+
+interface ContractGroup {
+  page: string;
+  anchor: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  signature: string[];
+  visibility?: string;
+  example?: string;
+  api: ApiEntry[];
+  results: ResultEntry[];
+  [key: string]: unknown;
+}
+
+const { page } = Astro.props;
+const locale = Astro.currentLocale === 'ja' ? 'ja' : 'en';
+const groups = (resolveContractGroups(contractData, inventory, classification) as ContractGroup[])
+  .filter((group) => group.page === page);
+const resultDescriptions = contractData.resultDescriptions as Record<string, LocalizedText>;
+if (groups.length === 0) throw new Error(`No semantic API contracts for ${page}`);
+
+const exampleModules = import.meta.glob('../../examples/3.1.1/**/*.mjs', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+}) as Record<string, string>;
+
+const labels = locale === 'ja' ? {
+  ids: '対象API', results: '結果shape', signature: 'Signature', inputs: '入力',
+  returns: '戻り値', defaults: '既定値', units: '単位', frame: '座標系・中心',
+  time: '時刻', model: 'モデル', corrections: '補正・省略効果', validity: '有効範囲',
+  errors: 'エラー', mutability: '可変性', aliases: '別名', relationships: '関連',
+  since: '対象version', nonPublic: '公開APIではありません', fields: 'Field',
+  entries: 'リファレンス項目'
+} : {
+  ids: 'API IDs', results: 'Result shapes', signature: 'Signature', inputs: 'Inputs',
+  returns: 'Returns', defaults: 'Defaults', units: 'Units', frame: 'Frame and center',
+  time: 'Time', model: 'Model', corrections: 'Corrections and omitted effects', validity: 'Validity',
+  errors: 'Errors', mutability: 'Mutability', aliases: 'Aliases', relationships: 'Relationships',
+  since: 'Version', nonPublic: 'Not public API', fields: 'Fields',
+  entries: 'Reference entries'
+};
+
+const fields = [
+  ['inputs', labels.inputs], ['returns', labels.returns], ['defaults', labels.defaults],
+  ['units', labels.units], ['frame', labels.frame], ['time', labels.time],
+  ['model', labels.model], ['corrections', labels.corrections], ['validity', labels.validity],
+  ['errors', labels.errors], ['mutability', labels.mutability], ['aliases', labels.aliases],
+  ['relationships', labels.relationships], ['since', labels.since]
+] as const;
+
+function localized(value: unknown) {
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object' && locale in value) {
+    return (value as Record<string, string>)[locale];
+  }
+  return '';
+}
+
+function exampleSource(path: string | undefined) {
+  if (!path) return null;
+  return exampleModules[`../../${path}`] ?? null;
+}
+---
+
+<nav class="api-contract-index" aria-label={labels.entries}>
+  <strong>{labels.entries}</strong>
+  <ul>
+    {groups.map((group) => <li><a href={`#${group.anchor}`}>{localized(group.title)}</a></li>)}
+  </ul>
+</nav>
+
+{groups.map((group) => (
+  <section class="api-contract" aria-labelledby={group.anchor}>
+    <h2 id={group.anchor}>{localized(group.title)}</h2>
+    {group.visibility === 'non-public' && <p class="api-visibility"><strong>{labels.nonPublic}</strong></p>}
+    <p>{localized(group.summary)}</p>
+
+    <h3>{labels.signature}</h3>
+    <pre class="api-signature"><code>{group.signature.join('\n')}</code></pre>
+
+    <details class="api-id-details" open>
+      <summary>{labels.ids} ({group.api.length})</summary>
+      <ul class="api-id-list">
+        {group.api.map((entry) => (
+          <li id={entry.id}>
+            <a href={`#${encodeURIComponent(entry.id)}`} aria-label={`${entry.id} anchor`}>#</a>
+            <code>{entry.id}</code>
+            <span>{entry.kind}</span>
+            {entry.audience !== 'public' && <span>{entry.audience}</span>}
+            {entry.lifecycle !== 'stable' && <span>{entry.lifecycle}</span>}
+            {entry.reason && <small>{entry.reason}</small>}
+          </li>
+        ))}
+      </ul>
+    </details>
+
+    {group.results.length > 0 && (
+      <details class="api-id-details" open>
+        <summary>{labels.results} ({group.results.length})</summary>
+        {group.results.map((result) => (
+          <div class="result-shape" id={result.id}>
+            <a href={`#${encodeURIComponent(result.id)}`} aria-label={`${result.id} anchor`}>#</a>
+            <code>{result.id}</code>
+            <p>{localized(resultDescriptions[result.id])}</p>
+            <p><strong>{labels.fields}:</strong> <code>{result.fields.join(', ')}</code></p>
+          </div>
+        ))}
+      </details>
+    )}
+
+    <dl class="api-contract-fields">
+      {fields.map(([key, label]) => {
+        const value = localized(group[key]);
+        return value ? <><dt>{label}</dt><dd>{value}</dd></> : null;
+      })}
+    </dl>
+
+    {group.example && exampleSource(group.example) && (
+      <Code code={exampleSource(group.example)!} lang="js" title={group.example} />
+    )}
+  </section>
+))}

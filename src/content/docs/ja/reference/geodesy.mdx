@@ -7,9 +7,14 @@ contentType: reference
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
 `@lizard-isana/orb/geodesy`からimportします。角度はradian、距離はkmで、
 測地座標変換には公開されたWGS-84定数を使います。
+
+<ApiContracts page="reference/geodesy" />
+
+## 観測されたインベントリ
 
 <ApiInventory subpaths={['./geodesy']} />

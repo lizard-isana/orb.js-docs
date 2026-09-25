@@ -10,14 +10,19 @@ apiEntries:
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
 `@lizard-isana/orb` は互換 API を提供します。`dist/orb.js` を classic script
 として読み込んだ場合も、同じ名前が `Orb` グローバルに公開されます。
-この D0 一覧では、公開成果物で観測できる名前と安定 ID を記録します。
-シグネチャ・単位・モデル・例外・返り値の契約は D2–D3 で補います。
+以下では、サポート対象APIと外部から観測できる実装状態を分離し、従来APIの
+単位・モデル・別名・結果shapeを明示します。
 
 `legacy` と `deprecated` は別の状態です。明示的に deprecated とされない
 互換 API はサポート対象です。
+
+<ApiContracts page="reference/package-root" />
+
+## 観測されたインベントリ
 
 <ApiInventory subpaths={['.']} />

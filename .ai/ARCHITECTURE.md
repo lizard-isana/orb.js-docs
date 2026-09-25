@@ -103,6 +103,18 @@ api/snapshots/3.1.1/public-api.json
 api/snapshots/3.1.1/provenance.json
 ```
 
+D3 adds a reviewed, bilingual semantic layer without turning source JSDoc into
+site source:
+
+```text
+api/reference/3.1.1/contracts.json
+```
+
+The layer groups APIs that share one contract while resolving every export,
+member, and significant result shape to an exact stable HTML anchor. Generated
+inventory remains visible separately so observable runtime facts and reviewed
+meaning are not conflated.
+
 Generated facts include package export keys and targets, explicit subpath
 module exports, concrete wildcard modules, compatible root and UMD names, and
 package-visible escape hatches. Runtime/source review supplements module
@@ -131,9 +143,10 @@ frames.transform
 vsop87a.saturn.SATURN_FULL_COEF
 ```
 
-Locale pages refer to shared IDs using `apiEntries` metadata. Each public
-entry eventually maps to a page and anchor. Aliases point to canonical entries
-instead of duplicating prose.
+Locale pages may refer to shared IDs using `apiEntries` metadata. Reference
+pages render the shared semantic contract layer directly. Every public entry
+maps to a page and anchor; aliases point to canonical contracts instead of
+duplicating prose.
 
 ## Reference and example requirements
 
@@ -143,7 +156,7 @@ model, applied and omitted corrections, validity, errors, mutability, example,
 relationships, aliases, and version availability.
 
 Runnable examples live once under `examples/<version>/`, run in CI against the
-pinned package, and are imported into MDX as raw source. Inputs are fixed and
+pinned package, and are embedded from that same raw source. Inputs are fixed and
 network-independent. Expected floating-point results use meaningful tolerances
 and do not imply excess precision. Browser-only examples receive an explicit
 manual verification record until browser automation is justified.

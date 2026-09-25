@@ -5,6 +5,7 @@ import { contentEntries } from './content-files.mjs';
 const target = JSON.parse(await fs.readFile('api/targets/stable.json', 'utf8'));
 const inventory = JSON.parse(await fs.readFile('api/snapshots/3.1.1/package-exports.generated.json', 'utf8'));
 const contract = JSON.parse(await fs.readFile('api/snapshots/3.1.1/public-api.json', 'utf8'));
+const referenceContracts = JSON.parse(await fs.readFile('api/reference/3.1.1/contracts.json', 'utf8'));
 const sourceManifest = JSON.parse(await fs.readFile('sources/3.1.1/manifest.json', 'utf8'));
 const entries = await contentEntries();
 
@@ -24,6 +25,7 @@ for (const group of contract.memberGroups) {
   for (const property of sourceClass.properties) validApiIds.add(`${group.owner}#${property}`);
 }
 for (const member of contract.members) validApiIds.add(member.id);
+for (const shape of contract.resultShapes) validApiIds.add(shape.id);
 
 for (const entry of entries) {
   assert.ok(['stable', 'next'].includes(entry.data.target), `${entry.file}: invalid target`);
@@ -81,4 +83,16 @@ for (const module of contract.modules) {
   assert.ok(page.source.includes(`'${module.subpath}'`), `${page.file}: does not render ${module.subpath}`);
 }
 
-console.log(`Content contract checked: ${entries.length} files, ${requiredSlugs.length} stable routes per locale, ${validApiIds.size} valid API IDs, and ${validSourceSections.size} migrated source sections.`);
+const referencePages = new Set(referenceContracts.groups.map((group) => group.page));
+for (const pageSlug of referencePages) {
+  for (const locale of ['en', 'ja']) {
+    const page = entries.find((entry) => entry.locale === locale && entry.slug === pageSlug);
+    assert.ok(page, `${locale}: missing semantic reference page ${pageSlug}`);
+    assert.ok(
+      page.source.includes(`<ApiContracts page="${pageSlug}" />`),
+      `${page.file}: missing semantic contract renderer for ${pageSlug}`
+    );
+  }
+}
+
+console.log(`Content contract checked: ${entries.length} files, ${requiredSlugs.length} stable routes per locale, ${validApiIds.size} valid API/result IDs, ${referencePages.size} semantic reference pages, and ${validSourceSections.size} migrated source sections.`);

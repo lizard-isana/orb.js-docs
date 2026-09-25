@@ -10,11 +10,16 @@ apiEntries:
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
 完全版係数は、オプションの wildcard サブパスです。たとえば
 `@lizard-isana/orb/vsop87a/saturn` のように必要な天体だけを import し、
 互換 VSOP レジストリに登録します。既定の UMD バンドルには含まれません。
+
+<ApiContracts page="reference/vsop87a" />
+
+## 観測されたインベントリ
 
 <ApiInventory subpaths={[
   './vsop87a/mercury', './vsop87a/venus', './vsop87a/earth', './vsop87a/mars',

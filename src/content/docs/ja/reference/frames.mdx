@@ -12,10 +12,15 @@ apiEntries:
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
 `@lizard-isana/orb/frames` から import します。状態変換では、時刻・座標系・
 中心天体のメタデータを明示的に保ちます。数学補助関数と短縮 alias は同じ
 項目として扱い、alias 用に説明文を複製しません。
+
+<ApiContracts page="reference/frames" />
+
+## 観測されたインベントリ
 
 <ApiInventory subpaths={['./frames']} />

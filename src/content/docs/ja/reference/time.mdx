@@ -12,10 +12,15 @@ apiEntries:
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
 `@lizard-isana/orb/time` から import します。`AstroInstant` は TT の2部分
 ユリウス日を保持し、対応する UTC 時刻と明示的な UT1−UTC 差も保持します。
 UTC・UT1・TT を同一の時刻系として扱ってはいけません。
+
+<ApiContracts page="reference/time" />
+
+## 観測されたインベントリ
 
 <ApiInventory subpaths={['./time']} />

@@ -7,9 +7,14 @@ contentType: reference
 translationStatus: complete
 ---
 
+import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
 `@lizard-isana/orb/sgp4`からimportします。TLEとOMMの値は平均軌道要素です。
 伝播後の状態はTEME座標系とSGP4のWGS-72重力定数を使います。
+
+<ApiContracts page="reference/sgp4" />
+
+## 観測されたインベントリ
 
 <ApiInventory subpaths={['./sgp4']} />

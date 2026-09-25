@@ -4,7 +4,7 @@ Updated: 2026-09-25
 
 ## Current milestone
 
-D2 — Package-document migration (complete)
+D3 — Semantic API reference (complete)
 
 ## Established
 
@@ -114,10 +114,43 @@ before treating either warning as a project defect.
 - Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
   unchanged.
 
+## D3 checklist
+
+- [x] Add a schema-validated bilingual semantic contract layer for 3.1.1.
+- [x] Group related and aliased APIs without duplicating reference prose.
+- [x] Give every reviewed export, class member, and result shape one stable
+      anchor on its canonical reference page.
+- [x] Keep the seven exposed package-internal/private members visible and
+      explicitly outside the public API contract.
+- [x] Render the same semantic surface in English and Japanese, including
+      localized result-shape descriptions.
+- [x] Add tested examples for compatibility, frames, geodesy, Earth EPV00,
+      and vocabulary, and reuse the seven D2 examples where appropriate.
+- [x] Verify the generated reference anchors and example embeds in both
+      locales after the production build.
+
+## D3 verification
+
+- A clean `npm ci` followed by `npm run check` passes locally on Node 24.14.1
+  and npm 11.19.0.
+- The semantic layer contains 49 reviewed contract groups across 12 reference
+  pages. It covers 306 API IDs exactly once: 299 public and seven non-public.
+- All 20 significant result shapes have bilingual descriptions and exact
+  anchors in both locales.
+- Twelve deterministic examples execute against `@lizard-isana/orb@3.1.1`;
+  every reference page group embeds at least one tested example.
+- The generated HTML check verifies API, result-shape, group, and example
+  anchors across all 24 localized reference pages.
+- The production build still contains 89 HTML pages, and Pagefind still
+  indexes 44 English and 44 Japanese stable pages.
+- English and Japanese Frames reference pages were inspected in the local
+  production build at desktop width; contract navigation, signatures, IDs,
+  fields, examples, and localized prose render correctly.
+- Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
+  unchanged.
+
 ## Next
 
-Plan D3 around the 306 reviewed API identifiers. Define reference-entry
-templates and anchors, then complete signatures, defaults, input/output shapes,
-units, frames, centers, time scales, models, corrections, validity, errors,
-aliases, and example coverage without duplicating the D2 concept and guide
-prose.
+D4 remains unstarted. Audit the repository, history, workflows, and `.ai/`
+records for public release; then make the repository public, enable GitHub
+Pages, verify the deployed site, and only afterward add the orb.js link.

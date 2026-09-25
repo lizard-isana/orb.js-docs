@@ -7,6 +7,10 @@ interface Props {
 }
 
 const { subpaths } = Astro.props;
+const locale = Astro.currentLocale === 'ja' ? 'ja' : 'en';
+const labels = locale === 'ja'
+  ? { id: 'Stable ID', kind: 'runtime種別', alias: '別名の正本', members: 'member' }
+  : { id: 'Stable ID', kind: 'Runtime kind', alias: 'Alias of', members: 'members' };
 const modules = subpaths.map((subpath) => {
   const observed = inventory.modules.find((entry) => entry.subpath === subpath);
   const reviewed = contract.modules.find((entry) => entry.subpath === subpath);
@@ -43,9 +47,9 @@ const modules = subpaths.map((subpath) => {
     <table>
       <thead>
         <tr>
-          <th>Stable ID</th>
-          <th>Runtime kind</th>
-          <th>Alias of</th>
+          <th>{labels.id}</th>
+          <th>{labels.kind}</th>
+          <th>{labels.alias}</th>
         </tr>
       </thead>
       <tbody>
@@ -53,8 +57,8 @@ const modules = subpaths.map((subpath) => {
           const id = `${reviewed.namespace}.${entry.name}`;
           const alias = aliases[entry.name];
           return (
-            <tr id={id}>
-              <td><code>{id}</code></td>
+            <tr id={`inventory-${id}`}>
+              <td><a href={`#${encodeURIComponent(id)}`}><code>{id}</code></a></td>
               <td>{entry.type}</td>
               <td>{alias ? <code>{`${reviewed.namespace}.${alias}`}</code> : '—'}</td>
             </tr>
@@ -64,7 +68,7 @@ const modules = subpaths.map((subpath) => {
     </table>
     {memberGroups.map(({ group, members }) => (
       <section>
-        <h3>{group.owner} members</h3>
+        <h3>{group.owner} {labels.members}</h3>
         <table>
           <thead>
             <tr>
@@ -76,8 +80,8 @@ const modules = subpaths.map((subpath) => {
           </thead>
           <tbody>
             {members.map((member) => (
-              <tr id={member.id}>
-                <td><code>{member.id}</code></td>
+              <tr id={`inventory-${member.id}`}>
+                <td><a href={`#${encodeURIComponent(member.id)}`}><code>{member.id}</code></a></td>
                 <td>{member.kind}</td>
                 <td>{member.audience}</td>
                 <td>{member.lifecycle}</td>

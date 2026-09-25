@@ -16,13 +16,15 @@
     "check:inventory": "node tools/generate-api-inventory.mjs --check && node tools/check-api-coverage.mjs",
     "check:schema": "node tools/check-schemas.mjs",
     "check:content": "node tools/check-content-contract.mjs",
+    "check:reference": "node tools/check-reference-contracts.mjs",
+    "check:reference-html": "node tools/check-reference-html.mjs",
     "check:locales": "node tools/check-locales.mjs",
     "check:provenance": "node tools/check-provenance.mjs",
     "check:links": "node tools/check-links.mjs",
     "check:search": "node tools/check-search.mjs",
     "test:examples": "node tools/check-examples.mjs",
     "check:drafts": "node tools/check-drafts.mjs",
-    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:content && npm run check:locales && npm run test:examples && npm run build && npm run check:links && npm run check:search && npm run check:drafts"
+    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:content && npm run check:reference && npm run check:locales && npm run test:examples && npm run build && npm run check:reference-html && npm run check:links && npm run check:search && npm run check:drafts"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.4",
