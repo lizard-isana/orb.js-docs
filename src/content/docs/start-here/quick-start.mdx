@@ -1,0 +1,24 @@
+---
+title: Quick Start
+description: Create an explicit astronomical instant with the structured API.
+apiVersion: 3.1.1
+apiEntries:
+  - time.AstroInstant
+  - time.AstroInstant.fromISO
+  - time.AstroInstant#jd
+translationStatus: complete
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/time/astro-instant.mjs?raw';
+
+Install the exact version documented here:
+
+```sh
+npm install @lizard-isana/orb@3.1.1
+```
+
+Create an immutable instant from a fixed UTC timestamp. The `dut1` option is
+the UT1−UTC offset in seconds; pass the value required by your data source.
+
+<Code code={example} lang="js" title="examples/3.1.1/time/astro-instant.mjs" />

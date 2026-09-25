@@ -1,0 +1,254 @@
+{
+  "$schema": "../../schemas/public-api.schema.json",
+  "schemaVersion": 1,
+  "package": "@lizard-isana/orb@3.1.1",
+  "axes": {
+    "audience": ["public", "package-internal", "private"],
+    "exposure": ["documented-export", "compatibility-export", "wildcard-reachable", "unexported"],
+    "lifecycle": ["stable", "legacy", "deprecated", "experimental"]
+  },
+  "packageEntries": [
+    { "subpath": ".", "audience": "public", "exposure": "compatibility-export", "lifecycle": "stable", "reason": "Supported compatible package root and browser UMD surface." },
+    { "subpath": "./compatibility", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported environment compatibility checks." },
+    { "subpath": "./events", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured events API." },
+    { "subpath": "./frames", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured frames API." },
+    { "subpath": "./geodesy", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured geodesy API." },
+    { "subpath": "./kepler", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured Kepler API." },
+    { "subpath": "./models/earth-epv00", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported optional Earth EPV00 model." },
+    { "subpath": "./observer", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured observer API." },
+    { "subpath": "./sgp4", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured SGP4 API." },
+    { "subpath": "./time", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported structured time API." },
+    { "subpath": "./vocab", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported controlled vocabulary API." },
+    { "subpath": "./vsop87a/*.js", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported optional full VSOP87A coefficient modules with explicit extension." },
+    { "subpath": "./vsop87a/*", "audience": "public", "exposure": "documented-export", "lifecycle": "stable", "reason": "Supported optional full VSOP87A coefficient modules." },
+    { "subpath": "./dist/*", "audience": "package-internal", "exposure": "wildcard-reachable", "lifecycle": "legacy", "reason": "Observable distribution escape hatch retained for compatibility; not a general source-level API." },
+    { "subpath": "./src/*", "audience": "package-internal", "exposure": "wildcard-reachable", "lifecycle": "legacy", "reason": "Observable source escape hatch retained for compatibility; prefer named structured subpaths." },
+    { "subpath": "./package.json", "audience": "package-internal", "exposure": "wildcard-reachable", "lifecycle": "stable", "reason": "Package metadata is reachable for tooling but is not an astronomical API." }
+  ],
+  "modules": [
+    {
+      "subpath": ".",
+      "namespace": "root",
+      "includeExports": "*",
+      "audience": "public",
+      "exposure": "compatibility-export",
+      "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/package-root" },
+      "aliases": { "Const": "Constant", "Planet": "VSOP" }
+    },
+    {
+      "subpath": "./compatibility",
+      "namespace": "compatibility",
+      "includeExports": "*",
+      "audience": "public",
+      "exposure": "documented-export",
+      "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/compatibility" }
+    },
+    {
+      "subpath": "./events",
+      "namespace": "events",
+      "includeExports": "*",
+      "audience": "public",
+      "exposure": "documented-export",
+      "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/events" },
+      "aliases": { "elongation": "lunarElongation", "lunarAge": "moonAge", "moonPhases": "principalPhases", "passes": "satellitePasses", "riseSet": "riseSetTransit" }
+    },
+    {
+      "subpath": "./frames",
+      "namespace": "frames",
+      "includeExports": "*",
+      "audience": "public",
+      "exposure": "documented-export",
+      "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/frames" },
+      "aliases": {
+        "identityMatrix": "matIdentity", "matMul": "multiplyMatrices", "matRotX": "rotationX", "matRotY": "rotationY", "matRotZ": "rotationZ",
+        "matTVec": "transposeMatrixVector", "matVec": "matrixVector", "meanObliquity": "meanObliquity2006", "nutation": "nutation2000B",
+        "nutationMatrix": "nutationMatrix2000B", "precessionAngles": "precessionAngles2006", "precessionMatrix": "precessionMatrix2006",
+        "rotateX": "rotx", "rotateY": "roty", "rotateZ": "rotz", "sub": "subtract"
+      }
+    },
+    {
+      "subpath": "./geodesy", "namespace": "geodesy", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/geodesy" }
+    },
+    {
+      "subpath": "./kepler", "namespace": "kepler", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/kepler" }
+    },
+    {
+      "subpath": "./models/earth-epv00", "namespace": "models.earth-epv00", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/earth-epv00" },
+      "aliases": { "earth": "earthEpv00", "sun": "sunEpv00" }
+    },
+    {
+      "subpath": "./observer", "namespace": "observer", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/observer" },
+      "aliases": { "apparentGeocentric": "geocentricState", "atmosphericRefraction": "refraction", "createObserver": "observer" }
+    },
+    {
+      "subpath": "./sgp4", "namespace": "sgp4", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/sgp4" },
+      "aliases": { "createSatellite": "satellite" }
+    },
+    {
+      "subpath": "./time", "namespace": "time", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/time" }
+    },
+    {
+      "subpath": "./vocab", "namespace": "vocab", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "planned", "page": "reference/vocab" }
+    },
+    {
+      "subpath": "./vsop87a/earth", "namespace": "vsop87a.earth", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "EARTH_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/jupiter", "namespace": "vsop87a.jupiter", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "JUPITER_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/mars", "namespace": "vsop87a.mars", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "MARS_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/mercury", "namespace": "vsop87a.mercury", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "MERCURY_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/neptune", "namespace": "vsop87a.neptune", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "NEPTUNE_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/saturn", "namespace": "vsop87a.saturn", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "SATURN_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/uranus", "namespace": "vsop87a.uranus", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "URANUS_FULL_COEF" }
+    },
+    {
+      "subpath": "./vsop87a/venus", "namespace": "vsop87a.venus", "includeExports": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/vsop87a" }, "aliases": { "default": "VENUS_FULL_COEF" }
+    }
+  ],
+  "memberGroups": [
+    {
+      "owner": "time.AstroInstant", "sourceClass": "AstroInstant", "source": "src/time/astro-instant.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "documented-export", "lifecycle": "stable",
+      "documentation": { "status": "indexed", "page": "reference/time" }
+    },
+    {
+      "owner": "root.Earth", "sourceClass": "Earth", "source": "src/orb-earth.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" },
+      "overrides": {
+        "vsop_options": { "audience": "package-internal", "reason": "Constructor bookkeeping, observable but not a supported input contract." },
+        "vsop_target": { "audience": "package-internal", "reason": "Resolved coefficient storage, observable but not a supported user contract." }
+      }
+    },
+    {
+      "owner": "root.Kepler", "sourceClass": "Kepler", "source": "src/orb-kepler.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" }
+    },
+    {
+      "owner": "root.Luna", "sourceClass": "Luna", "source": "src/orb-luna.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" }
+    },
+    {
+      "owner": "root.Observation", "sourceClass": "Observation", "source": "src/orb-observation.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" }
+    },
+    {
+      "owner": "root.Observer", "sourceClass": "Observer", "source": "src/orb-observation.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" }
+    },
+    {
+      "owner": "root.SGP4", "sourceClass": "SGP4", "source": "src/orb-sgp4.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" },
+      "overrides": {
+        "_record": { "audience": "private", "reason": "Underscored parsed-record implementation state." },
+        "SetSGP4": { "audience": "package-internal", "reason": "Initialization seam exposed by the compatible object shape." },
+        "sgp4": { "audience": "package-internal", "reason": "Underlying propagation object retained as implementation state." }
+      }
+    },
+    {
+      "owner": "root.Sun", "sourceClass": "Sun", "source": "src/orb-sun.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" }
+    },
+    {
+      "owner": "root.Time", "sourceClass": "Time", "source": "src/orb-time.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" },
+      "overrides": {
+        "gmst": { "lifecycle": "deprecated", "reason": "Historical name returns apparent sidereal time; use gast or gmst82 explicitly." }
+      }
+    },
+    {
+      "owner": "root.VSOP", "sourceClass": "VSOP", "source": "src/orb-planet.js",
+      "includeMethods": "*", "includeProperties": "*",
+      "audience": "public", "exposure": "compatibility-export", "lifecycle": "legacy",
+      "documentation": { "status": "indexed", "page": "reference/package-root" },
+      "overrides": {
+        "vsop_options": { "audience": "package-internal", "reason": "Constructor bookkeeping, observable but not a supported input contract." },
+        "vsop_target": { "audience": "package-internal", "reason": "Resolved coefficient storage, observable but not a supported user contract." }
+      }
+    }
+  ],
+  "members": [
+  ],
+  "resultShapes": [
+    { "id": "frames.StateVector", "producer": "frames.makeState", "fields": ["t", "frame", "center", "r", "v"], "reason": "Shared structured state passed through frame transformations." },
+    { "id": "frames.HorizontalState", "producer": "frames.toHorizontal", "fields": ["t", "frame", "center", "azimuth", "elevation", "range"], "reason": "Structured horizontal result with explicit frame and center." },
+    { "id": "geodesy.GeodeticCoordinates", "producer": "geodesy.ecefToGeodetic", "fields": ["latitude", "longitude", "height"], "reason": "WGS-84 geodetic result shared by observer and satellite APIs." },
+    { "id": "geodesy.HorizontalCoordinates", "producer": "geodesy.enuToHorizontal", "fields": ["azimuth", "elevation", "range"], "reason": "Horizontal radians-and-kilometers result from an ENU vector." },
+    { "id": "kepler.CartesianState", "producer": "kepler.elementsToState", "fields": ["r", "v"], "reason": "Position and velocity pair returned by structured Kepler conversion and propagation." },
+    { "id": "kepler.ClassicalElements", "producer": "kepler.stateToElements", "fields": ["semiMajorAxis", "semiLatusRectum", "eccentricity", "inclination", "raan", "argumentOfPeriapsis", "trueAnomaly", "period"], "reason": "Canonical classical-element result including singular-case conventions." },
+    { "id": "models.EpvBody", "producer": "models.earth-epv00.earthEpv00", "fields": ["name", "state", "provenance"], "reason": "Body-model interface shared by Earth and Sun EPV00 exports." },
+    { "id": "models.Provenance", "producer": "models.earth-epv00.EPV00_PROVENANCE", "fields": ["source", "model", "validity", "accuracy"], "reason": "Model identity, range, and accuracy metadata consumed by observer results." },
+    { "id": "observer.ObserverSite", "producer": "observer.createObserver", "fields": ["latitude", "longitude", "height", "ecef", "observe"], "reason": "Factory-returned observing site interface." },
+    { "id": "observer.ObservationResult", "producer": "observer.ObserverSite#observe", "fields": ["azimuth", "elevation", "rightAscension", "declination", "range", "geocentricDistance", "refraction", "meta?"], "reason": "Primary structured observer result; metadata is option-dependent." },
+    { "id": "sgp4.SatelliteBody", "producer": "sgp4.createSatellite", "fields": ["name", "elements", "tle", "omm", "satrec", "orbitalPeriod", "apogee", "perigee", "provenance", "state", "geodetic"], "reason": "Factory-returned SGP4 body interface, including observable satrec compatibility state." },
+    { "id": "sgp4.GeodeticState", "producer": "sgp4.SatelliteBody#geodetic", "fields": ["t", "frame", "center", "latitude", "longitude", "height", "velocity"], "reason": "Structured WGS-84 satellite location result." },
+    { "id": "sgp4.MeanElements", "producer": "sgp4.parseTle", "fields": ["sourceFormat", "name", "line1", "line2", "catalogNumber", "classification", "internationalDesignator", "epoch", "epochUnixMs", "meanMotionDot", "meanMotionDdot", "bstar", "inclination", "rightAscension", "eccentricity", "argumentOfPerigee", "meanAnomaly", "meanMotion", "checksums", "elementType", "bstarType", "gravityModel"], "reason": "Normalized TLE/OMM mean-element contract used to initialize SGP4." },
+    { "id": "events.Crossing", "producer": "events.findCrossings", "fields": ["instant", "value", "direction"], "reason": "Bounded root-crossing search result." },
+    { "id": "events.Maximum", "producer": "events.findMaximum", "fields": ["instant", "value", "evaluations"], "reason": "Bounded maximum-search result with evaluation accounting." },
+    { "id": "events.RiseSetTransitEvent", "producer": "events.riseSetTransit", "fields": ["type", "instant", "azimuth", "elevation", "threshold", "residual", "elevationType", "limb"], "reason": "Rise, set, or transit event returned in chronological arrays." },
+    { "id": "events.SatellitePass", "producer": "events.satellitePasses", "fields": ["rise", "culmination", "set", "minimumElevation", "riseResidual", "setResidual", "elevationType", "clipped", "opticalVisibility", "sunlight"], "reason": "Satellite pass interval and its sampled boundary and culmination points." },
+    { "id": "events.PrincipalPhase", "producer": "events.principalPhases", "fields": ["phase", "instant", "elongation", "targetElongation", "residual", "definition", "corrections"], "reason": "Geocentric lunar phase event with explicit definition and corrections." },
+    { "id": "root.Constants", "producer": "root.Constant", "fields": ["PI", "RAD", "AU", "RE", "LD", "LY", "PC", "G", "GM", "Earth", "Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Planets"], "reason": "Long-standing compatible constant table; Const is an alias." },
+    { "id": "root.HorizontalCoordinates", "producer": "root.Observation#azel", "fields": ["azimuth", "elevation", "distance", "atmospheric_refraction", "date", "coordinate_keywords", "unit_keywords"], "reason": "Significant compatible result shape consumed by existing applications." }
+  ]
+}

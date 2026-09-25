@@ -1,0 +1,21 @@
+---
+title: Full VSOP87A Modules
+description: Optional per-planet full VSOP87A coefficient modules.
+apiVersion: 3.1.1
+apiEntries:
+  - vsop87a.earth.EARTH_FULL_COEF
+  - vsop87a.saturn.SATURN_FULL_COEF
+translationStatus: complete
+---
+
+import ApiInventory from '../../../components/ApiInventory.astro';
+
+Full coefficient modules are optional wildcard subpaths. Import only the body
+needed by an application, for example `@lizard-isana/orb/vsop87a/saturn`, and
+register it with the compatible VSOP registry. They are intentionally absent
+from the default UMD bundle.
+
+<ApiInventory subpaths={[
+  './vsop87a/mercury', './vsop87a/venus', './vsop87a/earth', './vsop87a/mars',
+  './vsop87a/jupiter', './vsop87a/saturn', './vsop87a/uranus', './vsop87a/neptune'
+]} />

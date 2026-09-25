@@ -1,0 +1,2616 @@
+{
+  "$schema": "../../schemas/package-exports.schema.json",
+  "schemaVersion": 1,
+  "package": {
+    "name": "@lizard-isana/orb",
+    "version": "3.1.1"
+  },
+  "packageEntries": [
+    {
+      "subpath": ".",
+      "target": {
+        "import": "./dist/orb.esm.mjs",
+        "default": "./dist/orb.js"
+      }
+    },
+    {
+      "subpath": "./compatibility",
+      "target": {
+        "import": "./src/compatibility/index.js",
+        "default": "./dist/orb-compat.js"
+      }
+    },
+    {
+      "subpath": "./dist/*",
+      "target": "./dist/*"
+    },
+    {
+      "subpath": "./events",
+      "target": {
+        "import": "./src/events/index.js"
+      }
+    },
+    {
+      "subpath": "./frames",
+      "target": {
+        "import": "./src/frames/index.js"
+      }
+    },
+    {
+      "subpath": "./geodesy",
+      "target": {
+        "import": "./src/geodesy/index.js"
+      }
+    },
+    {
+      "subpath": "./kepler",
+      "target": {
+        "import": "./src/kepler/index.js"
+      }
+    },
+    {
+      "subpath": "./models/earth-epv00",
+      "target": {
+        "import": "./src/models/earth-epv00/index.js"
+      }
+    },
+    {
+      "subpath": "./observer",
+      "target": {
+        "import": "./src/observer/index.js"
+      }
+    },
+    {
+      "subpath": "./package.json",
+      "target": "./package.json"
+    },
+    {
+      "subpath": "./sgp4",
+      "target": {
+        "import": "./src/sgp4/index.js"
+      }
+    },
+    {
+      "subpath": "./src/*",
+      "target": "./src/*"
+    },
+    {
+      "subpath": "./time",
+      "target": {
+        "import": "./src/time/index.js"
+      }
+    },
+    {
+      "subpath": "./vocab",
+      "target": {
+        "import": "./src/vocab/index.js"
+      }
+    },
+    {
+      "subpath": "./vsop87a/*",
+      "target": "./src/vsop87a/*.js"
+    },
+    {
+      "subpath": "./vsop87a/*.js",
+      "target": "./src/vsop87a/*.js"
+    }
+  ],
+  "modules": [
+    {
+      "subpath": ".",
+      "specifier": "@lizard-isana/orb",
+      "category": "compatible-root",
+      "exports": [
+        {
+          "name": "BROWSER_BASELINE",
+          "type": "string"
+        },
+        {
+          "name": "Cartesian",
+          "type": "function",
+          "functionName": "Cartesian",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "CartesianToKeplerian",
+          "type": "function",
+          "functionName": "CartesianToKeplerian",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Const",
+          "type": "object",
+          "properties": [
+            "AU",
+            "Earth",
+            "G",
+            "GM",
+            "Jupiter",
+            "LD",
+            "LY",
+            "Mars",
+            "Mercury",
+            "Moon",
+            "Neptune",
+            "PC",
+            "PI",
+            "Planets",
+            "RAD",
+            "RE",
+            "Saturn",
+            "Sun",
+            "Uranus",
+            "Venus"
+          ]
+        },
+        {
+          "name": "Constant",
+          "type": "object",
+          "properties": [
+            "AU",
+            "Earth",
+            "G",
+            "GM",
+            "Jupiter",
+            "LD",
+            "LY",
+            "Mars",
+            "Mercury",
+            "Moon",
+            "Neptune",
+            "PC",
+            "PI",
+            "Planets",
+            "RAD",
+            "RE",
+            "Saturn",
+            "Sun",
+            "Uranus",
+            "Venus"
+          ]
+        },
+        {
+          "name": "ConvertRectangularPlane",
+          "type": "function",
+          "functionName": "ConvertRectangularPlane",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Earth",
+          "type": "function",
+          "functionName": "Earth",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "EclipticJ2000ToDate",
+          "type": "function",
+          "functionName": "EclipticJ2000ToDate",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "EclipticToEquatorial",
+          "type": "function",
+          "functionName": "EclipticToEquatorial",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "EclipticToEquatorialJ2000",
+          "type": "function",
+          "functionName": "EclipticToEquatorialJ2000",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "EclipticToEquatorialOfDate",
+          "type": "function",
+          "functionName": "EclipticToEquatorialOfDate",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "EquatorialToEcliptic",
+          "type": "function",
+          "functionName": "EquatorialToEcliptic",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "J2000Epoch",
+          "type": "object",
+          "properties": []
+        },
+        {
+          "name": "Jupiter",
+          "type": "function",
+          "functionName": "Jupiter",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Kepler",
+          "type": "function",
+          "functionName": "Kepler",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "KeplerianToCartesian",
+          "type": "function",
+          "functionName": "KeplerianToCartesian",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Luna",
+          "type": "function",
+          "functionName": "Luna",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Mars",
+          "type": "function",
+          "functionName": "Mars",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "MeanObliquity",
+          "type": "function",
+          "functionName": "MeanObliquity",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Mercury",
+          "type": "function",
+          "functionName": "Mercury",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Moon",
+          "type": "function",
+          "functionName": "Moon",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Neptune",
+          "type": "function",
+          "functionName": "Neptune",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Nutation",
+          "type": "function",
+          "functionName": "Nutation",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Obliquity",
+          "type": "function",
+          "functionName": "Obliquity",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Observation",
+          "type": "function",
+          "functionName": "Observation",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Observer",
+          "type": "function",
+          "functionName": "Observer",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "ParseCatalogNumber",
+          "type": "function",
+          "functionName": "parseCatalogNumber",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Planet",
+          "type": "function",
+          "functionName": "VSOP",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Precession",
+          "type": "function",
+          "functionName": "Precession",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "RadecToXYZ",
+          "type": "function",
+          "functionName": "RadecToXYZ",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "RoundAngle",
+          "type": "function",
+          "functionName": "RoundAngle",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "SGP4",
+          "type": "function",
+          "functionName": "SGP4",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Satellite",
+          "type": "function",
+          "functionName": "Satellite",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Saturn",
+          "type": "function",
+          "functionName": "Saturn",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Sun",
+          "type": "function",
+          "functionName": "Sun",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Time",
+          "type": "function",
+          "functionName": "Time",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Uranus",
+          "type": "function",
+          "functionName": "Uranus",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "VSOP",
+          "type": "function",
+          "functionName": "VSOP",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "Venus",
+          "type": "function",
+          "functionName": "Venus",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "XYZtoRadec",
+          "type": "function",
+          "functionName": "XYZtoRadec",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "XYZtoRadecOfDate",
+          "type": "function",
+          "functionName": "XYZtoRadecOfDate",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "ZeroFill",
+          "type": "function",
+          "functionName": "ZeroFill",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "checkCompatibility",
+          "type": "function",
+          "functionName": "checkCompatibility",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "hasVSOP87A",
+          "type": "function",
+          "functionName": "hasVSOP87A",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "normalizeVSOP87ABody",
+          "type": "function",
+          "functionName": "normalizeVSOP87ABody",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "registerVSOP87A",
+          "type": "function",
+          "functionName": "registerVSOP87A",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "resolveVSOP87ACoefficients",
+          "type": "function",
+          "functionName": "resolveVSOP87ACoefficients",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "unregisterVSOP87A",
+          "type": "function",
+          "functionName": "unregisterVSOP87A",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./compatibility",
+      "specifier": "@lizard-isana/orb/compatibility",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "BROWSER_BASELINE",
+          "type": "string"
+        },
+        {
+          "name": "checkCompatibility",
+          "type": "function",
+          "functionName": "checkCompatibility",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./events",
+      "specifier": "@lizard-isana/orb/events",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "HORIZON_CONSTANTS",
+          "type": "object",
+          "properties": [
+            "geometricCenter",
+            "meanLunarSemidiameter",
+            "meanSolarSemidiameter",
+            "standardHorizonRefraction",
+            "standardMoonCenter",
+            "standardPointSourceCenter",
+            "standardSunCenter"
+          ]
+        },
+        {
+          "name": "SEARCH_LIMITS",
+          "type": "object",
+          "properties": [
+            "maximumEvaluations",
+            "maximumIterations",
+            "maximumStepSeconds",
+            "maximumToleranceSeconds",
+            "minimumStepSeconds",
+            "minimumToleranceSeconds"
+          ]
+        },
+        {
+          "name": "elongation",
+          "type": "function",
+          "functionName": "lunarElongation",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "findCrossings",
+          "type": "function",
+          "functionName": "findCrossings",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "findLocalMaxima",
+          "type": "function",
+          "functionName": "findLocalMaxima",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "findMaximum",
+          "type": "function",
+          "functionName": "findMaximum",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "lunarAge",
+          "type": "function",
+          "functionName": "lunarAge",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "lunarElongation",
+          "type": "function",
+          "functionName": "lunarElongation",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "moonAge",
+          "type": "function",
+          "functionName": "lunarAge",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "moonPhases",
+          "type": "function",
+          "functionName": "principalPhases",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "parseSearchOptions",
+          "type": "function",
+          "functionName": "parseSearchOptions",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "passes",
+          "type": "function",
+          "functionName": "satellitePasses",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "principalPhases",
+          "type": "function",
+          "functionName": "principalPhases",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "riseSet",
+          "type": "function",
+          "functionName": "riseSetTransit",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "riseSetTransit",
+          "type": "function",
+          "functionName": "riseSetTransit",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "satellitePasses",
+          "type": "function",
+          "functionName": "satellitePasses",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./frames",
+      "specifier": "@lizard-isana/orb/frames",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "ARCSEC",
+          "type": "number"
+        },
+        {
+          "name": "DEG",
+          "type": "number"
+        },
+        {
+          "name": "GRAPH_FRAMES",
+          "type": "array"
+        },
+        {
+          "name": "HOUR",
+          "type": "number"
+        },
+        {
+          "name": "TWO_PI",
+          "type": "number"
+        },
+        {
+          "name": "adaptLegacyBody",
+          "type": "function",
+          "functionName": "adaptLegacyBody",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "adaptLegacyKepler",
+          "type": "function",
+          "functionName": "adaptLegacyKepler",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "adaptLegacyMoon",
+          "type": "function",
+          "functionName": "adaptLegacyMoon",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "adaptLegacyPlanet",
+          "type": "function",
+          "functionName": "adaptLegacyPlanet",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "adaptLegacySatellite",
+          "type": "function",
+          "functionName": "adaptLegacySatellite",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "adaptLegacySun",
+          "type": "function",
+          "functionName": "adaptLegacySun",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "add",
+          "type": "function",
+          "functionName": "add",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "cross",
+          "type": "function",
+          "functionName": "cross",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "degrees",
+          "type": "function",
+          "functionName": "degrees",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "dot",
+          "type": "function",
+          "functionName": "dot",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "fromHorizontal",
+          "type": "function",
+          "functionName": "fromHorizontal",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "gast",
+          "type": "function",
+          "functionName": "gast",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "gmst82",
+          "type": "function",
+          "functionName": "gmst82",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "identityMatrix",
+          "type": "function",
+          "functionName": "identityMatrix",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "makeState",
+          "type": "function",
+          "functionName": "makeState",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matIdentity",
+          "type": "function",
+          "functionName": "identityMatrix",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matMul",
+          "type": "function",
+          "functionName": "multiplyMatrices",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matRotX",
+          "type": "function",
+          "functionName": "rotationX",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matRotY",
+          "type": "function",
+          "functionName": "rotationY",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matRotZ",
+          "type": "function",
+          "functionName": "rotationZ",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matTVec",
+          "type": "function",
+          "functionName": "transposeMatrixVector",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matVec",
+          "type": "function",
+          "functionName": "matrixVector",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "matrixVector",
+          "type": "function",
+          "functionName": "matrixVector",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "meanObliquity",
+          "type": "function",
+          "functionName": "meanObliquity2006",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "meanObliquity2006",
+          "type": "function",
+          "functionName": "meanObliquity2006",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "multiplyMatrices",
+          "type": "function",
+          "functionName": "multiplyMatrices",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "norm",
+          "type": "function",
+          "functionName": "norm",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "normalize",
+          "type": "function",
+          "functionName": "normalize",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "normalizeAngle",
+          "type": "function",
+          "functionName": "normalizeAngle",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "normalizeSignedAngle",
+          "type": "function",
+          "functionName": "normalizeSignedAngle",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "nutation",
+          "type": "function",
+          "functionName": "nutation2000B",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "nutation2000B",
+          "type": "function",
+          "functionName": "nutation2000B",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "nutationMatrix",
+          "type": "function",
+          "functionName": "nutationMatrix2000B",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "nutationMatrix2000B",
+          "type": "function",
+          "functionName": "nutationMatrix2000B",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "precessionAngles",
+          "type": "function",
+          "functionName": "precessionAngles2006",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "precessionAngles2006",
+          "type": "function",
+          "functionName": "precessionAngles2006",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "precessionMatrix",
+          "type": "function",
+          "functionName": "precessionMatrix2006",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "precessionMatrix2006",
+          "type": "function",
+          "functionName": "precessionMatrix2006",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "precessionNutationMatrix",
+          "type": "function",
+          "functionName": "precessionNutationMatrix",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "radians",
+          "type": "function",
+          "functionName": "radians",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotateX",
+          "type": "function",
+          "functionName": "rotateX",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotateY",
+          "type": "function",
+          "functionName": "rotateY",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotateZ",
+          "type": "function",
+          "functionName": "rotateZ",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotationX",
+          "type": "function",
+          "functionName": "rotationX",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotationY",
+          "type": "function",
+          "functionName": "rotationY",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotationZ",
+          "type": "function",
+          "functionName": "rotationZ",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotx",
+          "type": "function",
+          "functionName": "rotateX",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "roty",
+          "type": "function",
+          "functionName": "rotateY",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "rotz",
+          "type": "function",
+          "functionName": "rotateZ",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "scale",
+          "type": "function",
+          "functionName": "scale",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "sub",
+          "type": "function",
+          "functionName": "subtract",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "subtract",
+          "type": "function",
+          "functionName": "subtract",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "toHorizontal",
+          "type": "function",
+          "functionName": "toHorizontal",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "transform",
+          "type": "function",
+          "functionName": "transform",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "transformationMatrix",
+          "type": "function",
+          "functionName": "transformationMatrix",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "transposeMatrix",
+          "type": "function",
+          "functionName": "transposeMatrix",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "transposeMatrixVector",
+          "type": "function",
+          "functionName": "transposeMatrixVector",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "trueObliquity",
+          "type": "function",
+          "functionName": "trueObliquity",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "vec3",
+          "type": "function",
+          "functionName": "vec3",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./geodesy",
+      "specifier": "@lizard-isana/orb/geodesy",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "WGS84",
+          "type": "object",
+          "properties": [
+            "a",
+            "b",
+            "e2",
+            "f"
+          ]
+        },
+        {
+          "name": "ecefPositionToEnu",
+          "type": "function",
+          "functionName": "ecefPositionToEnu",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "ecefToGeodetic",
+          "type": "function",
+          "functionName": "ecefToGeodetic",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "ecefVectorToEnu",
+          "type": "function",
+          "functionName": "ecefVectorToEnu",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "enuMatrix",
+          "type": "function",
+          "functionName": "enuMatrix",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "enuToAzEl",
+          "type": "function",
+          "functionName": "enuToHorizontal",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "enuToEcefPosition",
+          "type": "function",
+          "functionName": "enuToEcefPosition",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "enuToHorizontal",
+          "type": "function",
+          "functionName": "enuToHorizontal",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "enuVectorToEcef",
+          "type": "function",
+          "functionName": "enuVectorToEcef",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "geodeticToEcef",
+          "type": "function",
+          "functionName": "geodeticToEcef",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "horizontalToEnu",
+          "type": "function",
+          "functionName": "horizontalToEnu",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./kepler",
+      "specifier": "@lizard-isana/orb/kepler",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "GM",
+          "type": "object",
+          "properties": [
+            "earth",
+            "moon",
+            "sun"
+          ]
+        },
+        {
+          "name": "elementsToState",
+          "type": "function",
+          "functionName": "elementsToState",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "propagateKepler",
+          "type": "function",
+          "functionName": "propagateKepler",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "stateToElements",
+          "type": "function",
+          "functionName": "stateToElements",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "stumpffC",
+          "type": "function",
+          "functionName": "stumpffC",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "stumpffS",
+          "type": "function",
+          "functionName": "stumpffS",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./models/earth-epv00",
+      "specifier": "@lizard-isana/orb/models/earth-epv00",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "AU_KM",
+          "type": "number"
+        },
+        {
+          "name": "EPV00_PROVENANCE",
+          "type": "object",
+          "properties": [
+            "accuracy",
+            "model",
+            "source",
+            "validity"
+          ]
+        },
+        {
+          "name": "earth",
+          "type": "object",
+          "properties": [
+            "name",
+            "provenance",
+            "state"
+          ]
+        },
+        {
+          "name": "earthEpv00",
+          "type": "object",
+          "properties": [
+            "name",
+            "provenance",
+            "state"
+          ]
+        },
+        {
+          "name": "sun",
+          "type": "object",
+          "properties": [
+            "name",
+            "provenance",
+            "state"
+          ]
+        },
+        {
+          "name": "sunEpv00",
+          "type": "object",
+          "properties": [
+            "name",
+            "provenance",
+            "state"
+          ]
+        }
+      ]
+    },
+    {
+      "subpath": "./observer",
+      "specifier": "@lizard-isana/orb/observer",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "C_KM_PER_SECOND",
+          "type": "number"
+        },
+        {
+          "name": "OBSERVER_DEFAULTS",
+          "type": "object",
+          "properties": [
+            "aberration",
+            "frameModel",
+            "lightTime",
+            "meta",
+            "refraction"
+          ]
+        },
+        {
+          "name": "apparentGeocentric",
+          "type": "function",
+          "functionName": "geocentricState",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "atmosphericRefraction",
+          "type": "function",
+          "functionName": "atmosphericRefraction",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "createObserver",
+          "type": "function",
+          "functionName": "createObserver",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "geocentricState",
+          "type": "function",
+          "functionName": "geocentricState",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "observer",
+          "type": "function",
+          "functionName": "createObserver",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "refraction",
+          "type": "function",
+          "functionName": "atmosphericRefraction",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./sgp4",
+      "specifier": "@lizard-isana/orb/sgp4",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "computeTleChecksum",
+          "type": "function",
+          "functionName": "computeTleChecksum",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "createSatellite",
+          "type": "function",
+          "functionName": "createSatellite",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isOmmLike",
+          "type": "function",
+          "functionName": "isOmmLike",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "normalizeOmm",
+          "type": "function",
+          "functionName": "normalizeOmm",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "normalizeTleInput",
+          "type": "function",
+          "functionName": "normalizeTleInput",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "parseCatalogNumber",
+          "type": "function",
+          "functionName": "parseCatalogNumber",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "parseImpliedDecimal",
+          "type": "function",
+          "functionName": "parseImpliedDecimal",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "parseOmm",
+          "type": "function",
+          "functionName": "parseOmm",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "parseTle",
+          "type": "function",
+          "functionName": "parseTle",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "satellite",
+          "type": "function",
+          "functionName": "createSatellite",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "tleChecksumStatus",
+          "type": "function",
+          "functionName": "tleChecksumStatus",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "tleToOmm",
+          "type": "function",
+          "functionName": "tleToOmm",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "validateTleChecksum",
+          "type": "function",
+          "functionName": "validateTleChecksum",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./time",
+      "specifier": "@lizard-isana/orb/time",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "AstroInstant",
+          "type": "function",
+          "functionName": "AstroInstant",
+          "staticProperties": [
+            "from",
+            "fromDate",
+            "fromISO",
+            "fromJD",
+            "fromJD2",
+            "fromUnixMs"
+          ],
+          "prototypeProperties": [
+            "addDays",
+            "addSeconds",
+            "differenceSeconds",
+            "differenceTtSeconds",
+            "jd",
+            "jd2parts",
+            "julianCenturies",
+            "toDate",
+            "toISOString",
+            "ttMinusUtc"
+          ]
+        },
+        {
+          "name": "deltaT",
+          "type": "function",
+          "functionName": "deltaT",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "timeConstants",
+          "type": "object",
+          "properties": [
+            "MS_PER_DAY",
+            "SECONDS_PER_DAY",
+            "UNIX_EPOCH_JD"
+          ]
+        },
+        {
+          "name": "ttMinusUtc",
+          "type": "function",
+          "functionName": "ttMinusUtc",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./vocab",
+      "specifier": "@lizard-isana/orb/vocab",
+      "category": "structured-subpath",
+      "exports": [
+        {
+          "name": "CENTERS",
+          "type": "array"
+        },
+        {
+          "name": "CORRECTIONS",
+          "type": "array"
+        },
+        {
+          "name": "EFFECTS",
+          "type": "array"
+        },
+        {
+          "name": "FRAMES",
+          "type": "array"
+        },
+        {
+          "name": "QUANTITIES",
+          "type": "array"
+        },
+        {
+          "name": "SOURCES",
+          "type": "array"
+        },
+        {
+          "name": "UNITS",
+          "type": "array"
+        },
+        {
+          "name": "UNIT_DIMENSION",
+          "type": "object",
+          "properties": [
+            "arcminute",
+            "arcsecond",
+            "arcsecond-per-year",
+            "astronomical-unit",
+            "au-per-day",
+            "day",
+            "degree",
+            "dimensionless",
+            "hour",
+            "julian-century",
+            "julian-date",
+            "julian-year",
+            "kilometer",
+            "kilometer-per-second",
+            "radian",
+            "second",
+            "unix-millisecond"
+          ]
+        },
+        {
+          "name": "isCenter",
+          "type": "function",
+          "functionName": "isCenter",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isCorrection",
+          "type": "function",
+          "functionName": "isCorrection",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isEffect",
+          "type": "function",
+          "functionName": "isEffect",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isFrame",
+          "type": "function",
+          "functionName": "isFrame",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isQuantity",
+          "type": "function",
+          "functionName": "isQuantity",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isSource",
+          "type": "function",
+          "functionName": "isSource",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "isUnit",
+          "type": "function",
+          "functionName": "isUnit",
+          "staticProperties": [],
+          "prototypeProperties": []
+        },
+        {
+          "name": "requireToken",
+          "type": "function",
+          "functionName": "requireToken",
+          "staticProperties": [],
+          "prototypeProperties": []
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/earth",
+      "specifier": "@lizard-isana/orb/vsop87a/earth",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "EARTH_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/jupiter",
+      "specifier": "@lizard-isana/orb/vsop87a/jupiter",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "JUPITER_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/mars",
+      "specifier": "@lizard-isana/orb/vsop87a/mars",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "MARS_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/mercury",
+      "specifier": "@lizard-isana/orb/vsop87a/mercury",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "MERCURY_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/neptune",
+      "specifier": "@lizard-isana/orb/vsop87a/neptune",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "NEPTUNE_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/saturn",
+      "specifier": "@lizard-isana/orb/vsop87a/saturn",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "SATURN_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/uranus",
+      "specifier": "@lizard-isana/orb/vsop87a/uranus",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "URANUS_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "subpath": "./vsop87a/venus",
+      "specifier": "@lizard-isana/orb/vsop87a/venus",
+      "category": "wildcard-module",
+      "exports": [
+        {
+          "name": "VENUS_FULL_COEF",
+          "type": "array"
+        },
+        {
+          "name": "default",
+          "type": "array"
+        }
+      ]
+    }
+  ],
+  "escapeHatches": [
+    {
+      "pattern": "./dist/*",
+      "files": [
+        "dist/orb-compat.js",
+        "dist/orb-compat.js.map",
+        "dist/orb-compat.min.js",
+        "dist/orb.esm.js",
+        "dist/orb.esm.js.map",
+        "dist/orb.esm.mjs",
+        "dist/orb.esm.mjs.map",
+        "dist/orb.js",
+        "dist/orb.js.map",
+        "dist/orb.min.js"
+      ]
+    },
+    {
+      "pattern": "./src/*",
+      "files": [
+        "src/compatibility/index.js",
+        "src/compatibility/package.json",
+        "src/events/index.js",
+        "src/events/package.json",
+        "src/events/passes.js",
+        "src/events/phases.js",
+        "src/events/riseset.js",
+        "src/events/search.js",
+        "src/frames/adapters.js",
+        "src/frames/angles.js",
+        "src/frames/data/nut00b-data.js",
+        "src/frames/index.js",
+        "src/frames/nutation.js",
+        "src/frames/package.json",
+        "src/frames/precession.js",
+        "src/frames/sidereal.js",
+        "src/frames/state.js",
+        "src/frames/vector.js",
+        "src/geodesy/index.js",
+        "src/geodesy/package.json",
+        "src/kepler/index.js",
+        "src/kepler/legacy.js",
+        "src/kepler/package.json",
+        "src/models/earth-epv00/data.js",
+        "src/models/earth-epv00/index.js",
+        "src/models/earth-epv00/LICENSE-ERFA",
+        "src/models/earth-epv00/package.json",
+        "src/observer/apparent.js",
+        "src/observer/index.js",
+        "src/observer/package.json",
+        "src/observer/refraction.js",
+        "src/orb-coordinates.js",
+        "src/orb-core.js",
+        "src/orb-earth.js",
+        "src/orb-kepler.js",
+        "src/orb-luna.js",
+        "src/orb-obliquity.js",
+        "src/orb-observation.js",
+        "src/orb-planet.js",
+        "src/orb-precession.js",
+        "src/orb-sgp4-propagation.js",
+        "src/orb-sgp4.js",
+        "src/orb-sun.js",
+        "src/orb-time.js",
+        "src/orb-vsop87a-registry.js",
+        "src/orb-vsop87a.js",
+        "src/orb.es6.js",
+        "src/package.json",
+        "src/sgp4/index.js",
+        "src/sgp4/LICENSE-python-sgp4",
+        "src/sgp4/package.json",
+        "src/sgp4/parser.js",
+        "src/sgp4/satellite.js",
+        "src/sgp4/tle.js",
+        "src/time/astro-instant.js",
+        "src/time/index.js",
+        "src/time/package.json",
+        "src/time/scales.js",
+        "src/vocab/index.js",
+        "src/vocab/package.json",
+        "src/vsop87a/earth.js",
+        "src/vsop87a/jupiter.js",
+        "src/vsop87a/mars.js",
+        "src/vsop87a/mercury.js",
+        "src/vsop87a/neptune.js",
+        "src/vsop87a/package.json",
+        "src/vsop87a/saturn.js",
+        "src/vsop87a/uranus.js",
+        "src/vsop87a/venus.js"
+      ]
+    },
+    {
+      "pattern": "./package.json",
+      "files": [
+        "package.json"
+      ]
+    }
+  ],
+  "sourceClasses": [
+    {
+      "name": "AstroInstant",
+      "source": "src/time/astro-instant.js",
+      "members": [
+        {
+          "name": "addDays",
+          "kind": "method"
+        },
+        {
+          "name": "addSeconds",
+          "kind": "method"
+        },
+        {
+          "name": "differenceSeconds",
+          "kind": "method"
+        },
+        {
+          "name": "differenceTtSeconds",
+          "kind": "method"
+        },
+        {
+          "name": "from",
+          "kind": "static-method"
+        },
+        {
+          "name": "fromDate",
+          "kind": "static-method"
+        },
+        {
+          "name": "fromISO",
+          "kind": "static-method"
+        },
+        {
+          "name": "fromJD",
+          "kind": "static-method"
+        },
+        {
+          "name": "fromJD2",
+          "kind": "static-method"
+        },
+        {
+          "name": "fromUnixMs",
+          "kind": "static-method"
+        },
+        {
+          "name": "jd",
+          "kind": "method"
+        },
+        {
+          "name": "jd2parts",
+          "kind": "method"
+        },
+        {
+          "name": "julianCenturies",
+          "kind": "method"
+        },
+        {
+          "name": "toDate",
+          "kind": "method"
+        },
+        {
+          "name": "toISOString",
+          "kind": "method"
+        },
+        {
+          "name": "ttMinusUtc",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "dut1",
+        "jd1",
+        "jd2",
+        "utcMs"
+      ]
+    },
+    {
+      "name": "Cartesian",
+      "source": "src/orb-kepler.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "CartesianToKeplerian",
+      "source": "src/orb-kepler.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Earth",
+      "source": "src/orb-earth.js",
+      "members": [
+        {
+          "name": "radec",
+          "kind": "method"
+        },
+        {
+          "name": "xyz",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "vsop_options",
+        "vsop_target"
+      ]
+    },
+    {
+      "name": "Jupiter",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Kepler",
+      "source": "src/orb-kepler.js",
+      "members": [
+        {
+          "name": "EclipticRectangular",
+          "kind": "method"
+        },
+        {
+          "name": "EllipticalOrbit",
+          "kind": "method"
+        },
+        {
+          "name": "HyperbolicOrbit",
+          "kind": "method"
+        },
+        {
+          "name": "OrbitalPlane",
+          "kind": "method"
+        },
+        {
+          "name": "ParabolicOrbit",
+          "kind": "method"
+        },
+        {
+          "name": "radec",
+          "kind": "method"
+        },
+        {
+          "name": "xyz",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "epoch",
+        "gm",
+        "orbital_elements"
+      ]
+    },
+    {
+      "name": "KeplerianToCartesian",
+      "source": "src/orb-kepler.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Luna",
+      "source": "src/orb-luna.js",
+      "members": [
+        {
+          "name": "getTerrestrialTimeDate",
+          "kind": "method"
+        },
+        {
+          "name": "latlng",
+          "kind": "method"
+        },
+        {
+          "name": "parallax",
+          "kind": "method"
+        },
+        {
+          "name": "phase",
+          "kind": "method"
+        },
+        {
+          "name": "radec",
+          "kind": "method"
+        },
+        {
+          "name": "xyz",
+          "kind": "method"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "name": "Mars",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Mercury",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Moon",
+      "source": "src/orb-luna.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Neptune",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Observation",
+      "source": "src/orb-observation.js",
+      "members": [
+        {
+          "name": "AtmosphericRefraction",
+          "kind": "method"
+        },
+        {
+          "name": "azel",
+          "kind": "method"
+        },
+        {
+          "name": "RadecToHorizontal",
+          "kind": "method"
+        },
+        {
+          "name": "RectToHorizontal",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "observer",
+        "target"
+      ]
+    },
+    {
+      "name": "Observer",
+      "source": "src/orb-observation.js",
+      "members": [
+        {
+          "name": "rectangular",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "altitude",
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "Satellite",
+      "source": "src/orb-sgp4.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Saturn",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "SGP4",
+      "source": "src/orb-sgp4.js",
+      "members": [
+        {
+          "name": "DecodeTLE",
+          "kind": "method"
+        },
+        {
+          "name": "ExecSGP4",
+          "kind": "method"
+        },
+        {
+          "name": "latlng",
+          "kind": "method"
+        },
+        {
+          "name": "ParseEpoch",
+          "kind": "method"
+        },
+        {
+          "name": "RectangularToGeographic",
+          "kind": "method"
+        },
+        {
+          "name": "SetSGP4",
+          "kind": "method"
+        },
+        {
+          "name": "TLE2OMM",
+          "kind": "method"
+        },
+        {
+          "name": "xyz",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "_record",
+        "apogee",
+        "elements",
+        "omm",
+        "orbital_elements",
+        "orbital_period",
+        "perigee",
+        "sgp4",
+        "tle"
+      ]
+    },
+    {
+      "name": "Sun",
+      "source": "src/orb-sun.js",
+      "members": [
+        {
+          "name": "EclipticLongitude",
+          "kind": "method"
+        },
+        {
+          "name": "EclipticToEquatorial",
+          "kind": "method"
+        },
+        {
+          "name": "radec",
+          "kind": "method"
+        },
+        {
+          "name": "SphericalToRectangler",
+          "kind": "method"
+        },
+        {
+          "name": "xyz",
+          "kind": "method"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "name": "Time",
+      "source": "src/orb-time.js",
+      "members": [
+        {
+          "name": "delta_t",
+          "kind": "method"
+        },
+        {
+          "name": "doy",
+          "kind": "method"
+        },
+        {
+          "name": "gast",
+          "kind": "method"
+        },
+        {
+          "name": "gmst",
+          "kind": "method"
+        },
+        {
+          "name": "gmst82",
+          "kind": "method"
+        },
+        {
+          "name": "jd",
+          "kind": "method"
+        },
+        {
+          "name": "jd_tt",
+          "kind": "method"
+        },
+        {
+          "name": "time_in_day",
+          "kind": "method"
+        },
+        {
+          "name": "tt_minus_utc",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "date",
+        "day",
+        "hours",
+        "milliseconds",
+        "minutes",
+        "month",
+        "seconds",
+        "year"
+      ]
+    },
+    {
+      "name": "Uranus",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "Venus",
+      "source": "src/orb-planet.js",
+      "members": [],
+      "properties": []
+    },
+    {
+      "name": "VSOP",
+      "source": "src/orb-planet.js",
+      "members": [
+        {
+          "name": "exec_vsop",
+          "kind": "method"
+        },
+        {
+          "name": "radec",
+          "kind": "method"
+        },
+        {
+          "name": "radecOfDate",
+          "kind": "method"
+        },
+        {
+          "name": "xyz",
+          "kind": "method"
+        }
+      ],
+      "properties": [
+        "target",
+        "vsop_options",
+        "vsop_target"
+      ]
+    }
+  ],
+  "umd": {
+    "file": "dist/orb.js",
+    "global": "Orb",
+    "exports": [
+      {
+        "name": "BROWSER_BASELINE",
+        "type": "string"
+      },
+      {
+        "name": "Cartesian",
+        "type": "function",
+        "functionName": "Cartesian",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "CartesianToKeplerian",
+        "type": "function",
+        "functionName": "CartesianToKeplerian",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Const",
+        "type": "object",
+        "properties": [
+          "AU",
+          "Earth",
+          "G",
+          "GM",
+          "Jupiter",
+          "LD",
+          "LY",
+          "Mars",
+          "Mercury",
+          "Moon",
+          "Neptune",
+          "PC",
+          "PI",
+          "Planets",
+          "RAD",
+          "RE",
+          "Saturn",
+          "Sun",
+          "Uranus",
+          "Venus"
+        ]
+      },
+      {
+        "name": "Constant",
+        "type": "object",
+        "properties": [
+          "AU",
+          "Earth",
+          "G",
+          "GM",
+          "Jupiter",
+          "LD",
+          "LY",
+          "Mars",
+          "Mercury",
+          "Moon",
+          "Neptune",
+          "PC",
+          "PI",
+          "Planets",
+          "RAD",
+          "RE",
+          "Saturn",
+          "Sun",
+          "Uranus",
+          "Venus"
+        ]
+      },
+      {
+        "name": "ConvertRectangularPlane",
+        "type": "function",
+        "functionName": "ConvertRectangularPlane",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Earth",
+        "type": "function",
+        "functionName": "Earth",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "EclipticJ2000ToDate",
+        "type": "function",
+        "functionName": "EclipticJ2000ToDate",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "EclipticToEquatorial",
+        "type": "function",
+        "functionName": "EclipticToEquatorial",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "EclipticToEquatorialJ2000",
+        "type": "function",
+        "functionName": "EclipticToEquatorialJ2000",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "EclipticToEquatorialOfDate",
+        "type": "function",
+        "functionName": "EclipticToEquatorialOfDate",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "EquatorialToEcliptic",
+        "type": "function",
+        "functionName": "EquatorialToEcliptic",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "J2000Epoch",
+        "type": "object",
+        "properties": []
+      },
+      {
+        "name": "Jupiter",
+        "type": "function",
+        "functionName": "Jupiter",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Kepler",
+        "type": "function",
+        "functionName": "Kepler",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "KeplerianToCartesian",
+        "type": "function",
+        "functionName": "KeplerianToCartesian",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Luna",
+        "type": "function",
+        "functionName": "Luna",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Mars",
+        "type": "function",
+        "functionName": "Mars",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "MeanObliquity",
+        "type": "function",
+        "functionName": "MeanObliquity",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Mercury",
+        "type": "function",
+        "functionName": "Mercury",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Moon",
+        "type": "function",
+        "functionName": "Moon",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Neptune",
+        "type": "function",
+        "functionName": "Neptune",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Nutation",
+        "type": "function",
+        "functionName": "Nutation",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Obliquity",
+        "type": "function",
+        "functionName": "Obliquity",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Observation",
+        "type": "function",
+        "functionName": "Observation",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Observer",
+        "type": "function",
+        "functionName": "Observer",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "ParseCatalogNumber",
+        "type": "function",
+        "functionName": "parseCatalogNumber",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Planet",
+        "type": "function",
+        "functionName": "VSOP",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Precession",
+        "type": "function",
+        "functionName": "Precession",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "RadecToXYZ",
+        "type": "function",
+        "functionName": "RadecToXYZ",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "RoundAngle",
+        "type": "function",
+        "functionName": "RoundAngle",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "SGP4",
+        "type": "function",
+        "functionName": "SGP4",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Satellite",
+        "type": "function",
+        "functionName": "Satellite",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Saturn",
+        "type": "function",
+        "functionName": "Saturn",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Sun",
+        "type": "function",
+        "functionName": "Sun",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Time",
+        "type": "function",
+        "functionName": "Time",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Uranus",
+        "type": "function",
+        "functionName": "Uranus",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "VSOP",
+        "type": "function",
+        "functionName": "VSOP",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "Venus",
+        "type": "function",
+        "functionName": "Venus",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "XYZtoRadec",
+        "type": "function",
+        "functionName": "XYZtoRadec",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "XYZtoRadecOfDate",
+        "type": "function",
+        "functionName": "XYZtoRadecOfDate",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "ZeroFill",
+        "type": "function",
+        "functionName": "ZeroFill",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "checkCompatibility",
+        "type": "function",
+        "functionName": "checkCompatibility",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "hasVSOP87A",
+        "type": "function",
+        "functionName": "hasVSOP87A",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "normalizeVSOP87ABody",
+        "type": "function",
+        "functionName": "normalizeVSOP87ABody",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "registerVSOP87A",
+        "type": "function",
+        "functionName": "registerVSOP87A",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "resolveVSOP87ACoefficients",
+        "type": "function",
+        "functionName": "resolveVSOP87ACoefficients",
+        "staticProperties": [],
+        "prototypeProperties": []
+      },
+      {
+        "name": "unregisterVSOP87A",
+        "type": "function",
+        "functionName": "unregisterVSOP87A",
+        "staticProperties": [],
+        "prototypeProperties": []
+      }
+    ]
+  }
+}

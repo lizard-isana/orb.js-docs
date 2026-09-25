@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lizard-isana.github.io/orb.js-docs/schemas/provenance.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "package", "source", "inventory"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "integrity", "tarball"],
+      "properties": {
+        "name": { "const": "@lizard-isana/orb" },
+        "version": { "type": "string", "minLength": 1 },
+        "integrity": { "type": "string", "pattern": "^sha512-" },
+        "tarball": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "commit"],
+      "properties": {
+        "repository": { "type": "string", "pattern": "^https://" },
+        "tag": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generator", "input", "generatedOn"],
+      "properties": {
+        "generator": { "type": "string", "minLength": 1 },
+        "input": { "const": "installed npm artifact" },
+        "generatedOn": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

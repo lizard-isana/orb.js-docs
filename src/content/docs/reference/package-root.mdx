@@ -1,0 +1,21 @@
+---
+title: Package Root API
+description: Indexed exports from the compatible @lizard-isana/orb package root.
+apiVersion: 3.1.1
+apiEntries:
+  - root.Observation
+  - root.Observation#azel
+translationStatus: complete
+---
+
+import ApiInventory from '../../../components/ApiInventory.astro';
+
+Importing `@lizard-isana/orb` provides the compatible API surface. The same
+names are exposed as the `Orb` global by `dist/orb.js`. This D0 index records
+the published names and stable IDs; semantic entries will add signatures,
+units, models, errors, and result contracts during D2–D3.
+
+`legacy` and `deprecated` are different states. Compatible APIs remain
+supported unless an entry is explicitly marked deprecated.
+
+<ApiInventory subpaths={['.']} />

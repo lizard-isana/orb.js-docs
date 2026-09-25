@@ -1,0 +1,17 @@
+# Project records
+
+This directory is the durable project record for the orb.js documentation
+site. `AGENT.md` is the short entrypoint; details live here.
+
+- `ARCHITECTURE.md` — accepted product, content, API-contract, and deployment
+  architecture.
+- `STATUS.md` — current milestone, completed work, verification, and next
+  actions.
+- `plans/` — milestone implementation plans.
+- `decisions/` — focused decisions that amend or clarify the architecture.
+
+The initial architecture was adapted from
+`orb.js/.ai/plans/2026-09-25-orb-docs-project-architecture.md` at orb.js commit
+`0c66c04`. The source document described repository creation as a future step;
+this repository now exists and its local records are authoritative for
+documentation-site implementation.

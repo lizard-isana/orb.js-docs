@@ -1,0 +1,19 @@
+---
+title: Time API
+description: Structured time scales and immutable AstroInstant values.
+apiVersion: 3.1.1
+apiEntries:
+  - time.AstroInstant
+  - time.deltaT
+  - time.timeConstants
+  - time.ttMinusUtc
+translationStatus: complete
+---
+
+import ApiInventory from '../../../components/ApiInventory.astro';
+
+Import from `@lizard-isana/orb/time`. `AstroInstant` keeps a two-part TT Julian
+date while retaining the corresponding UTC instant and an explicit UT1−UTC
+offset. Callers must not treat UTC, UT1, and TT as interchangeable.
+
+<ApiInventory subpaths={['./time']} />

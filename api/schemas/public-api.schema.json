@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lizard-isana.github.io/orb.js-docs/schemas/public-api.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "package", "axes", "packageEntries", "modules", "memberGroups", "members", "resultShapes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "package": { "type": "string" },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audience", "exposure", "lifecycle"],
+      "properties": {
+        "audience": { "type": "array", "items": { "enum": ["public", "package-internal", "private"] } },
+        "exposure": { "type": "array", "items": { "enum": ["documented-export", "compatibility-export", "wildcard-reachable", "unexported"] } },
+        "lifecycle": { "type": "array", "items": { "enum": ["stable", "legacy", "deprecated", "experimental"] } }
+      }
+    },
+    "packageEntries": { "type": "array", "items": { "$ref": "#/$defs/classified" } },
+    "modules": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/classified" },
+          {
+            "type": "object",
+            "required": ["subpath", "namespace", "includeExports", "documentation"],
+            "properties": {
+              "subpath": { "type": "string" },
+              "namespace": { "type": "string" },
+              "includeExports": { "const": "*" },
+              "documentation": { "$ref": "#/$defs/documentation" },
+              "aliases": { "type": "object", "additionalProperties": { "type": "string" } }
+            }
+          }
+        ]
+      }
+    },
+    "memberGroups": { "type": "array", "items": { "$ref": "#/$defs/memberGroup" } },
+    "members": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+    "resultShapes": { "type": "array", "items": { "$ref": "#/$defs/resultShape" } }
+  },
+  "$defs": {
+    "classified": {
+      "type": "object",
+      "required": ["audience", "exposure", "lifecycle"],
+      "properties": {
+        "audience": { "enum": ["public", "package-internal", "private"] },
+        "exposure": { "enum": ["documented-export", "compatibility-export", "wildcard-reachable", "unexported"] },
+        "lifecycle": { "enum": ["stable", "legacy", "deprecated", "experimental"] }
+      }
+    },
+    "member": {
+      "allOf": [
+        { "$ref": "#/$defs/classified" },
+        {
+          "type": "object",
+          "required": ["id", "owner", "name", "kind", "documentation"],
+          "properties": {
+            "id": { "type": "string" },
+            "owner": { "type": "string" },
+            "name": { "type": "string" },
+            "kind": { "type": "string" },
+            "documentation": { "$ref": "#/$defs/documentation" }
+          }
+        }
+      ]
+    },
+    "memberGroup": {
+      "allOf": [
+        { "$ref": "#/$defs/classified" },
+        {
+          "type": "object",
+          "required": ["owner", "sourceClass", "source", "includeMethods", "includeProperties", "documentation"],
+          "properties": {
+            "owner": { "type": "string" },
+            "sourceClass": { "type": "string" },
+            "source": { "type": "string" },
+            "includeMethods": { "const": "*" },
+            "includeProperties": { "const": "*" },
+            "documentation": { "$ref": "#/$defs/documentation" },
+            "overrides": { "type": "object", "additionalProperties": { "type": "object" } }
+          }
+        }
+      ]
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "page"],
+      "properties": {
+        "status": { "enum": ["indexed", "planned"] },
+        "page": { "type": "string", "minLength": 1 }
+      }
+    },
+    "resultShape": {
+      "type": "object",
+      "required": ["id", "producer", "fields", "reason"],
+      "properties": {
+        "id": { "type": "string" },
+        "producer": { "type": "string" },
+        "fields": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

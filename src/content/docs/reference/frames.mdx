@@ -1,0 +1,19 @@
+---
+title: Frames API
+description: Structured frame transforms, state vectors, angles, and vector helpers.
+apiVersion: 3.1.1
+apiEntries:
+  - frames.GRAPH_FRAMES
+  - frames.makeState
+  - frames.transform
+  - frames.transformationMatrix
+translationStatus: complete
+---
+
+import ApiInventory from '../../../components/ApiInventory.astro';
+
+Import from `@lizard-isana/orb/frames`. State transformations preserve explicit
+time, frame, and center metadata. Mathematical helpers and their short aliases
+are indexed together; aliases do not receive duplicate reference prose.
+
+<ApiInventory subpaths={['./frames']} />

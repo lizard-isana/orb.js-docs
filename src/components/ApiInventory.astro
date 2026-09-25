@@ -1,0 +1,91 @@
+---
+import inventory from '../../api/snapshots/3.1.1/package-exports.generated.json';
+import contract from '../../api/snapshots/3.1.1/public-api.json';
+
+interface Props {
+  subpaths: string[];
+}
+
+const { subpaths } = Astro.props;
+const modules = subpaths.map((subpath) => {
+  const observed = inventory.modules.find((entry) => entry.subpath === subpath);
+  const reviewed = contract.modules.find((entry) => entry.subpath === subpath);
+  if (!observed || !reviewed) throw new Error(`Missing API inventory module: ${subpath}`);
+  const aliases = (('aliases' in reviewed ? reviewed.aliases : undefined) ?? {}) as Record<string, string>;
+  const memberGroups = contract.memberGroups
+    .filter((group) => group.owner.startsWith(`${reviewed.namespace}.`))
+    .map((group) => {
+      const sourceClass = inventory.sourceClasses.find((entry) => entry.name === group.sourceClass && entry.source === group.source);
+      if (!sourceClass) throw new Error(`Missing source class inventory: ${group.sourceClass}`);
+      const overrides = (('overrides' in group ? group.overrides : undefined) ?? {}) as Record<string, { audience?: string; lifecycle?: string }>;
+      const members = [
+        ...sourceClass.members,
+        ...sourceClass.properties.map((name) => ({ name, kind: 'property' }))
+      ].map((member) => {
+        const override = overrides[member.name] ?? {};
+        const separator = member.kind === 'static-method' ? '.' : '#';
+        return {
+          id: `${group.owner}${separator}${member.name}`,
+          kind: member.kind,
+          audience: override.audience ?? group.audience,
+          lifecycle: override.lifecycle ?? group.lifecycle
+        };
+      });
+      return { group, members };
+    });
+  return { observed, reviewed, aliases, memberGroups };
+});
+---
+
+{modules.map(({ observed, reviewed, aliases, memberGroups }) => (
+  <section>
+    {modules.length > 1 && <h2>{observed.specifier}</h2>}
+    <table>
+      <thead>
+        <tr>
+          <th>Stable ID</th>
+          <th>Runtime kind</th>
+          <th>Alias of</th>
+        </tr>
+      </thead>
+      <tbody>
+        {observed.exports.map((entry) => {
+          const id = `${reviewed.namespace}.${entry.name}`;
+          const alias = aliases[entry.name];
+          return (
+            <tr id={id}>
+              <td><code>{id}</code></td>
+              <td>{entry.type}</td>
+              <td>{alias ? <code>{`${reviewed.namespace}.${alias}`}</code> : '—'}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    {memberGroups.map(({ group, members }) => (
+      <section>
+        <h3>{group.owner} members</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Stable ID</th>
+              <th>Kind</th>
+              <th>Audience</th>
+              <th>Lifecycle</th>
+            </tr>
+          </thead>
+          <tbody>
+            {members.map((member) => (
+              <tr id={member.id}>
+                <td><code>{member.id}</code></td>
+                <td>{member.kind}</td>
+                <td>{member.audience}</td>
+                <td>{member.lifecycle}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))}
+  </section>
+))}

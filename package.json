@@ -1,0 +1,36 @@
+{
+  "name": "orb.js-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "inventory": "node tools/generate-api-inventory.mjs",
+    "check:inventory": "node tools/generate-api-inventory.mjs --check && node tools/check-api-coverage.mjs",
+    "check:schema": "node tools/check-schemas.mjs",
+    "check:locales": "node tools/check-locales.mjs",
+    "check:provenance": "node tools/check-provenance.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "test:examples": "node tools/check-examples.mjs",
+    "check:drafts": "node tools/check-drafts.mjs",
+    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:locales && npm run test:examples && npm run build && npm run check:links && npm run check:drafts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.42.4",
+    "@lizard-isana/orb": "3.1.1",
+    "astro": "7.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,19 @@
+---
+title: Time API
+description: 時刻系と不変の AstroInstant 値を扱う構造化 API。
+apiVersion: 3.1.1
+apiEntries:
+  - time.AstroInstant
+  - time.deltaT
+  - time.timeConstants
+  - time.ttMinusUtc
+translationStatus: complete
+---
+
+import ApiInventory from '../../../../components/ApiInventory.astro';
+
+`@lizard-isana/orb/time` から import します。`AstroInstant` は TT の2部分
+ユリウス日を保持し、対応する UTC 時刻と明示的な UT1−UTC 差も保持します。
+UTC・UT1・TT を同一の時刻系として扱ってはいけません。
+
+<ApiInventory subpaths={['./time']} />

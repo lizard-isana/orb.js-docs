@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lizard-isana.github.io/orb.js-docs/schemas/package-exports.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "package", "packageEntries", "modules", "escapeHatches", "sourceClasses", "umd"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "package": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "@lizard-isana/orb" },
+        "version": { "type": "string" }
+      }
+    },
+    "packageEntries": { "type": "array", "items": { "type": "object" } },
+    "modules": { "type": "array", "items": { "type": "object" } },
+    "escapeHatches": { "type": "array", "items": { "type": "object" } },
+    "sourceClasses": { "type": "array", "items": { "type": "object" } },
+    "umd": { "type": "object" }
+  }
+}

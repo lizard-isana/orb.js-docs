@@ -1,0 +1,24 @@
+---
+title: クイックスタート
+description: 構造化 API で天文時刻を明示的に作成します。
+apiVersion: 3.1.1
+apiEntries:
+  - time.AstroInstant
+  - time.AstroInstant.fromISO
+  - time.AstroInstant#jd
+translationStatus: complete
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/time/astro-instant.mjs?raw';
+
+このサイトが対象とするバージョンを指定してインストールします。
+
+```sh
+npm install @lizard-isana/orb@3.1.1
+```
+
+固定した UTC 日時から不変の時刻オブジェクトを作ります。`dut1` は秒単位の
+UT1−UTC 差です。利用するデータソースに対応する値を渡してください。
+
+<Code code={example} lang="js" title="examples/3.1.1/time/astro-instant.mjs" />
