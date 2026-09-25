@@ -5,9 +5,11 @@ import { contentEntries } from './content-files.mjs';
 const target = JSON.parse(await fs.readFile('api/targets/stable.json', 'utf8'));
 const inventory = JSON.parse(await fs.readFile('api/snapshots/3.1.1/package-exports.generated.json', 'utf8'));
 const contract = JSON.parse(await fs.readFile('api/snapshots/3.1.1/public-api.json', 'utf8'));
+const sourceManifest = JSON.parse(await fs.readFile('sources/3.1.1/manifest.json', 'utf8'));
 const entries = await contentEntries();
 
 const validApiIds = new Set();
+const validSourceSections = new Set(sourceManifest.sections.map((section) => section.id));
 for (const module of inventory.modules) {
   const rule = contract.modules.find((entry) => entry.subpath === module.subpath);
   assert.ok(rule, `missing contract rule for ${module.subpath}`);
@@ -33,19 +35,41 @@ for (const entry of entries) {
   for (const id of entry.data.apiEntries ?? []) {
     assert.ok(validApiIds.has(id), `${entry.file}: unknown API entry ${id}`);
   }
+  for (const id of entry.data.sourceSections ?? []) {
+    assert.ok(validSourceSections.has(id), `${entry.file}: unknown source section ${id}`);
+  }
 }
 
 const requiredSlugs = [
-  '', 'start-here', 'start-here/quick-start', 'concepts', 'guides', 'reference',
+  '', 'start-here', 'start-here/installation', 'start-here/quick-start',
+  'start-here/api-surfaces', 'start-here/browser', 'concepts', 'concepts/time',
+  'concepts/frames-centers', 'concepts/units-state', 'concepts/models-corrections',
+  'concepts/accuracy-provenance', 'concepts/composition', 'guides',
+  'guides/positions', 'guides/observers', 'guides/kepler', 'guides/sgp4',
+  'guides/events', 'guides/full-vsop87a', 'guides/errors-reproducibility', 'reference',
   'reference/package-root', 'reference/compatibility', 'reference/time',
   'reference/frames', 'reference/geodesy', 'reference/vocab', 'reference/kepler',
   'reference/earth-epv00', 'reference/observer', 'reference/events',
-  'reference/sgp4', 'reference/vsop87a', 'migration', 'development',
-  'development/version'
+  'reference/sgp4', 'reference/vsop87a', 'migration',
+  'migration/v2-4-1-to-v3-1', 'migration/v3-0-to-v3-1', 'development',
+  'development/version', 'development/environments',
+  'development/numerical-sources', 'development/fixtures',
+  'development/package-architecture', 'development/contributing'
 ];
 for (const locale of ['en', 'ja']) {
   const slugs = new Set(entries.filter((entry) => entry.locale === locale && entry.data.target === 'stable').map((entry) => entry.slug));
   for (const slug of requiredSlugs) assert.ok(slugs.has(slug), `${locale}: missing stable D1 route '${slug}'`);
+}
+
+for (const section of sourceManifest.sections) {
+  for (const locale of ['en', 'ja']) {
+    const page = entries.find((entry) => entry.locale === locale && entry.slug === section.canonicalRoute);
+    assert.ok(page, `${locale}: missing canonical route for ${section.id}: ${section.canonicalRoute}`);
+    assert.ok(
+      (page.data.sourceSections ?? []).includes(section.id),
+      `${page.file}: canonical page does not declare source section ${section.id}`
+    );
+  }
 }
 
 const englishByPage = new Map(entries.filter((entry) => entry.locale === 'en').map((entry) => [entry.slug, entry]));
@@ -57,4 +81,4 @@ for (const module of contract.modules) {
   assert.ok(page.source.includes(`'${module.subpath}'`), `${page.file}: does not render ${module.subpath}`);
 }
 
-console.log(`Content contract checked: ${entries.length} files, ${requiredSlugs.length} stable routes per locale, and ${validApiIds.size} valid API IDs.`);
+console.log(`Content contract checked: ${entries.length} files, ${requiredSlugs.length} stable routes per locale, ${validApiIds.size} valid API IDs, and ${validSourceSections.size} migrated source sections.`);

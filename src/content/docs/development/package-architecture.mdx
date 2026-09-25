@@ -1,0 +1,23 @@
+---
+title: Package and Subpath Architecture
+description: Understand the stable root, additive ESM subpaths, and optional data modules.
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+The package root and `dist/orb.js` preserve the compatible synchronous
+`Orb.*` surface. Structured calculations are additive ESM subpaths. Full
+VSOP87A coefficient sets are separate wildcard modules so unused heavy data
+does not enter the default browser bundle.
+
+The documentation inventory records every export-map entry, concrete wildcard
+module, module export, compatible root/UMD name, public class member, and major
+factory/result shape. Reachability and intended audience are tracked
+separately: a package-visible escape hatch is not automatically a supported
+public API.
+
+This site explains and maps the reviewed public contract. It does not generate
+reference prose from source JSDoc. Runtime comments and the future
+`@orbContract traceable` seam remain concerns of the orb.js repository.

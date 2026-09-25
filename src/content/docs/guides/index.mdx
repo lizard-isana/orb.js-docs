@@ -7,12 +7,17 @@ contentType: guide
 translationStatus: complete
 ---
 
-Guides combine APIs to complete one reproducible task. Each guide will state
+Guides combine APIs to complete one reproducible task. Each guide states
 its inputs, units, defaults, model choices, corrections, and omitted effects.
 
-Planned guides cover planetary positions, observers, Kepler propagation,
-TLE/OMM and SGP4, rise/set/transit and pass searches, lunar phases, optional
-full VSOP87A data, and error handling. Runnable examples will live once under
-`examples/3.1.1/` and be embedded from the same tested source.
+- [Sun, Moon, and planet positions](./positions/)
+- [Observer calculations](./observers/)
+- [Kepler propagation](./kepler/)
+- [TLE, OMM, and SGP4](./sgp4/)
+- [Rise, set, transit, phases, and passes](./events/)
+- [Optional full VSOP87A tables](./full-vsop87a/)
+- [Errors and reproducibility](./errors-reproducibility/)
 
-For now, begin with the [Quick Start](../start-here/quick-start/).
+Runnable examples live once under `examples/3.1.1/`, execute against the
+pinned package, and are embedded into both language versions from the same
+source.

@@ -1,0 +1,23 @@
+---
+title: 精度・有効範囲・provenance
+description: 一律の誤差範囲を作らず、モデルの適用範囲を評価します。
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+translationStatus: complete
+sourceSections:
+  - usage.models-accuracy
+---
+
+精度は係数表だけでなく、計算パイプライン全体で決まります。日付、入力、座標変換、補正、
+観測地点、出力の解釈が影響します。
+
+- 互換 Sun／Moon は従来の orb.js／Meeus 系モデルを使い、Moon 級数と互換章動は短縮版です。
+- 互換惑星は短縮版 VSOP87A が既定で、完全版も省略した観測補正を追加しません。
+- 構造化観測は IAU 2006 歳差、IAU 2000B 章動、必要な IAU 1982 地球回転、WGS-84 を使います。
+- EPV00 は 1900〜2100 年と約1秒角という出典上の精度を持ち、外挿は新たな保証になりません。
+- SGP4 の実予測誤差は要素の品質、軌道条件、元期からの時間に強く依存します。
+
+再現性のため、パッケージ版、固定 UTC、時刻系入力、座標系、中心、単位、モデル、観測地点、
+補正、TLE／OMM 元期を保持してください。このサイトの対象は
+[バージョンと provenance](../../development/version/)に記録しています。

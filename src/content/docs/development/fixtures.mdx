@@ -1,0 +1,21 @@
+---
+title: Fixtures and Reproducibility
+description: Preserve deterministic inputs and meaningful numerical assertions.
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+Documentation examples use fixed timestamps, embedded TLE/OMM inputs, and no
+network access. They execute against the exact installed package version.
+Displayed source is imported from `examples/3.1.1/`, so the tested and rendered
+program cannot drift into two copies.
+
+Numerical tests should state units and use model-appropriate tolerances. Avoid
+current-time inputs, excessive decimal assertions, or snapshots that omit
+frame, center, epoch, correction, and model context.
+
+The package's own repository remains responsible for algorithm reference
+vectors and generated-data reproducibility. This site checks its examples and
+the observable package inventory; it does not duplicate the runtime test suite.

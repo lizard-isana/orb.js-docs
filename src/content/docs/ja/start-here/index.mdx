@@ -5,6 +5,8 @@ target: stable
 apiVersion: 3.1.1
 contentType: orientation
 translationStatus: complete
+sourceSections:
+  - readme.summary
 sidebar:
   order: 1
 ---
@@ -16,10 +18,11 @@ orb.js には相互補完的な2つの入口があります。既存アプリケ
 座標系・中心天体・単位・モデル・補正を明示できます。
 
 <CardGrid>
+  <LinkCard title="インストール" href="./installation/" description="対象バージョンを固定し、読み込み方法を選びます。" />
   <LinkCard title="クイックスタート" href="./quick-start/" description="3.1.1を導入し、明示的なAstroInstantを作ります。" />
-  <LinkCard title="互換API" href="../reference/package-root/" description="パッケージルートとブラウザのOrbグローバルを確認します。" />
-  <LinkCard title="構造化API" href="../reference/" description="サポート対象のパッケージサブパスを一覧します。" />
+  <LinkCard title="APIを選ぶ" href="./api-surfaces/" description="互換Orb.*と構造化サブパスを比較します。" />
+  <LinkCard title="ブラウザで使う" href="./browser/" description="UMDの読み込みと構造化APIのバンドルを確認します。" />
 </CardGrid>
 
-D2では、このURL構造を保ったまま、インストール、API選択、ブラウザでの
-読み込み方法を充実させます。
+二つのAPIは併用できます。既存のパッケージルート呼び出しを保ち、明示的な契約が
+必要な部分だけ構造化モジュールへ移行できます。

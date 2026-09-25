@@ -5,6 +5,8 @@ target: stable
 apiVersion: 3.1.1
 contentType: orientation
 translationStatus: complete
+sourceSections:
+  - readme.summary
 sidebar:
   order: 1
 ---
@@ -16,10 +18,12 @@ the compatible `Orb.*` API. New calculations can use structured subpaths to
 make time scales, frames, centers, units, models, and corrections explicit.
 
 <CardGrid>
+  <LinkCard title="Installation" href="./installation/" description="Install the exact package and choose a loading form." />
   <LinkCard title="Quick Start" href="./quick-start/" description="Install 3.1.1 and create an explicit AstroInstant." />
-  <LinkCard title="Compatible API" href="../reference/package-root/" description="Survey the package root and browser Orb global." />
-  <LinkCard title="Structured API" href="../reference/" description="Browse the supported package subpaths." />
+  <LinkCard title="Choose an API" href="./api-surfaces/" description="Compare compatible Orb.* calls with structured subpaths." />
+  <LinkCard title="Browser usage" href="./browser/" description="Load the UMD build or bundle structured subpaths." />
 </CardGrid>
 
-D2 will expand this section with installation, API-surface selection, and
-browser-loading guidance while keeping these routes stable.
+The two surfaces are complementary. An application can keep established
+package-root calls and adopt structured modules only where their explicit
+contracts are useful.

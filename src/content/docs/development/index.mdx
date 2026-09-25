@@ -8,9 +8,14 @@ translationStatus: complete
 ---
 
 This section records the operational and numerical context needed to evaluate
-the reference: supported environments, model sources and limits, fixtures,
-reproducibility, package architecture, and documentation contribution rules.
+the reference:
 
-Start with the [documented version and provenance](./version/). Algorithmic
-and model detail will be migrated in D2 without making the documentation build
-depend on an orb.js source checkout.
+- [Version and provenance](./version/)
+- [Supported environments](./environments/)
+- [Numerical sources and limits](./numerical-sources/)
+- [Fixtures and reproducibility](./fixtures/)
+- [Package and subpath architecture](./package-architecture/)
+- [Contributing documentation](./contributing/)
+
+The documentation build consumes the pinned npm artifact and stored snapshots;
+it does not depend on a neighboring orb.js source checkout.

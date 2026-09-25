@@ -1,0 +1,18 @@
+---
+title: Package と subpath の構造
+description: 安定した root、追加 ESM subpath、任意 data module の構造。
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+package root と `dist/orb.js` は同期的な互換 `Orb.*` を維持します。構造化計算は追加 ESM subpath、
+完全版 VSOP87A は別 wildcard module で、未使用の大きな data を既定 UMD に入れません。
+
+inventory は export map、具体 wildcard module、module export、root／UMD 名、公開 class member、主要な
+factory／result shape を記録します。到達可能性と対象利用者は別です。package から見える escape hatch が
+自動的に公開 API になるわけではありません。
+
+このサイトは確認済み公開契約を説明します。source JSDoc から prose を生成しません。runtime comment と将来の
+`@orbContract traceable` は orb.js リポジトリ側の責務です。

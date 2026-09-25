@@ -1,0 +1,44 @@
+---
+title: Time Scales and AstroInstant
+description: Understand UTC, UT1, TT, Julian dates, and duration semantics in orb.js.
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - time.AstroInstant
+  - time.deltaT
+  - time.ttMinusUtc
+translationStatus: complete
+sourceSections:
+  - usage.structured-time
+---
+
+Astronomical models use several time scales for different jobs. orb.js keeps
+their roles explicit in the structured API:
+
+| Scale | Role in orb.js |
+|---|---|
+| UTC | civil timestamp input and JavaScript `Date` interoperability |
+| UT1 | Earth rotation; derived from UTC plus `dut1` |
+| TT | ephemeris and dynamical model evaluation |
+
+`AstroInstant` stores an immutable two-part TT Julian date while retaining the
+UTC/Unix representation needed for civil-time interoperability. Create one
+from an ISO timestamp, `Date`, Unix milliseconds, or an existing instant.
+`fromJD` and `fromJD2` require the input scale (`utc`, `ut1`, or `tt`).
+
+`dut1` means UT1−UTC in seconds. It defaults to zero and, when supplied, must
+be between −0.9 and +0.9 seconds. This value is observational input; orb.js
+does not download it.
+
+## Durations and leap seconds
+
+`addSeconds()` and `differenceSeconds()` use the Unix/JavaScript `Date`
+timeline. They remain inverse duration operations across a UTC leap-offset
+change. JavaScript cannot represent the ISO label `23:59:60`, so orb.js does
+not expose that label as a separate instant. Use `differenceTtSeconds()` only
+when the difference between TT coordinate values—including an offset step—is
+specifically required. `addDays(1)` is exactly 86,400 Unix-like seconds.
+
+`AstroInstant` is an orb.js astronomical time class, not `Temporal.Instant`,
+and it does not require the browser Temporal API.

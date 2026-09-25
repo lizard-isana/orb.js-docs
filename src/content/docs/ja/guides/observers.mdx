@@ -1,0 +1,40 @@
+---
+title: 観測地点からの計算
+description: WGS-84 地点から互換または構造化された測心方向を計算します。
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.Observation
+  - root.Observation#azel
+  - observer.createObserver
+  - models.earth-epv00.sunEpv00
+translationStatus: complete
+sourceSections:
+  - usage.compatible-observations
+  - usage.structured-observer
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/observer/observe-sun.mjs?raw';
+
+## 構造化観測
+
+緯度・経度はラジアン、WGS-84 高さは km、時刻は `AstroInstant` です。次の例は
+光行時間、年周光行差、大気差を明示的に有効化し、provenance metadata を要求します。
+
+<Code code={example} lang="js" title="examples/3.1.1/observer/observe-sun.mjs" />
+
+角度はラジアン、`range` は観測者から対象まで、`geocentricDistance` は地心から対象
+までの km です。オプションを省略すると IAU 2006/2000B と測心ベクトル差を使いますが、
+幾何学的で大気差なしです。
+
+`sunEpv00` は JPL DE405 に適合した ERFA EPV00 系列に基づき、1900〜2100 年と
+約1秒角という出典情報を持ちます。互換ルートのモデルを置き換えません。
+
+## 互換観測
+
+`Orb.Observation(...).azel(date)` の地点は度・km です。方位角は北0°・東90°です。
+距離既知の天体・座標は測心化し、単純な `{ ra, dec }`（時・度）は無限遠方向とします。
+`atmospheric_refraction` は返しますが `elevation` へ加算しません。曖昧な座標・単位は
+推測せずエラーになります。

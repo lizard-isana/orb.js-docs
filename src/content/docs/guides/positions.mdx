@@ -1,0 +1,39 @@
+---
+title: Sun, Moon, and Planet Positions
+description: Compute compatible equatorial and ecliptic positions with explicit units.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.Sun
+  - root.Luna
+  - root.Moon
+  - root.Mars
+translationStatus: complete
+sourceSections:
+  - usage.compatible-positions
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/compatible/positions.mjs?raw';
+
+The compatible package root is the shortest path to Sun, Moon, and planet
+positions. It accepts JavaScript `Date` and uses method-specific astronomy
+units.
+
+<Code code={example} lang="js" title="examples/3.1.1/compatible/positions.mjs" />
+
+`radec()` returns right ascension in hours, declination in degrees, and a
+distance. Sun and planets use au; Moon distance is km. Planet `radec()` is
+geocentric and referred to the equinox of date. Planet `xyz()` is heliocentric
+ecliptic J2000 in au.
+
+`Orb.Luna` and `Orb.Moon` are aliases. `Luna.latlng()` returns ecliptic
+longitude/latitude of date in degrees and distance in km; `Luna.xyz()` returns
+an Earth-centered ecliptic vector of date in km. `parallax()` is degrees and
+`phase()` is days since the computed new moon at or before the input.
+
+Compatible planets use the compact VSOP87A data in the default bundle. For
+separately loaded coefficient tables, see [Full VSOP87A](../full-vsop87a/).
+These methods retain legacy apparent-place conventions and do not imply every
+modern correction.

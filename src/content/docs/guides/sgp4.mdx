@@ -1,0 +1,43 @@
+---
+title: TLE, OMM, and SGP4
+description: Parse general perturbations data and propagate an Earth-centered TEME state.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.SGP4
+  - root.Satellite
+  - sgp4.createSatellite
+  - sgp4.parseTle
+  - sgp4.parseOmm
+translationStatus: complete
+sourceSections:
+  - usage.compatible-sgp4
+  - usage.structured-sgp4
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/sgp4/iss.mjs?raw';
+
+`createSatellite()` accepts TLE, CCSDS OMM, and normalized CelesTrak GP JSON.
+`state()` returns an Earth-centered TEME state in km and km/s. `geodetic()`
+uses the required TEME-to-ECEF path and returns WGS-84 latitude, longitude,
+and height in radians/radians/km.
+
+<Code code={example} lang="js" title="examples/3.1.1/sgp4/iss.mjs" />
+
+TLE values are SGP4 **mean elements**, not instantaneous osculating elements.
+Propagation uses WGS-72 gravity constants because the elements are fitted to
+that model; WGS-84 is used for geodesy. `B*` is an SGP4 drag term, not a
+physical ballistic coefficient.
+
+TLE fixed-width numeric and Alpha-5 catalogue forms are accepted. OMM permits
+integer catalogue numbers up to nine digits. Both TLE lines must identify the
+same object. Checksum validation is opt-in with
+`{ validateChecksum: true }`; malformed fields still throw.
+
+Elapsed SGP4 minutes use the reference implementation's UTC-like Julian-date
+convention—the Unix-like duration represented by
+`AstroInstant.differenceSeconds()`, not a TT coordinate difference. Use recent
+elements, retain their epoch, and validate predictions for the operational
+context; there is no universal “valid for N days” interval.

@@ -1,0 +1,33 @@
+---
+title: Frames, Centers, and Origins
+description: Keep coordinate orientation and coordinate origin explicit.
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - frames.makeState
+  - frames.transform
+translationStatus: complete
+sourceSections:
+  - usage.structured-frames
+---
+
+A frame describes axis orientation; a center describes the origin. They are
+independent parts of a state contract. For example, `equatorial-j2000` can be
+used with an Earth or Sun center, and `teme` satellite states are Earth
+centered.
+
+Structured states carry `t`, `frame`, `center`, position `r`, and optionally
+velocity `v`. `makeState()` validates this contract; `transform()` changes a
+supported frame while preserving the stated center. Unknown vocabulary and
+unsupported transform paths throw.
+
+The supported vocabulary covers equatorial and ecliptic J2000, mean and true
+equatorial of date, ecliptic of date, TEME, ECEF, ENU, horizontal, and WGS-84
+geodetic contexts. The implementation includes IAU 2006 precession, IAU 2000B
+nutation, and IAU 1982 Earth rotation where the documented path requires them.
+
+Compatible coordinate objects instead use fields such as
+`coordinate_keywords`, `center_keywords`, or `origin`. Preserve those markers:
+an Earth-centered ecliptic vector must not be mistaken for a heliocentric one
+and translated a second time.

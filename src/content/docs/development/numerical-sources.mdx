@@ -1,0 +1,21 @@
+---
+title: Numerical Sources and Limits
+description: Identify the principal model families and what their provenance does not guarantee.
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+orb.js combines several model families rather than claiming one homogeneous
+accuracy level: established Meeus-style compatible Sun/Moon calculations,
+compact or full VSOP87A planets, IAU 2006/2000B frame transformations, ERFA
+EPV00 Earth/Sun states, WGS-84 geodesy, and Vallado SGP4/SDP4 propagation.
+
+Each family has its own inputs, validity, and omitted effects. EPV00, for
+example, carries a 1900–2100 range and source accuracy statement; SGP4 accuracy
+depends on the particular element set and epoch age. A source citation or
+successful reference-vector test is not a universal end-to-end error bound.
+
+For the interpretation rules users need at calculation time, see
+[Accuracy, Validity, and Provenance](../../concepts/accuracy-provenance/).

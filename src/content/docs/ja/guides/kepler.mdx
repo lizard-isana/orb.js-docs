@@ -1,0 +1,33 @@
+---
+title: Kepler 伝播
+description: 二体問題の状態を伝播し、互換軌道要素の規約を理解します。
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.Kepler
+  - kepler.GM
+  - kepler.propagateKepler
+  - kepler.elementsToState
+  - kepler.stateToElements
+translationStatus: complete
+sourceSections:
+  - usage.compatible-kepler
+  - usage.structured-kepler
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/kepler/propagate.mjs?raw';
+
+構造化 universal-variable ソルバーは km、km/s、秒、ラジアン、km³/s² を使い、
+楕円・放物線・双曲線を上限付きの一経路で扱います。
+
+<Code code={example} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
+
+これは摂動なしの二体伝播で、地球衛星の力学モデルではありません。不正な物理入力や
+非収束はエラーです。`stateToElements()` は円・赤道軌道の特異点規約を定義します。
+
+互換 `Orb.Kepler` は度、au、TT ユリウス日を使います。`semi_major_axis` または
+`periapsis_distance` と、`time_of_periapsis` または `mean_anomaly`＋`epoch` を
+指定します。`xyz()` は au・au/day、`radec()` は時・度・au です。歴史的な
+`Orb.Cartesian` は正確な円・赤道軌道で角度欄が `NaN` になり得ます。

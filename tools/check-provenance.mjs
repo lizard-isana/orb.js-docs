@@ -6,6 +6,7 @@ const provenance = JSON.parse(await fs.readFile('api/snapshots/3.1.1/provenance.
 const project = JSON.parse(await fs.readFile('package.json', 'utf8'));
 const lock = JSON.parse(await fs.readFile('package-lock.json', 'utf8'));
 const installed = JSON.parse(await fs.readFile('node_modules/@lizard-isana/orb/package.json', 'utf8'));
+const sourceManifest = JSON.parse(await fs.readFile('sources/3.1.1/manifest.json', 'utf8'));
 
 assert.equal(target.package, provenance.package.name);
 assert.equal(target.version, provenance.package.version);
@@ -21,5 +22,27 @@ assert.equal(installed.version, target.version, 'installed orb version differs f
 assert.match(provenance.source.commit, /^[0-9a-f]{40}$/);
 assert.equal(provenance.source.tag, `v${target.version}`);
 assert.equal(provenance.inventory.input, 'installed npm artifact');
+assert.equal(sourceManifest.packageVersion, target.version, 'source manifest version differs from stable target');
+assert.equal(sourceManifest.sourceCommit, provenance.source.commit, 'source manifest commit differs from package provenance');
 
-console.log(`Provenance matches installed ${target.package}@${target.version}.`);
+const sourcePaths = new Set();
+for (const document of sourceManifest.documents) {
+  assert.ok(!sourcePaths.has(document.path), `duplicate source document ${document.path}`);
+  sourcePaths.add(document.path);
+  assert.match(document.sha256, /^[0-9a-f]{64}$/, `${document.path}: invalid SHA-256`);
+}
+assert.deepEqual(
+  [...sourcePaths].sort(),
+  ['README.md', 'migration-v2-to-v3.1.en.md', 'migration-v2-to-v3.1.ja.md', 'usage.en.md', 'usage.ja.md'],
+  'source manifest does not describe the complete D2 input set'
+);
+
+const sourceSectionIds = new Set();
+for (const section of sourceManifest.sections) {
+  assert.ok(!sourceSectionIds.has(section.id), `duplicate source section ${section.id}`);
+  sourceSectionIds.add(section.id);
+  assert.ok(section.heading, `${section.id}: missing source heading`);
+  assert.ok(section.canonicalRoute, `${section.id}: missing canonical route`);
+}
+
+console.log(`Provenance matches installed ${target.package}@${target.version}; ${sourcePaths.size} D2 source documents and ${sourceSectionIds.size} section mappings are pinned.`);

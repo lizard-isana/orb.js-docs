@@ -22,6 +22,11 @@ for (const entry of english) {
     [...(entry.data.apiEntries ?? [])].sort(),
     `${counterpart.file}: apiEntries differ from English counterpart`
   );
+  assert.deepEqual(
+    [...(counterpart.data.sourceSections ?? [])].sort(),
+    [...(entry.data.sourceSections ?? [])].sort(),
+    `${counterpart.file}: sourceSections differ from English counterpart`
+  );
 }
 
 for (const entry of japanese) {

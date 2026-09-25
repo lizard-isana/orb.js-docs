@@ -4,7 +4,7 @@ Updated: 2026-09-25
 
 ## Current milestone
 
-D1 — Information architecture and site shell (complete)
+D2 — Package-document migration (complete)
 
 ## Established
 
@@ -87,8 +87,37 @@ before treating either warning as a project defect.
 - Pagefind indexed 21 pages for English and 21 for Japanese.
 - Production link, stable identity, edit-link, and draft-exclusion checks pass.
 
+## D2 checklist
+
+- [x] Pin five package-local source documents by commit and SHA-256.
+- [x] Map 28 source sections to one canonical site route each.
+- [x] Expand Start Here with installation, API-surface choice, and browser usage.
+- [x] Add six shared-concept pages in English and Japanese.
+- [x] Add seven task-oriented guides in English and Japanese.
+- [x] Adapt the v2.4.1→v3.1 and v3.0→v3.1 migration guides.
+- [x] Add environment, numerical-source, fixture, package-architecture, and
+      contribution pages.
+- [x] Store and execute seven shared examples, embedding each in both locales.
+- [x] Validate migrated source mappings and locale parity in CI checks.
+
+## D2 verification
+
+- `npm run check` passes locally on Node 24.14.1 and npm 11.19.0.
+- The site contains 44 stable routes per locale plus one English fallback draft.
+- The production build contains 89 HTML pages: 88 localized stable content
+  pages plus the default 404 page.
+- Pagefind indexes 44 English and 44 Japanese pages.
+- All seven runnable examples execute against `@lizard-isana/orb@3.1.1` and
+  are embedded from the same files in both locales.
+- Provenance checks pin five D2 source documents and 28 canonical section
+  mappings at orb.js commit `3681515d138661420295c2b005f702040515fe55`.
+- Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
+  unchanged.
+
 ## Next
 
-Plan D2 around the package README, usage guides, and migration guides. Map each
-source section to one canonical orientation, concept, guide, reference, or
-migration destination before moving prose, and retain upstream provenance.
+Plan D3 around the 306 reviewed API identifiers. Define reference-entry
+templates and anchors, then complete signatures, defaults, input/output shapes,
+units, frames, centers, time scales, models, corrections, validity, errors,
+aliases, and example coverage without duplicating the D2 concept and guide
+prose.

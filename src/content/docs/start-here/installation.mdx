@@ -1,0 +1,38 @@
+---
+title: Installation
+description: Install orb.js 3.1.1 and load the package in Node.js or a bundler.
+target: stable
+apiVersion: 3.1.1
+contentType: orientation
+translationStatus: complete
+sourceSections:
+  - usage.install
+---
+
+This site documents exactly **`@lizard-isana/orb@3.1.1`**. Pin that version
+when a reproducible calculation or production CDN URL matters.
+
+```sh
+npm install @lizard-isana/orb@3.1.1
+```
+
+Use the package root for the compatible CommonJS or ES-module API:
+
+```js
+const Orb = require('@lizard-isana/orb');
+```
+
+```js
+import * as Orb from '@lizard-isana/orb';
+```
+
+Structured APIs are ES-module subpaths:
+
+```js
+import { AstroInstant } from '@lizard-isana/orb/time';
+import { createObserver } from '@lizard-isana/orb/observer';
+```
+
+Node.js 18 or later is required by the package. The documentation toolchain
+itself uses Node.js 22.12 or later. For classic browser loading and the browser
+support baseline, see [Browser usage](./browser/).

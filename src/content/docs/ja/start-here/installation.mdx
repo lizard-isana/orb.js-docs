@@ -1,0 +1,38 @@
+---
+title: インストール
+description: orb.js 3.1.1 をインストールし、Node.js またはバンドラーから読み込みます。
+target: stable
+apiVersion: 3.1.1
+contentType: orientation
+translationStatus: complete
+sourceSections:
+  - usage.install
+---
+
+このサイトは **`@lizard-isana/orb@3.1.1`** を対象にしています。再現可能な計算や
+本番 CDN URL では、このバージョンを固定してください。
+
+```sh
+npm install @lizard-isana/orb@3.1.1
+```
+
+互換 CommonJS／ES module API はパッケージルートから読み込みます。
+
+```js
+const Orb = require('@lizard-isana/orb');
+```
+
+```js
+import * as Orb from '@lizard-isana/orb';
+```
+
+構造化 API は ES module のサブパスです。
+
+```js
+import { AstroInstant } from '@lizard-isana/orb/time';
+import { createObserver } from '@lizard-isana/orb/observer';
+```
+
+パッケージ利用には Node.js 18 以降が必要です。ドキュメントのツールチェーンは
+Node.js 22.12 以降を使います。classic script と対応ブラウザについては
+[ブラウザで使う](./browser/)を参照してください。

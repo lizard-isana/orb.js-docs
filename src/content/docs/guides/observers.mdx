@@ -1,0 +1,46 @@
+---
+title: Observer Calculations
+description: Compute compatible or structured topocentric directions from a WGS-84 site.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.Observation
+  - root.Observation#azel
+  - observer.createObserver
+  - models.earth-epv00.sunEpv00
+translationStatus: complete
+sourceSections:
+  - usage.compatible-observations
+  - usage.structured-observer
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/observer/observe-sun.mjs?raw';
+
+## Structured observation
+
+Use radians for latitude/longitude, km for WGS-84 height, and an
+`AstroInstant`. This example explicitly enables light time, annual aberration,
+and refraction, then requests provenance metadata.
+
+<Code code={example} lang="js" title="examples/3.1.1/observer/observe-sun.mjs" />
+
+Angles are radians. `range` is observer-to-target distance in km;
+`geocentricDistance` is Earth-center-to-target distance. Without the options
+object, the result uses IAU 2006/2000B frame transforms and topocentric vector
+subtraction but remains geometric and airless.
+
+`sunEpv00` is an optional Earth/Sun model based on the ERFA EPV00 series fitted
+to JPL DE405. It declares a 1900–2100 validity range and approximately
+one-arcsecond source accuracy. It does not replace the compatible root model.
+
+## Compatible observation
+
+`new Orb.Observation({ observer, target }).azel(date)` accepts observer
+latitude/longitude in degrees and altitude in km. Azimuth is north = 0° and
+east = 90°. A supported body or known-distance coordinate is topocentric; a
+plain `{ ra, dec }` direction in hours/degrees is treated as infinitely far
+away. The returned `atmospheric_refraction` is not added to `elevation`.
+
+Ambiguous coordinate or unit combinations throw instead of being guessed.

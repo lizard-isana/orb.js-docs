@@ -1,0 +1,27 @@
+---
+title: 任意の完全版 VSOP87A
+description: 既定 UMD を肥大化させず、完全版惑星係数を登録します。
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.registerVSOP87A
+  - root.hasVSOP87A
+  - vsop87a.mars.MARS_FULL_COEF
+translationStatus: complete
+sourceSections:
+  - usage.full-vsop87a
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/vsop87a/mars-full.mjs?raw';
+
+既定のルート／UMD を小さく保つため、完全版係数は別モジュールです。必要な惑星だけ import・登録します。
+
+<Code code={example} lang="js" title="examples/3.1.1/vsop87a/mars-full.mjs" />
+
+Mercury、Venus、Earth、Mars、Jupiter、Saturn、Uranus、Neptune を提供します。
+一次データと生成の再現性は orb.js リポジトリで検証します。
+
+完全版は係数級数の打ち切りを改善しますが、互換メソッドで省略された光行時間、光行差、重力偏向
+などを追加しません。係数選択は精度予算の一部にすぎません。

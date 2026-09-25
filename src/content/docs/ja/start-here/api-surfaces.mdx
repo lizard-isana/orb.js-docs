@@ -1,0 +1,32 @@
+---
+title: API サーフェスを選ぶ
+description: 互換パッケージルートと構造化サブパスの使い分けを決めます。
+target: stable
+apiVersion: 3.1.1
+contentType: orientation
+translationStatus: complete
+sourceSections:
+  - readme.api-surfaces
+  - usage.api-surfaces
+---
+
+orb.js には相互補完的な二つの公開 API があります。主な判断基準は、計算契約を
+どこまで明示する必要があるかです。
+
+| | 互換パッケージルート | 構造化サブパス |
+|---|---|---|
+| 代表的な import | `@lizard-isana/orb` | `@lizard-isana/orb/time`、`/frames`、`/observer` など |
+| 時刻入力 | JavaScript `Date` | `AstroInstant` |
+| 角度 | 結果ごとに度または時 | ラジアン |
+| 状態の単位 | API ごとの天文単位 | km、km/s、秒 |
+| メタデータ | 従来の keyword 欄 | 座標系・中心・単位・モデル・補正を明示 |
+| 読み込み | CommonJS、ESM、ブラウザ UMD | Node.js またはバンドラー経由の ESM |
+| 適する用途 | 既存アプリと短い同期計算 | 意味を監査できる新しい計算パイプライン |
+
+互換 API は従来の同期的な `Orb.*` を維持し、構造化 API の補正を暗黙に有効化
+しません。構造化 API は厳密な検証と明示的な意味を追加しますが、ルート API を
+置き換えるものではありません。
+
+`/frames` のアダプターを使って併用できます。変換前に互換結果の
+`coordinate_keywords`、`unit_keywords`、中心情報を確認してください。詳しくは
+[互換 API と構造化 API の合成](../concepts/composition/)を参照してください。

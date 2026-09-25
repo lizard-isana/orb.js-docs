@@ -1,0 +1,39 @@
+---
+title: Kepler Propagation
+description: Propagate two-body states and understand compatible element conventions.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.Kepler
+  - kepler.GM
+  - kepler.propagateKepler
+  - kepler.elementsToState
+  - kepler.stateToElements
+translationStatus: complete
+sourceSections:
+  - usage.compatible-kepler
+  - usage.structured-kepler
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/kepler/propagate.mjs?raw';
+
+The structured universal-variable solver uses km, km/s, seconds, radians, and
+km³/s². One bounded path covers elliptic, parabolic, and hyperbolic motion.
+
+<Code code={example} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
+
+This is unperturbed two-body propagation, not an Earth-satellite force model.
+Invalid physical input or failure to converge throws.
+
+`elementsToState()` and `stateToElements()` use structured conventions for
+circular and equatorial singularities: `raan` and/or `argumentOfPeriapsis`
+become zero and the remaining angle carries the physical longitude.
+
+The compatible `Orb.Kepler` accepts degrees, au, and TT Julian dates. Supply
+either `semi_major_axis` or `periapsis_distance`, and either
+`time_of_periapsis` or `mean_anomaly` plus `epoch`. Its `xyz()` returns au and
+au/day; `radec()` returns hours, degrees, and au. Avoid the older
+`Orb.Cartesian` angular fields for exact circular/equatorial states because
+they can be `NaN` under its historical convention.

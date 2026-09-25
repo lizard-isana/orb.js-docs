@@ -1,0 +1,30 @@
+---
+title: Accuracy, Validity, and Provenance
+description: Evaluate model scope without inventing a universal error bound.
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+translationStatus: complete
+sourceSections:
+  - usage.models-accuracy
+---
+
+Accuracy belongs to the complete pipeline—not just a coefficient table. Date,
+input data, frame transformations, corrections, observer geometry, and output
+interpretation all contribute.
+
+- Compatible Sun and Moon use established orb.js/Meeus-style models; the Moon
+  series and compatible nutation are truncated approximations.
+- Compatible planets use compact VSOP87A by default. Full tables improve series
+  truncation but do not add omitted observational corrections.
+- Structured observation uses IAU 2006 precession, IAU 2000B nutation, required
+  IAU 1982 Earth rotation, and WGS-84 observer geometry.
+- EPV00 declares a 1900–2100 validity range and approximately one-arcsecond
+  source accuracy. Extrapolation does not create a new guarantee.
+- SGP4 is checked against reference vectors, but real prediction error depends
+  strongly on element quality, orbit conditions, and time since epoch.
+
+For reproducibility, retain the package version, fixed UTC input, relevant time
+scale data, frame, center, units, model options, observer, corrections, and
+TLE/OMM epoch. The exact package and source revision documented by this site is
+recorded under [Version and Provenance](../../development/version/).

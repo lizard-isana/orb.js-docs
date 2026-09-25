@@ -1,0 +1,31 @@
+---
+title: Optional Full VSOP87A Data
+description: Register full planet coefficients without enlarging the default UMD bundle.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.registerVSOP87A
+  - root.hasVSOP87A
+  - vsop87a.mars.MARS_FULL_COEF
+translationStatus: complete
+sourceSections:
+  - usage.full-vsop87a
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/vsop87a/mars-full.mjs?raw';
+
+Full coefficient modules are published separately so the default package-root
+and UMD bundle remain small. Import and register only the required planets.
+
+<Code code={example} lang="js" title="examples/3.1.1/vsop87a/mars-full.mjs" />
+
+Modules are available for Mercury, Venus, Earth, Mars, Jupiter, Saturn,
+Uranus, and Neptune. Their vendored source and generation are checked for
+reproducibility by the orb.js package repository.
+
+Full tables reduce coefficient-series truncation. They do not add light time,
+aberration, gravitational deflection, or other corrections omitted by a
+compatible method. A coefficient choice is only one part of the complete
+accuracy budget.

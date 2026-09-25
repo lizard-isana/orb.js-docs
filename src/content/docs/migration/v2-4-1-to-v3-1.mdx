@@ -1,0 +1,108 @@
+---
+title: v2.4.1 to v3.1 Migration
+description: Change distribution, review intentional numerical changes, and adopt structured APIs incrementally.
+target: stable
+apiVersion: 3.1.1
+contentType: migration
+translationStatus: complete
+sourceSections:
+  - migration-v2.intro
+  - migration-v2.sequence
+  - migration-v2.distribution
+  - migration-v2.compatibility
+  - migration-v2.structured
+  - migration-v2.checklist
+---
+
+This guide targets the final v2 release, `v2.4.1`. Earlier v2 versions may
+have additional differences. If migration is postponed, pin the immutable
+[`v2.4.1` tag](https://github.com/lizard-isana/orb.js/tree/v2.4.1) and use the
+frozen [`v2` branch](https://github.com/lizard-isana/orb.js/tree/v2).
+
+v3.1 keeps familiar synchronous `Orb.*` calls while correcting numerical and
+semantic issues. A rewrite to structured APIs is not required to upgrade.
+
+## Recommended sequence
+
+1. Change only how the library is loaded; keep existing `Orb.*` calls.
+2. Run application-level numerical tests and review the changes below.
+3. Adopt structured subpaths only where explicit metadata, modern transforms,
+   event searches, or stricter validation are useful.
+
+This order separates packaging failures from astronomical changes.
+
+## Change the distribution
+
+```sh
+npm install @lizard-isana/orb@3.1.1
+```
+
+```js
+// v2
+const Orb = require('orb.js');
+
+// v3.1 CommonJS
+const Orb = require('@lizard-isana/orb');
+
+// v3.1 ES module
+import * as Orb from '@lizard-isana/orb';
+```
+
+In a browser, replace the frozen v2 component files with the complete
+`@lizard-isana/orb@3.1.1/dist/orb.js` UMD build. Do not combine v2 components
+with v3.1.
+
+| v2 file | v3.1 replacement |
+|---|---|
+| `orb.v2.js` | package root or `dist/orb.js` |
+| `orb-core.v2.js` | package root; structured helpers under `/time`, `/frames`, `/geodesy`, `/vocab` |
+| `orb-planetary.v2.js` | package root; optional full VSOP modules are subpaths |
+| `orb-satellite.v2.js` | package root or `/sgp4` |
+| `orb-data-loader.v2.js` | host `fetch`, dynamic `import()`, or another platform loader |
+| `orb-date-handler.v2.js` | JavaScript `Date` or `/time`'s `AstroInstant` |
+
+## Keep calls, review results
+
+Main bodies, `Kepler`, `SGP4`/`Satellite`, `Observation`, `Time`, coordinate
+helpers, and legacy constants remain at the package root. The following changes
+are intentional:
+
+| Area | v2 | v3.1 |
+|---|---|---|
+| Ephemeris time | some series effectively used UTC | ephemeris series use TT internally |
+| Planet/Kepler RA/Dec | results remained near J2000 | results refer consistently to equinox of date |
+| Planet `xyz()` label | frame epoch implicit | `coordinate_keywords` includes `j2000` |
+| Sun RA/Dec distance | km value labeled au | value and label are au |
+| Observer Earth figure | WGS-72-like geometry | WGS-84 geometry |
+| Nearby observations | incomplete topocentric parallax | known-distance targets are topocentric; distance normalized to km |
+| `Time.doy()` | sometimes string/local-time affected | UTC number |
+| `Time.gmst()` | apparent sidereal time under a misleading name | deprecated alias of `gast()`; use `gmst82()` for IAU 1982 mean sidereal time |
+
+At 2026-07-18T12:00:00Z, accumulated precession changes the compatible Mars
+RA/Dec by about 0.40° relative to v2.4.1. Tokyo Moon elevation can change by
+about 1° because v3.1 applies diurnal parallax. These illustrate scale, not an
+error bound or compatibility guarantee.
+
+Ambiguous legacy observation coordinates and units now throw instead of being
+guessed. `Orb.NutationAndObliquity`, metadata globals `VERSION`, `AUTHOR`, and
+`LICENSE`, and internal `Orb.Terms` are not public v3.1 exports. Use separate
+nutation/obliquity functions and package metadata.
+
+## Adopt structured APIs where useful
+
+Structured ESM subpaths use `AstroInstant`, radians, km, km/s, and explicit
+state metadata. Their observation corrections are opt-in and never silently
+change compatible calls. Start with [Choosing an API Surface](../../start-here/api-surfaces/)
+and migrate one boundary at a time.
+
+## Test checklist
+
+- Pin v2.4.1 and v3.1 in separate test environments.
+- Compare fixed UTC instants near actual dates and observer locations.
+- Record units, frame, center, and equinox with saved references.
+- Review Sun distance, planet/Kepler RA/Dec, Moon horizontal coordinates,
+  `Time.doy()`, and `Time.gmst()`.
+- Revalidate thresholds and rise/set assumptions instead of only replacing snapshots.
+- For satellites, reuse the same TLE/OMM and instant and retain epoch age.
+- If adopting structured observation, decide light time, aberration, and
+  refraction for each product.

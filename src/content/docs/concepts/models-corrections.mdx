@@ -1,0 +1,39 @@
+---
+title: Models and Corrections
+description: Separate the base numerical model from optional observational corrections.
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - observer.OBSERVER_DEFAULTS
+  - observer.createObserver
+translationStatus: complete
+---
+
+A model supplies a geometric state; corrections describe additional physical
+or observational effects. Naming both is more useful than calling a result
+simply “apparent” or “accurate.”
+
+Structured observation defaults to modern frame transforms and topocentric
+vector subtraction, but remains geometric and airless. Omitting options is
+equivalent to:
+
+```js
+{
+  frameModel: 'iau2006-2000b',
+  lightTime: false,
+  aberration: false,
+  refraction: false,
+  meta: false
+}
+```
+
+Light time, annual aberration, and atmospheric refraction are independently
+opt-in. Refraction input uses pressure in hPa and temperature in degrees
+Celsius. Compatible calls do not inherit these structured switches.
+
+The observer pipeline does not implement diurnal aberration, gravitational
+light deflection, or polar motion. Other absent environmental effects include
+atmospheric extinction, light pollution, terrain horizons, and satellite
+optical visibility. A result should claim only the corrections its metadata or
+call options actually establish.

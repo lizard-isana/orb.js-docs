@@ -1,0 +1,40 @@
+---
+title: Events and Bounded Searches
+description: Search for rise, set, transit, lunar phases, maxima, and satellite passes.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - events.HORIZON_CONSTANTS
+  - events.riseSetTransit
+  - events.principalPhases
+  - events.satellitePasses
+translationStatus: complete
+sourceSections:
+  - usage.events
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.1.1/events/rise-set.mjs?raw';
+
+All structured event times are `AstroInstant` and public angles are radians.
+This example requests a solar upper-limb crossing by supplying the solar
+semidiameter explicitly.
+
+<Code code={example} lang="js" title="examples/3.1.1/events/rise-set.mjs" />
+
+Without options, rise/set means the geometric body center crossing a
+zero-radian horizon. Satellite passes likewise default to zero minimum
+elevation. `HORIZON_CONSTANTS` publishes standard refraction, semidiameters,
+and conventional horizons, but none is silently selected. Do not combine a
+precombined conventional horizon with the same correction again.
+
+`transit` means upper meridian crossing (topocentric hour angle zero), not the
+numerical elevation maximum. A satellite pass `culmination` is the maximum
+inside that pass window.
+
+Searches are bounded by step, tolerance, iteration, and evaluation limits.
+Exceeding a bound throws instead of returning an unconverged event. Detection
+is sample-based: choose `stepSeconds` shorter than the narrowest feature that
+must be detected. A geometric satellite pass does not establish illumination
+or optical visibility; those result fields are `not-computed`.

@@ -1,0 +1,24 @@
+---
+title: v3.0 から v3.1 へ移行する
+description: 追加された構造化サブパスを採用し、互換経路の修正を確認します。
+target: stable
+apiVersion: 3.1.1
+contentType: migration
+translationStatus: complete
+sourceSections:
+  - usage.migration-v3
+---
+
+v3.1 は package-root API を維持し、`/time`、`/frames`、`/geodesy`、`/vocab`、
+`/kepler`、`/models/earth-epv00`、`/observer`、`/events`、`/sgp4` を追加します。
+任意の完全版 VSOP87A と堅牢化した TLE／OMM parser も追加です。
+
+既存の root 呼び出しに構造化観測の補正は暗黙適用されません。時刻・座標系・中心・単位・補正・
+provenance を明示したい部分から段階的に採用できます。
+
+互換経路の意図的修正には WGS-84 観測地点高さと、未対応・曖昧な観測入力への明示エラーがあります。
+正当な歴史的形式は維持しています。極端な高さを使う場合は snapshot を確認してください。通常の地表付近
+での修正は小さいものです。
+
+v2 利用者は、配布・時刻・歳差・距離単位・測心観測の差も扱う
+[v2.4.1→v3.1](../v2-4-1-to-v3-1/)を参照してください。

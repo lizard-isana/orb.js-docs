@@ -2,9 +2,10 @@
 
 Documentation site for [`@lizard-isana/orb`](https://github.com/lizard-isana/orb.js).
 
-The project is in its repository-and-contract milestone and currently targets
-`@lizard-isana/orb@3.1.1`. The repository remains private until the stable
-content and public API reference are ready for launch.
+The project currently targets `@lizard-isana/orb@3.1.1`. Its bilingual
+orientation, concepts, task guides, and migration content are in place; the
+semantic API reference is the next milestone. The repository remains private
+until the stable reference is ready for launch.
 
 ## Development
 

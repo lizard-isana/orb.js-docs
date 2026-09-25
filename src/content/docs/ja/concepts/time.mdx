@@ -1,0 +1,35 @@
+---
+title: 時刻系と AstroInstant
+description: orb.js の UTC、UT1、TT、ユリウス日、継続時間の意味を理解します。
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - time.AstroInstant
+  - time.deltaT
+  - time.ttMinusUtc
+translationStatus: complete
+sourceSections:
+  - usage.structured-time
+---
+
+天文モデルでは用途ごとに異なる時刻系を使います。構造化 API では役割を明示します。
+
+| 時刻系 | orb.js での役割 |
+|---|---|
+| UTC | 市民時の入力と JavaScript `Date` との相互運用 |
+| UT1 | 地球回転。UTC と `dut1` から導出 |
+| TT | 天体暦・力学モデルの評価 |
+
+`AstroInstant` は不変の2分割 TT ユリウス日と、相互運用に必要な UTC／Unix 表現を
+保持します。ISO、`Date`、Unix ミリ秒、既存 instant から生成できます。`fromJD` と
+`fromJD2` では `utc`、`ut1`、`tt` のいずれかを指定します。
+
+`dut1` は UT1−UTC（秒）で、既定値は0、指定範囲は −0.9〜+0.9秒です。orb.js は
+この観測値をダウンロードしません。
+
+`addSeconds()` と `differenceSeconds()` は Unix／`Date` の時間軸を使います。
+JavaScript は `23:59:60` を表せないため、orb.js も独立した瞬間として公開しません。
+TT 座標値の差が必要な場合だけ `differenceTtSeconds()` を使います。`addDays(1)` は
+正確に86,400の Unix 的な秒です。`AstroInstant` は `Temporal.Instant` ではなく、
+ブラウザの Temporal API に依存しません。

@@ -1,0 +1,32 @@
+---
+title: 互換 API と構造化 API の合成
+description: 従来形式のオブジェクトと明示的な構造化状態を意図的に接続します。
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - frames.adaptLegacyBody
+  - frames.adaptLegacyKepler
+  - frames.adaptLegacyMoon
+  - frames.adaptLegacyPlanet
+  - frames.adaptLegacySatellite
+  - frames.adaptLegacySun
+translationStatus: complete
+sourceSections:
+  - usage.compatible-helpers
+---
+
+全面的な書き換えは不要です。既存境界では互換呼び出しを保ち、状態メタデータや補正を
+明示したい部分だけ構造化モジュールへ移行できます。
+
+`/frames` のアダプターは対応するパッケージルート天体を構造化 body model として包みます。
+元オブジェクトに合うアダプターを選び、`AstroInstant` を渡します。曖昧な単位・原点は
+自動的に安全にならないため、互換オブジェクトの keyword と中心情報を保ってください。
+
+座標面回転は認識した地球中心マーカーを維持します。マーカーのない互換黄道入力は歴史的な
+太陽中心規約を保ち、回転前に地心化します。この互換規則があるため、中心を数値から推測
+してはいけません。
+
+新規コードの状態変換、特に円・赤道 Kepler 軌道の特異点では構造化 API を推奨します。
+古い `Orb.Cartesian` の角度欄は `NaN` になり得ますが、`stateToElements()` は残る角へ
+物理的な経度を持たせる規約を定義しています。

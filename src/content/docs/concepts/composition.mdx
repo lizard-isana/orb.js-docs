@@ -1,0 +1,37 @@
+---
+title: Compatible and Structured Composition
+description: Move deliberately between legacy-shaped objects and explicit structured states.
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - frames.adaptLegacyBody
+  - frames.adaptLegacyKepler
+  - frames.adaptLegacyMoon
+  - frames.adaptLegacyPlanet
+  - frames.adaptLegacySatellite
+  - frames.adaptLegacySun
+translationStatus: complete
+sourceSections:
+  - usage.compatible-helpers
+---
+
+An application does not need an all-at-once rewrite. Keep compatible calls at
+existing boundaries and adopt structured modules where explicit state metadata
+or corrections are valuable.
+
+The `/frames` adapters wrap supported package-root bodies as structured body
+models. Choose the adapter matching the source object, then pass an
+`AstroInstant` through the structured pipeline. Adapters do not make ambiguous
+units or origins safe: compatible objects should carry their documented
+`coordinate_keywords`, `unit_keywords`, and center markers.
+
+Coordinate-plane rotations preserve recognized Earth-center markers.
+Unmarked compatible ecliptic inputs retain historical heliocentric behavior
+and are translated to Earth before rotation. This compatibility rule is why a
+center must be recorded rather than inferred from three numbers.
+
+Prefer structured state conversion for new code, especially around circular or
+equatorial Keplerian singularities. The older `Orb.Cartesian` convention can
+produce `NaN` angular fields there; structured `stateToElements()` defines how
+the remaining longitude is carried.

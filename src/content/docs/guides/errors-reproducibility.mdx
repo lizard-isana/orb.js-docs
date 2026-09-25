@@ -1,0 +1,31 @@
+---
+title: Errors and Reproducibility
+description: Treat validation failures explicitly and preserve the inputs needed to reproduce a result.
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+translationStatus: complete
+sourceSections:
+  - usage.errors
+---
+
+Structured APIs validate finite values, controlled vocabulary, physical
+ranges, unknown options, transform paths, and bounded-search limits. A thrown
+error normally means invalid input, non-convergence, or an unsupported model
+path. Do not replace it with a guessed value or silently ignore it.
+
+For a reproducible result, record:
+
+- the exact package version;
+- the fixed UTC instant and any `dut1` or other time-scale input;
+- frame, center, units, and epoch/equinox;
+- numerical model and optional coefficient set;
+- observer coordinates and WGS-84 height;
+- enabled corrections and known omitted effects; and
+- the original TLE/OMM plus epoch for satellite work.
+
+Tests should use fixed times rather than `new Date()` at execution. Floating
+point assertions should use tolerances justified by the model and task, not by
+the number of digits printed. Preserve metadata next to saved reference values
+so a changed number can be attributed to packaging, inputs, or numerical
+semantics.

@@ -7,10 +7,14 @@ contentType: development
 translationStatus: complete
 ---
 
-このセクションでは、リファレンスの評価に必要な運用・数値計算上の背景を記録
-します。対応環境、モデルの出典と限界、fixture、再現性、パッケージ構造、
-ドキュメントへの貢献規則を扱います。
+このセクションでは、リファレンスの評価に必要な運用・数値計算上の背景を記録します。
 
-まず[対象バージョンとprovenance](./version/)を確認してください。D2では、
-ドキュメントのビルドをorb.jsソースcheckoutへ依存させずに、アルゴリズムと
-モデルの詳細を移行します。
+- [対象バージョンと provenance](./version/)
+- [対応環境](./environments/)
+- [数値モデルの出典と限界](./numerical-sources/)
+- [fixture と再現性](./fixtures/)
+- [package と subpath の構造](./package-architecture/)
+- [ドキュメントへの貢献](./contributing/)
+
+ドキュメントは固定した npm artifact と保存済み snapshot を使い、隣接する orb.js source checkout
+には依存しません。

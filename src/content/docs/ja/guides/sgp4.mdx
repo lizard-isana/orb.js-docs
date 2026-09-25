@@ -1,0 +1,36 @@
+---
+title: TLE・OMM・SGP4
+description: GP データを解析し、地球中心 TEME 状態を伝播します。
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.SGP4
+  - root.Satellite
+  - sgp4.createSatellite
+  - sgp4.parseTle
+  - sgp4.parseOmm
+translationStatus: complete
+sourceSections:
+  - usage.compatible-sgp4
+  - usage.structured-sgp4
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/sgp4/iss.mjs?raw';
+
+`createSatellite()` は TLE、CCSDS OMM、正規化可能な CelesTrak GP JSON を受け付けます。
+`state()` は地球中心 TEME を km・km/s、`geodetic()` は必要な TEME→ECEF 経路を使い、
+WGS-84 の緯度・経度・高さをラジアン・ラジアン・km で返します。
+
+<Code code={example} lang="js" title="examples/3.1.1/sgp4/iss.mjs" />
+
+TLE は SGP4 **平均軌道要素**で、瞬時の接触軌道要素ではありません。伝播は要素が適合された
+WGS-72、測地変換は WGS-84 を使います。`B*` は SGP4 の抗力項で、物理的弾道係数ではありません。
+
+固定幅数値と Alpha-5 の TLE、最大9桁の OMM カタログ番号に対応します。2行の物体番号は一致
+する必要があります。checksum 検証は `{ validateChecksum: true }` で有効化します。
+
+経過分は参照実装の UTC 的ユリウス日規約、つまり `differenceSeconds()` と同じ Unix 的な
+継続時間を使います。新しい要素と元期を保持し、用途に応じて検証してください。一律の
+「N日間有効」という期間はありません。

@@ -1,0 +1,25 @@
+---
+title: Contributing Documentation
+description: Keep content bilingual, versioned, testable, and attributable to its source.
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+sourceSections:
+  - readme.development
+---
+
+Before changing the site, read `AGENT.md`, `.ai/ARCHITECTURE.md`,
+`.ai/STATUS.md`, and the active plan. Stable pages must target the exact npm
+version; `draft` controls publication and is not a substitute for API-version
+metadata.
+
+Keep English and Japanese slugs aligned. Store a runnable example once under
+`examples/<version>/`, import that source into MDX, and keep its inputs fixed
+and offline. Technical prose should name relevant units, frames, centers, time
+scales, defaults, corrections, omitted effects, and validity.
+
+Run `npm run check` before committing. It validates schemas, provenance,
+inventory coverage, content contracts, locale parity, examples, the production
+build, links, search, and draft exclusion. Cross-cutting decisions and
+milestone status belong under `.ai/`, not in the short repository entrypoint.

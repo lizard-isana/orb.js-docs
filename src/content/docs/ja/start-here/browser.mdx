@@ -1,0 +1,56 @@
+---
+title: ブラウザで使う
+description: 互換 UMD ビルドを読み込み、対応ブラウザを確認します。
+target: stable
+apiVersion: 3.1.1
+contentType: orientation
+apiEntries:
+  - compatibility.checkCompatibility
+  - compatibility.BROWSER_BASELINE
+translationStatus: complete
+sourceSections:
+  - readme.browser
+---
+
+classic script 用の完全版は `dist/orb.js` で、互換 API を `window.Orb` として公開します。
+
+```html
+<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js"></script>
+<script>
+  const moon = new Orb.Luna().radec(new Date());
+</script>
+```
+
+本番ではバージョンを固定してください。UMD には互換 `Orb.*` と互換性診断が含まれますが、
+構造化 ESM サブパスと任意の完全版 VSOP87A テーブルは含まれません。
+
+## 事前診断
+
+メインバンドルの読み込み前に、非対応環境を表示できます。
+
+```html
+<div id="orb-status"></div>
+<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb-compat.min.js"></script>
+<script>
+  var report = OrbCompatibility.checkCompatibility();
+  if (!report.supported) {
+    document.getElementById('orb-status').textContent = report.message;
+  } else {
+    var script = document.createElement('script');
+    script.src = 'https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js';
+    document.head.appendChild(script);
+  }
+</script>
+```
+
+診断は必要な組み込み機能を検査します。user agent 解析、実行時コンパイルによる構文検査、
+global の変更、自動ログ、polyfill、UI 表示は行いません。
+
+## 対応範囲
+
+Chrome／Edge 92+、Firefox 90+、Safari／iOS Safari 15.4+、Chrome for Android
+92+、Firefox for Android 90+ が基準です。IE 11、EdgeHTML、Opera Mini、KaiOS
+2.5、旧ブラウザは非対応で、組み込み WebView は別途保証しません。
+
+構造化サブパスには package-aware bundler を使います。bare import には import map
+などが必要で、3.1.1 は CDN URL からの ESM サブパス直接読み込みを対応経路にしていません。

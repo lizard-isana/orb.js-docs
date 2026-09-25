@@ -1,0 +1,34 @@
+---
+title: Choosing an API Surface
+description: Decide when to use the compatible package root or structured subpaths.
+target: stable
+apiVersion: 3.1.1
+contentType: orientation
+translationStatus: complete
+sourceSections:
+  - readme.api-surfaces
+  - usage.api-surfaces
+---
+
+orb.js has two complementary public surfaces. Choosing one is mainly a choice
+about how explicit the calculation contract needs to be.
+
+| | Compatible package root | Structured subpaths |
+|---|---|---|
+| Typical import | `@lizard-isana/orb` | `@lizard-isana/orb/time`, `/frames`, `/observer`, etc. |
+| Time input | JavaScript `Date` | `AstroInstant` |
+| Angles | degrees or hours, per result | radians |
+| State units | API-specific astronomy units | km, km/s, seconds |
+| Metadata | legacy keyword fields | explicit frame, center, units, models, corrections |
+| Loading | CommonJS, ESM, browser UMD | ESM through Node.js or a package-aware bundler |
+| Best fit | established applications and short synchronous calculations | new pipelines needing auditable semantics |
+
+The compatible API preserves established synchronous `Orb.*` call shapes and
+does not silently enable structured correction options. Structured APIs add
+strict validation and explicit semantics; they do not replace the package
+root.
+
+You can mix both surfaces through the adapters exported by `/frames`. Keep the
+boundary visible: inspect compatible `coordinate_keywords`, `unit_keywords`,
+and center markers before converting a result into a structured state. See
+[Compatible and structured composition](../concepts/composition/).

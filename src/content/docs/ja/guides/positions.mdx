@@ -1,0 +1,33 @@
+---
+title: 太陽・月・惑星の位置
+description: 単位を確認しながら互換 API で赤道・黄道座標を計算します。
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - root.Sun
+  - root.Luna
+  - root.Moon
+  - root.Mars
+translationStatus: complete
+sourceSections:
+  - usage.compatible-positions
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/compatible/positions.mjs?raw';
+
+互換パッケージルートは太陽・月・惑星の位置を得る最短経路です。JavaScript `Date` を
+受け付け、メソッドごとに定めた天文単位を使います。
+
+<Code code={example} lang="js" title="examples/3.1.1/compatible/positions.mjs" />
+
+`radec()` は赤経を時、赤緯を度、距離を返します。太陽・惑星の距離は au、月は km です。
+惑星 `radec()` は地心・当日分点、`xyz()` は太陽中心黄道 J2000・au です。
+
+`Orb.Luna` と `Orb.Moon` は別名です。`latlng()` は当日黄道の経緯度（度）と距離（km）、
+`xyz()` は地心黄道の直交座標（km）、`parallax()` は度、`phase()` は指定時刻以前の
+計算上の新月からの日数を返します。
+
+既定の惑星は短縮版 VSOP87A を使います。[完全版](../full-vsop87a/)も、互換メソッドで
+省略された現代的な補正を自動追加するものではありません。

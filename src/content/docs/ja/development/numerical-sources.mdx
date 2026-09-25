@@ -1,0 +1,17 @@
+---
+title: 数値モデルの出典と限界
+description: 主なモデル群と provenance が保証しないものを確認します。
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+orb.js は一律精度の単一モデルではなく、Meeus 系の互換 Sun／Moon、短縮版・完全版 VSOP87A、
+IAU 2006/2000B 座標変換、ERFA EPV00、WGS-84、Vallado SGP4／SDP4 を組み合わせます。
+
+モデルごとに入力、有効範囲、省略効果が異なります。EPV00 は 1900〜2100 年と出典精度を持ち、
+SGP4 精度は要素と元期からの時間に依存します。出典や参照 vector test は、end-to-end の一律誤差
+範囲を意味しません。
+
+利用時の解釈は[精度・有効範囲・provenance](../../concepts/accuracy-provenance/)を参照してください。

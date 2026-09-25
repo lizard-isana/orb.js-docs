@@ -1,0 +1,95 @@
+---
+title: v2.4.1 から v3.1 へ移行する
+description: 配布を変更し、意図的な数値変更を確認し、構造化 API を段階的に採用します。
+target: stable
+apiVersion: 3.1.1
+contentType: migration
+translationStatus: complete
+sourceSections:
+  - migration-v2.intro
+  - migration-v2.sequence
+  - migration-v2.distribution
+  - migration-v2.compatibility
+  - migration-v2.structured
+  - migration-v2.checklist
+---
+
+このガイドは v2 最終版 `v2.4.1` を対象にします。それ以前には追加の差があり得ます。
+移行を保留する場合は不変の [`v2.4.1` タグ](https://github.com/lizard-isana/orb.js/tree/v2.4.1)
+と凍結済み [`v2` ブランチ](https://github.com/lizard-isana/orb.js/tree/v2)を使ってください。
+
+v3.1 は同期的な `Orb.*` を保ちながら数値・意味上の問題を修正します。アップグレードに
+構造化 API への全面書き換えは不要です。
+
+## 推奨手順
+
+1. 読み込み方法だけ変更し、既存の `Orb.*` 呼び出しを保つ。
+2. アプリケーションの数値テストを行い、下記の変更を確認する。
+3. 明示的 metadata、現代的変換、イベント探索、厳密検証が必要な部分だけ構造化サブパスを使う。
+
+この順序で、配布の問題と天文計算の変更を分けられます。
+
+## 配布を変更する
+
+```sh
+npm install @lizard-isana/orb@3.1.1
+```
+
+```js
+// v2
+const Orb = require('orb.js');
+// v3.1 CommonJS
+const Orb = require('@lizard-isana/orb');
+// v3.1 ES module
+import * as Orb from '@lizard-isana/orb';
+```
+
+ブラウザでは v2 component を `@lizard-isana/orb@3.1.1/dist/orb.js` に置き換えます。
+v2 と v3.1 のファイルを混在させないでください。
+
+| v2 ファイル | v3.1 の置き換え先 |
+|---|---|
+| `orb.v2.js` | package root または `dist/orb.js` |
+| `orb-core.v2.js` | package root。構造化 helper は `/time`、`/frames`、`/geodesy`、`/vocab` |
+| `orb-planetary.v2.js` | package root。完全版 VSOP は任意の subpath |
+| `orb-satellite.v2.js` | package root または `/sgp4` |
+| `orb-data-loader.v2.js` | `fetch`、dynamic `import()`、platform loader |
+| `orb-date-handler.v2.js` | `Date` または `/time` の `AstroInstant` |
+
+## 呼び出しを保ち、結果を確認する
+
+主要天体、`Kepler`、`SGP4`／`Satellite`、`Observation`、`Time`、座標 helper、従来定数は
+package root に残ります。次は意図的な変更です。
+
+| 項目 | v2 | v3.1 |
+|---|---|---|
+| 天体暦時刻 | 一部系列が実質 UTC | 内部で TT |
+| 惑星・Kepler RA/Dec | J2000 付近 | 当日分点へ統一 |
+| 惑星 `xyz()` label | 元期が暗黙 | `j2000` を明記 |
+| 太陽距離 | km 値を au と表示 | 値・表示とも au |
+| 観測地点地球形状 | WGS-72 相当 | WGS-84 |
+| 近距離観測 | 測心視差が不完全 | 距離既知は測心化し km へ統一 |
+| `Time.doy()` | string／local time の影響あり | UTC の number |
+| `Time.gmst()` | 名前に反して視恒星時 | `gast()` の非推奨 alias。平均恒星時は `gmst82()` |
+
+2026-07-18T12:00:00Z の火星 RA/Dec は歳差により v2.4.1 から約0.40°、東京の月の仰角は
+日周視差により約1°変わる場合があります。変更規模の例で、誤差範囲ではありません。
+
+曖昧な互換観測入力は推測せず例外になります。`Orb.NutationAndObliquity`、metadata global、
+内部 `Orb.Terms` は公開しません。個別関数と package metadata を使います。
+
+## 必要な部分だけ構造化 API へ
+
+構造化 ESM は `AstroInstant`、ラジアン、km、km/s、明示状態を使います。補正は opt-in で、
+互換呼び出しを暗黙に変えません。[API サーフェスの選択](../../start-here/api-surfaces/)から始め、
+境界ごとに移行してください。
+
+## テスト checklist
+
+- v2.4.1 と v3.1 を別環境へ固定する。
+- 実利用する年代・地点に近い固定 UTC を比較する。
+- 参照値に単位・座標系・中心・分点を添える。
+- 太陽距離、惑星／Kepler RA/Dec、月の地平座標、`doy()`、`gmst()` を確認する。
+- snapshot 置換だけでなく threshold と出没前提を再検証する。
+- 衛星では同じ TLE／OMM と時刻を使い、元期からの経過を残す。
+- 構造化観測の光行時間・光行差・大気差を製品ごとに決める。

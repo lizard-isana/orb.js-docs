@@ -1,0 +1,62 @@
+---
+title: Browser Usage
+description: Load the compatible UMD build and check the supported browser baseline.
+target: stable
+apiVersion: 3.1.1
+contentType: orientation
+apiEntries:
+  - compatibility.checkCompatibility
+  - compatibility.BROWSER_BASELINE
+translationStatus: complete
+sourceSections:
+  - readme.browser
+---
+
+The complete classic browser build is `dist/orb.js`. It exposes the compatible
+API as `window.Orb`:
+
+```html
+<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js"></script>
+<script>
+  const moon = new Orb.Luna().radec(new Date());
+</script>
+```
+
+Pin the package version in production. The UMD build includes the compatible
+`Orb.*` surface and compatibility diagnostic, but not the structured ESM
+subpaths or optional full VSOP87A tables.
+
+## Preflight
+
+An application can report an unsupported runtime before loading the main
+bundle:
+
+```html
+<div id="orb-status"></div>
+<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb-compat.min.js"></script>
+<script>
+  var report = OrbCompatibility.checkCompatibility();
+  if (!report.supported) {
+    document.getElementById('orb-status').textContent = report.message;
+  } else {
+    var script = document.createElement('script');
+    script.src = 'https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js';
+    document.head.appendChild(script);
+  }
+</script>
+```
+
+The diagnostic checks required built-ins. It does not parse user-agent strings,
+probe syntax with runtime compilation, mutate globals, log automatically, add
+polyfills, or display UI.
+
+## Support baseline
+
+The declared baseline is Chrome and Edge 92+, Firefox 90+, Safari and iOS
+Safari 15.4+, Chrome for Android 92+, and Firefox for Android 90+. IE 11,
+EdgeHTML, Opera Mini, KaiOS 2.5, and older browsers are unsupported. Embedded
+web views are not guaranteed separately.
+
+Use a package-aware bundler for structured subpaths. Native bare imports need
+an import map or URL mapping; direct CDN ESM subpath loading is not a supported
+entry path in 3.1.1.

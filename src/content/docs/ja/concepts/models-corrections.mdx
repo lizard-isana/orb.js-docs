@@ -1,0 +1,33 @@
+---
+title: モデルと補正
+description: 基礎となる数値モデルと任意の観測補正を分けて扱います。
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - observer.OBSERVER_DEFAULTS
+  - observer.createObserver
+translationStatus: complete
+---
+
+モデルは幾何学的な状態を供給し、補正は追加の物理・観測効果を表します。「視位置」や
+「高精度」とだけ呼ぶより、両方を明記する方が有用です。
+
+構造化観測の既定値は現代的な座標変換と測心ベクトル差を使いますが、幾何学的で大気差
+なしです。オプション省略は次と同じです。
+
+```js
+{
+  frameModel: 'iau2006-2000b',
+  lightTime: false,
+  aberration: false,
+  refraction: false,
+  meta: false
+}
+```
+
+光行時間、年周光行差、大気差は個別に有効化します。気圧は hPa、気温は摂氏です。
+互換呼び出しにこれらのスイッチは引き継がれません。
+
+observer は日周光行差、重力による光の偏向、極運動を実装しません。大気減光、光害、
+地形の地平線、衛星の光学的可視性も、明記がない限りモデル化しません。

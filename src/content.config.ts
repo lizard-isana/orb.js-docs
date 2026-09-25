@@ -19,6 +19,7 @@ export const collections = {
           'development'
         ]),
         apiEntries: z.array(z.string()).default([]),
+        sourceSections: z.array(z.string()).default([]),
         translationStatus: z.enum(['complete', 'fallback', 'partial'])
       })
     })

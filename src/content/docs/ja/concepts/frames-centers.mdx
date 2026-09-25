@@ -1,0 +1,27 @@
+---
+title: 座標系・中心・原点
+description: 軸の向きと座標の原点を分けて明示します。
+target: stable
+apiVersion: 3.1.1
+contentType: concept
+apiEntries:
+  - frames.makeState
+  - frames.transform
+translationStatus: complete
+sourceSections:
+  - usage.structured-frames
+---
+
+frame は軸の向き、center は原点を表し、状態契約の独立した要素です。たとえば
+`equatorial-j2000` は地球中心にも太陽中心にもなり、衛星の `teme` 状態は地球中心です。
+
+構造化状態は `t`、`frame`、`center`、位置 `r`、任意の速度 `v` を持ちます。
+`makeState()` はこの契約を検証し、`transform()` は中心を維持して対応する座標系へ
+変換します。未知の語彙や未対応経路はエラーになります。
+
+語彙には赤道・黄道 J2000、当日の平均・真赤道、当日黄道、TEME、ECEF、ENU、地平、
+WGS-84 測地コンテキストがあります。実装は IAU 2006 歳差、IAU 2000B 章動、必要な
+経路の IAU 1982 地球回転を含みます。
+
+互換座標は `coordinate_keywords`、`center_keywords`、`origin` などを使います。
+これらを維持し、地心黄道ベクトルを太陽中心と誤認して二重に平行移動しないでください。

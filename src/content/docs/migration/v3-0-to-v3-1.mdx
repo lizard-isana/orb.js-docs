@@ -1,0 +1,28 @@
+---
+title: v3.0 to v3.1 Migration
+description: Adopt additive structured subpaths and review compatible-path corrections.
+target: stable
+apiVersion: 3.1.1
+contentType: migration
+translationStatus: complete
+sourceSections:
+  - usage.migration-v3
+---
+
+v3.1 keeps the package-root API and adds `/time`, `/frames`, `/geodesy`,
+`/vocab`, `/kepler`, `/models/earth-epv00`, `/observer`, `/events`, and `/sgp4`.
+Optional full VSOP87A modules and hardened TLE/OMM parsing are also additive.
+
+Existing package-root calls do not silently receive structured observation
+corrections. Adopt the new modules incrementally when explicit time, frame,
+center, unit, correction, or provenance contracts are useful.
+
+Intentional compatible-path corrections include WGS-84 observer-height
+handling and explicit errors for unsupported or ambiguous observation input.
+Historical valid forms remain supported. Review observer snapshots for
+applications using extreme observer heights; the correction near ordinary
+surface locations is small.
+
+Applications still on v2 should follow the separate
+[v2.4.1-to-v3.1 guide](../v2-4-1-to-v3-1/), which also covers packaging, time,
+precession, distance-unit, and topocentric-observation differences.

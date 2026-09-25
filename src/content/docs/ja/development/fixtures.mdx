@@ -1,0 +1,17 @@
+---
+title: Fixture と再現性
+description: 決定的な入力と意味のある数値 assertion を保ちます。
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+ドキュメント例は固定時刻、埋め込み TLE／OMM、network 非依存です。正確に固定した package で実行し、
+表示ソースも `examples/3.1.1/` から import するため、試験版と表示版が分かれません。
+
+数値 test では単位を明記し、モデルに合う tolerance を使います。現在時刻、過剰な小数桁 assertion、
+座標系・中心・元期・補正・モデルを欠く snapshot は避けます。
+
+algorithm reference vector と生成 data の再現性は package repository が担当します。このサイトは例と
+observable inventory を検証し、runtime test suite は複製しません。

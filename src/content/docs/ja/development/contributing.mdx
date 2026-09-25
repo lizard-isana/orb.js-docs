@@ -1,0 +1,20 @@
+---
+title: ドキュメントへの貢献
+description: 英日対応、version、実行可能性、出典を維持します。
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+sourceSections:
+  - readme.development
+---
+
+変更前に `AGENT.md`、`.ai/ARCHITECTURE.md`、`.ai/STATUS.md`、active plan を読みます。
+stable page は正確な npm version を対象にします。`draft` は公開状態であり、API version metadata の
+代わりではありません。
+
+英日 slug を一致させます。実行例は `examples/<version>/` に一度だけ置き、同じ source を MDX へ import
+し、固定・offline 入力を使います。単位、座標系、中心、時刻系、既定値、補正、省略効果、有効範囲を明記します。
+
+commit 前に `npm run check` を実行します。schema、provenance、inventory、content contract、locale、例、build、
+link、search、draft 除外を検証します。横断判断と milestone 状態は短い entrypoint ではなく `.ai/` に残します。

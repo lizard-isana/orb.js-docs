@@ -37,21 +37,37 @@ export default defineConfig({
           translations: { ja: 'はじめに' },
           items: [
             { label: 'Overview', translations: { ja: '概要' }, slug: 'start-here' },
-            { label: 'Quick Start', translations: { ja: 'クイックスタート' }, slug: 'start-here/quick-start' }
+            { label: 'Installation', translations: { ja: 'インストール' }, slug: 'start-here/installation' },
+            { label: 'Quick Start', translations: { ja: 'クイックスタート' }, slug: 'start-here/quick-start' },
+            { label: 'Choosing an API', translations: { ja: 'APIを選ぶ' }, slug: 'start-here/api-surfaces' },
+            { label: 'Browser Usage', translations: { ja: 'ブラウザで使う' }, slug: 'start-here/browser' }
           ]
         },
         {
           label: 'Core Concepts',
           translations: { ja: '基本概念' },
           items: [
-            { label: 'Concept Map', translations: { ja: '概念マップ' }, slug: 'concepts' }
+            { label: 'Concept Map', translations: { ja: '概念マップ' }, slug: 'concepts' },
+            { label: 'Time Scales', translations: { ja: '時刻系' }, slug: 'concepts/time' },
+            { label: 'Frames and Centers', translations: { ja: '座標系と中心' }, slug: 'concepts/frames-centers' },
+            { label: 'Units and State', translations: { ja: '単位と状態' }, slug: 'concepts/units-state' },
+            { label: 'Models and Corrections', translations: { ja: 'モデルと補正' }, slug: 'concepts/models-corrections' },
+            { label: 'Accuracy and Provenance', translations: { ja: '精度とprovenance' }, slug: 'concepts/accuracy-provenance' },
+            { label: 'API Composition', translations: { ja: 'APIの合成' }, slug: 'concepts/composition' }
           ]
         },
         {
           label: 'Guides',
           translations: { ja: 'ガイド' },
           items: [
-            { label: 'Guide Map', translations: { ja: 'ガイド一覧' }, slug: 'guides' }
+            { label: 'Guide Map', translations: { ja: 'ガイド一覧' }, slug: 'guides' },
+            { label: 'Positions', translations: { ja: '天体の位置' }, slug: 'guides/positions' },
+            { label: 'Observers', translations: { ja: '観測地点' }, slug: 'guides/observers' },
+            { label: 'Kepler', slug: 'guides/kepler' },
+            { label: 'SGP4', slug: 'guides/sgp4' },
+            { label: 'Events', translations: { ja: 'イベント' }, slug: 'guides/events' },
+            { label: 'Full VSOP87A', translations: { ja: '完全版VSOP87A' }, slug: 'guides/full-vsop87a' },
+            { label: 'Errors and Reproducibility', translations: { ja: 'エラーと再現性' }, slug: 'guides/errors-reproducibility' }
           ]
         },
         {
@@ -77,7 +93,9 @@ export default defineConfig({
           label: 'Migration',
           translations: { ja: '移行' },
           items: [
-            { label: 'Migration Map', translations: { ja: '移行ガイド一覧' }, slug: 'migration' }
+            { label: 'Migration Map', translations: { ja: '移行ガイド一覧' }, slug: 'migration' },
+            { label: 'v2.4.1 to v3.1', translations: { ja: 'v2.4.1からv3.1' }, slug: 'migration/v2-4-1-to-v3-1' },
+            { label: 'v3.0 to v3.1', translations: { ja: 'v3.0からv3.1' }, slug: 'migration/v3-0-to-v3-1' }
           ]
         },
         {
@@ -85,7 +103,12 @@ export default defineConfig({
           translations: { ja: '開発とモデル' },
           items: [
             { label: 'Overview', translations: { ja: '概要' }, slug: 'development' },
-            { label: 'Version and Provenance', translations: { ja: 'バージョンとprovenance' }, slug: 'development/version' }
+            { label: 'Version and Provenance', translations: { ja: 'バージョンとprovenance' }, slug: 'development/version' },
+            { label: 'Environments', translations: { ja: '対応環境' }, slug: 'development/environments' },
+            { label: 'Numerical Sources', translations: { ja: '数値モデルの出典' }, slug: 'development/numerical-sources' },
+            { label: 'Fixtures', translations: { ja: 'Fixture' }, slug: 'development/fixtures' },
+            { label: 'Package Architecture', translations: { ja: 'Package構造' }, slug: 'development/package-architecture' },
+            { label: 'Contributing', translations: { ja: '貢献方法' }, slug: 'development/contributing' }
           ]
         }
       ]

@@ -1,0 +1,34 @@
+---
+title: イベントと上限付き探索
+description: 出・没・南中・月相・極大・衛星パスを探索します。
+target: stable
+apiVersion: 3.1.1
+contentType: guide
+apiEntries:
+  - events.HORIZON_CONSTANTS
+  - events.riseSetTransit
+  - events.principalPhases
+  - events.satellitePasses
+translationStatus: complete
+sourceSections:
+  - usage.events
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.1.1/events/rise-set.mjs?raw';
+
+イベント時刻は `AstroInstant`、公開角度はラジアンです。次の例は太陽の視半径を明示して、
+上縁の地平線通過を求めます。
+
+<Code code={example} lang="js" title="examples/3.1.1/events/rise-set.mjs" />
+
+既定の出没は天体中心が0ラジアンの幾何学的地平線を通過する時刻です。衛星パスも最小仰角0が
+既定です。`HORIZON_CONSTANTS` は標準大気差、視半径、慣用地平線を公開しますが、暗黙には
+選びません。合成済み地平線に同じ補正を重ねないでください。
+
+`transit` は測心時角0の上方子午線通過で、仰角最大とは限りません。衛星パスの
+`culmination` は区間内の最大仰角です。
+
+探索には step、tolerance、iteration、evaluation の上限があり、超過は未収束値ではなく
+例外になります。標本化に基づくため、検出すべき最短現象より `stepSeconds` を短くします。
+幾何学的パスは照明や目視可能性を意味せず、それらは `not-computed` です。

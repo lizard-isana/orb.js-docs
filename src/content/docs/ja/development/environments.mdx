@@ -1,0 +1,18 @@
+---
+title: 対応環境
+description: runtime とドキュメント toolchain の対応範囲。
+target: stable
+apiVersion: 3.1.1
+contentType: development
+translationStatus: complete
+---
+
+package 利用者は Node.js 18 以降が必要です。構造化 subpath は ESM、package root は CommonJS と
+ESM に対応し、classic UMD は互換ブラウザ API 用です。
+
+ブラウザ基準は Chrome／Edge 92+、Firefox 90+、Safari／iOS Safari 15.4+、Chrome for Android
+92+、Firefox for Android 90+ です。polyfill は含まず、IE 11、EdgeHTML、Opera Mini、KaiOS 2.5、
+旧 engine は非対応です。
+
+ドキュメントリポジトリは Astro／Starlight のため Node.js 22.12+ を使います。この条件は orb.js
+利用者の runtime baseline を変更しません。
