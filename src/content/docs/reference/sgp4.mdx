@@ -1,0 +1,15 @@
+---
+title: SGP4 API
+description: TLE and OMM parsing plus SGP4 propagation with explicit TEME/WGS-72 semantics.
+target: stable
+apiVersion: 3.1.1
+contentType: reference
+translationStatus: complete
+---
+
+import ApiInventory from '../../../components/ApiInventory.astro';
+
+Import from `@lizard-isana/orb/sgp4`. TLE and OMM values are mean elements;
+propagated states use TEME and the SGP4 WGS-72 gravity constants.
+
+<ApiInventory subpaths={['./sgp4']} />

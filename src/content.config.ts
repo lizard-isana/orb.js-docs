@@ -8,9 +8,18 @@ export const collections = {
     loader: docsLoader(),
     schema: docsSchema({
       extend: z.object({
-        apiVersion: z.string().optional(),
+        target: z.enum(['stable', 'next']),
+        apiVersion: z.string(),
+        contentType: z.enum([
+          'orientation',
+          'concept',
+          'guide',
+          'reference',
+          'migration',
+          'development'
+        ]),
         apiEntries: z.array(z.string()).default([]),
-        translationStatus: z.enum(['complete', 'fallback', 'partial']).optional()
+        translationStatus: z.enum(['complete', 'fallback', 'partial'])
       })
     })
   }),

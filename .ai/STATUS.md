@@ -4,7 +4,7 @@ Updated: 2026-09-25
 
 ## Current milestone
 
-D0 — Repository and contract (complete)
+D1 — Information architecture and site shell (complete)
 
 ## Established
 
@@ -60,8 +60,35 @@ directive and a Starlight default-404 lookup warning. The build, routes,
 search index, and checks still complete successfully. Track upstream behavior
 before treating either warning as a project defect.
 
+## D1 checklist
+
+- [x] Require target, API version, content type, translation status, and API
+      identifiers through the shared content schema.
+- [x] Create stable Start Here, Core Concepts, Guides, API Reference,
+      Migration, and Development and Models routes in both locales.
+- [x] Create an index page for every supported package root/subpath group.
+- [x] Configure deliberate sidebar order with matching Japanese labels.
+- [x] Display `orb.js 3.1.1` globally and add a version/provenance page.
+- [x] Add source repository and per-page edit links.
+- [x] Verify Pagefind indexes equal English and Japanese page sets.
+- [x] Keep the 3.2 traceable page local-only with independent `next` and
+      `draft` metadata.
+- [x] Keep CI verification-only with no deployment workflow.
+
+## D1 verification
+
+- The user confirmed that `npm run dev` starts the local preview.
+- `npm run check` passes with 43 content files: 21 stable routes per locale
+  plus one English fallback draft.
+- Content checks recognize 306 valid API IDs and map all 19 importable module
+  groups to real reference pages.
+- Astro generated 43 production HTML pages: 42 localized content pages and
+  the default 404 page.
+- Pagefind indexed 21 pages for English and 21 for Japanese.
+- Production link, stable identity, edit-link, and draft-exclusion checks pass.
+
 ## Next
 
-Begin D1 by using the accepted inventory to refine navigation and reference
-page granularity. Keep the current D0 index pages as generated-fact views; do
-not mistake them for the complete semantic reference planned for D2–D3.
+Plan D2 around the package README, usage guides, and migration guides. Map each
+source section to one canonical orientation, concept, guide, reference, or
+migration destination before moving prose, and retain upstream provenance.

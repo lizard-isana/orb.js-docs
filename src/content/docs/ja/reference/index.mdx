@@ -1,0 +1,22 @@
+---
+title: APIリファレンス
+description: orb.js 3.1.1のサポート対象パッケージ入口と安定API ID。
+target: stable
+apiVersion: 3.1.1
+contentType: reference
+translationStatus: complete
+---
+
+このリファレンスは、実際に公開された3.1.1成果物のパッケージ境界に従います。
+D0の索引表は名前とaliasを列挙し、D3でシグネチャ、単位、座標系、中心天体、
+モデル、補正、例外、返り値の意味上の契約を追加します。
+
+- [パッケージルート](./package-root/)と[`/compatibility`](./compatibility/)
+- [`/time`](./time/)、[`/frames`](./frames/)、[`/geodesy`](./geodesy/)
+- [`/vocab`](./vocab/)と[`/kepler`](./kepler/)
+- [`/models/earth-epv00`](./earth-epv00/)
+- [`/observer`](./observer/)と[`/events`](./events/)
+- [`/sgp4`](./sgp4/)と[`/vsop87a/*`](./vsop87a/)
+
+パッケージから到達可能な`src/*`、`dist/*`、`package.json`は契約上追跡しますが、
+サポート対象の天文APIへ昇格させるものではありません。

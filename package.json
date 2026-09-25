@@ -15,12 +15,14 @@
     "inventory": "node tools/generate-api-inventory.mjs",
     "check:inventory": "node tools/generate-api-inventory.mjs --check && node tools/check-api-coverage.mjs",
     "check:schema": "node tools/check-schemas.mjs",
+    "check:content": "node tools/check-content-contract.mjs",
     "check:locales": "node tools/check-locales.mjs",
     "check:provenance": "node tools/check-provenance.mjs",
     "check:links": "node tools/check-links.mjs",
+    "check:search": "node tools/check-search.mjs",
     "test:examples": "node tools/check-examples.mjs",
     "check:drafts": "node tools/check-drafts.mjs",
-    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:locales && npm run test:examples && npm run build && npm run check:links && npm run check:drafts"
+    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:content && npm run check:locales && npm run test:examples && npm run build && npm run check:links && npm run check:search && npm run check:drafts"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.4",
@@ -31,6 +33,7 @@
     "@astrojs/check": "0.9.10",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "js-yaml": "4.3.2",
     "typescript": "6.0.3"
   }
 }

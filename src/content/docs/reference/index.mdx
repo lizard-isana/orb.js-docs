@@ -1,0 +1,23 @@
+---
+title: API Reference
+description: Supported package entries and stable API identifiers for orb.js 3.1.1.
+target: stable
+apiVersion: 3.1.1
+contentType: reference
+translationStatus: complete
+---
+
+The reference follows the package boundary observed in the exact published
+3.1.1 artifact. D0 index tables enumerate names and aliases; D3 will add the
+full semantic contract for signatures, units, frames, centers, models,
+corrections, errors, and results.
+
+- [Package root](./package-root/) and [`/compatibility`](./compatibility/)
+- [`/time`](./time/), [`/frames`](./frames/), and [`/geodesy`](./geodesy/)
+- [`/vocab`](./vocab/) and [`/kepler`](./kepler/)
+- [`/models/earth-epv00`](./earth-epv00/)
+- [`/observer`](./observer/) and [`/events`](./events/)
+- [`/sgp4`](./sgp4/) and [`/vsop87a/*`](./vsop87a/)
+
+Package-visible `src/*`, `dist/*`, and `package.json` escape hatches are
+tracked by the contract but are not promoted to supported astronomical APIs.

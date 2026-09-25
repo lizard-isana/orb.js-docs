@@ -1,44 +1,31 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import { contentEntries } from './content-files.mjs';
 
-const docsRoot = 'src/content/docs';
+const entries = await contentEntries();
+const english = entries.filter((entry) => entry.locale === 'en');
+const japanese = entries.filter((entry) => entry.locale === 'ja');
+const englishByPath = new Map(english.map((entry) => [entry.localized, entry]));
+const japaneseByPath = new Map(japanese.map((entry) => [entry.localized, entry]));
 
-async function markdownFiles(directory) {
-  const files = [];
-  async function visit(current) {
-    for (const entry of await fs.readdir(current, { withFileTypes: true })) {
-      const absolute = path.join(current, entry.name);
-      if (entry.isDirectory()) await visit(absolute);
-      else if (/\.mdx?$/.test(entry.name)) files.push(absolute);
-    }
+for (const entry of english) {
+  const counterpart = japaneseByPath.get(entry.localized);
+  if (!counterpart) {
+    assert.equal(entry.data.translationStatus, 'fallback', `${entry.file}: missing Japanese counterpart without translationStatus: fallback`);
+    continue;
   }
-  await visit(directory);
-  return files.sort();
-}
-
-function frontmatter(source) {
-  const match = source.match(/^---\n([\s\S]*?)\n---/);
-  assert.ok(match, 'content file is missing frontmatter');
-  const status = match[1].match(/^translationStatus:\s*(\S+)\s*$/m)?.[1];
-  return { translationStatus: status };
-}
-
-const files = await markdownFiles(docsRoot);
-const english = files.filter((file) => !file.startsWith(`${docsRoot}/ja/`));
-const japanese = new Set(files.filter((file) => file.startsWith(`${docsRoot}/ja/`)).map((file) => file.replace(`${docsRoot}/ja/`, '')));
-const englishSlugs = new Set(english.map((file) => file.replace(`${docsRoot}/`, '')));
-
-for (const file of english) {
-  const slug = file.replace(`${docsRoot}/`, '');
-  const meta = frontmatter(await fs.readFile(file, 'utf8'));
-  if (!japanese.has(slug)) {
-    assert.equal(meta.translationStatus, 'fallback', `${file}: missing Japanese counterpart without translationStatus: fallback`);
+  assert.notEqual(counterpart.data.translationStatus, 'fallback', `${counterpart.file}: an authored translation cannot declare fallback`);
+  for (const field of ['target', 'apiVersion', 'contentType']) {
+    assert.equal(counterpart.data[field], entry.data[field], `${counterpart.file}: ${field} differs from English counterpart`);
   }
+  assert.deepEqual(
+    [...(counterpart.data.apiEntries ?? [])].sort(),
+    [...(entry.data.apiEntries ?? [])].sort(),
+    `${counterpart.file}: apiEntries differ from English counterpart`
+  );
 }
 
-for (const slug of japanese) {
-  assert.ok(englishSlugs.has(slug), `Japanese page has no English topology counterpart: ${slug}`);
+for (const entry of japanese) {
+  assert.ok(englishByPath.has(entry.localized), `Japanese page has no English topology counterpart: ${entry.localized}`);
 }
 
-console.log(`Locale topology checked: ${english.length} English pages and ${japanese.size} Japanese pages.`);
+console.log(`Locale topology and contract checked: ${english.length} English pages and ${japanese.length} Japanese pages.`);

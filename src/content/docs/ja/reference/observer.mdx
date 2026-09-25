@@ -1,0 +1,15 @@
+---
+title: Observer API
+description: 構造化された地心・測心観測とオプションの視位置補正。
+target: stable
+apiVersion: 3.1.1
+contentType: reference
+translationStatus: complete
+---
+
+import ApiInventory from '../../../../components/ApiInventory.astro';
+
+`@lizard-isana/orb/observer`からimportします。factoryは不変の観測地点interfaceを
+返します。光行時、年周光行差、大気差、メタデータ出力はoptionで明示します。
+
+<ApiInventory subpaths={['./observer']} />
