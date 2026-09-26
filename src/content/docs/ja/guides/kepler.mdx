@@ -17,6 +17,7 @@ sourceSections:
 
 import { Code } from '@astrojs/starlight/components';
 import elementsExample from '../../../../../examples/3.2.0/kepler/elements.mjs?raw';
+import roundTripExample from '../../../../../examples/3.2.0/kepler/round-trip.mjs?raw';
 
 このガイドでは、ケプラー軌道要素から、その軌道上にある天体の位置と速度を求めます。
 すでに分かっている直交座標の位置・速度を時間方向に進める操作は、軌道要素を入力する
@@ -73,6 +74,13 @@ import elementsExample from '../../../../../examples/3.2.0/kepler/elements.mjs?r
 `elementsToState()`は、指定された`trueAnomaly`での軌道要素を直交座標の状態へ
 変換します。日時や平均近点角を受け取らず、平均近点角形式のケプラー方程式も解きません。
 `stateToElements()`は逆方向の変換です。
+
+<Code code={roundTripExample} lang="js" title="examples/3.2.0/kepler/round-trip.mjs" />
+
+最初の結果では、指定した6要素が設定した数値許容範囲内で復元されます。二つ目は、完全な
+円軌道かつ赤道軌道での特異点規約を確認します。この軌道では昇交点と近点の方向を一意に
+定められないため、`raan`と`argumentOfPeriapsis`を0とし、`trueAnomaly`に
+軌道上の物理的な経度を持たせます。
 
 これらの構造化関数はkm、km/s、ラジアン、km³/s²を使います。円軌道・赤道軌道の
 特異点では`raan`や`argumentOfPeriapsis`を0とし、残る角に物理的な経度を持たせる

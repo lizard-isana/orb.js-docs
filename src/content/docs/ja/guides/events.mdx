@@ -5,6 +5,8 @@ target: manual
 apiVersion: "3.2"
 contentType: guide
 apiEntries:
+  - events.findCrossings
+  - events.findLocalMaxima
   - events.HORIZON_CONSTANTS
   - events.riseSetTransit
   - events.principalPhases
@@ -15,16 +17,22 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/events/rise-set.mjs?raw';
+import riseSetExample from '../../../../../examples/3.2.0/events/rise-set.mjs?raw';
+import phaseExample from '../../../../../examples/3.2.0/events/principal-phases.mjs?raw';
+import passExample from '../../../../../examples/3.2.0/events/satellite-passes.mjs?raw';
+import searchExample from '../../../../../examples/3.2.0/events/numerical-search.mjs?raw';
 
 時間とともに変化する天文量が条件を満たす時刻を、有限の区間から探索します。入力は
 開始・終了`AstroInstant`、必要に応じて観測地点と天体、探索オプションです。出力は
 連続した天体暦ではなく、時系列に並んだイベントオブジェクトです。
 
-イベント時刻は `AstroInstant`、公開角度はラジアンです。次の例は太陽の視半径を明示して、
-上縁の地平線通過を求めます。
+イベント時刻は`AstroInstant`、公開角度はラジアンです。
 
-<Code code={example} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
+## 出・南中・没
+
+次の例は太陽の視半径を明示して、上縁の地平線通過を求めます。
+
+<Code code={riseSetExample} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
 
 例は`type`が`rise`、`transit`、`set`のイベントを出力します。それぞれに
 `AstroInstant`と、そのイベント時に評価した値が含まれます。太陽中心から縁までの
@@ -34,9 +42,47 @@ import example from '../../../../../examples/3.2.0/events/rise-set.mjs?raw';
 既定です。`HORIZON_CONSTANTS` は標準大気差、視半径、慣用地平線を公開しますが、暗黙には
 選びません。合成済み地平線に同じ補正を重ねないでください。
 
-`transit` は測心時角0の上方子午線通過で、仰角最大とは限りません。衛星パスの
-`culmination` は区間内の最大仰角です。
+`transit`は測心時角0の上方子午線通過で、仰角最大とは限りません。
+
+## 主要月相
+
+`principalPhases()`は、月と太陽の地心黄経の差から、新月、上弦、満月、下弦を
+探索します。これは位相角に基づく定義であり、月面の照明率や特定地点からの可視性を
+計算するものではありません。
+
+現在のorb.jsは、月モデルとして互換`Orb.Luna`を提供します。次の例では
+`adaptLegacyMoon()`を使い、このモデルに構造化イベントAPIが必要とする座標系、中心、
+単位、`state(instant)`の契約を明示します。
+
+<Code code={phaseExample} lang="js" title="examples/3.2.0/events/principal-phases.mjs" />
+
+結果は時刻順です。各objectには`phase`、`AstroInstant`、計算した離角、目標離角、
+残差`residual`が含まれます。光行時間と年周光行差は明示的に指定しない限り無効です。
+
+## 衛星パス
+
+`satellitePasses()`は、WGS-84観測地点、構造化SGP4衛星、有限の探索区間を
+組み合わせます。次の固定TLEは元期に近い2020年の期間で評価しています。現在のISSの
+軌道データとして再利用しないでください。
+
+<Code code={passExample} lang="js" title="examples/3.2.0/events/satellite-passes.mjs" />
+
+各パスには、しきい値を横切る`rise`と`set`、区間内で仰角が最大になる
+`culmination`が含まれます。この例のしきい値は幾何学的地平線ではなく10度です。
+日照、食、空の明るさ、地形、光度は調べないため、`opticalVisibility`と`sunlight`は
+`not-computed`のままです。入力モデルは[TLE・OMM・SGP4](../sgp4/)も参照してください。
+
+## 低水準の交差・極大探索
+
+`findCrossings()`と`findLocalMaxima()`は、天文イベント探索を組み立てるための
+上限付き数値プリミティブなので、このページで扱います。呼び出し側が`AstroInstant`から
+同期的に数値を返す関数を渡します。orb.jsはイベント時刻を求めますが、その数値の天文学的な
+意味までは決めません。
+
+<Code code={searchExample} lang="js" title="examples/3.2.0/events/numerical-search.mjs" />
+
+例では期待値を明確にするため、5秒での交差と3.5秒での極大を持つ単純な関数を使います。
+実際の計算では、仰角、角距離など、連続した天文量を返す関数へ置き換えます。
 
 探索には step、tolerance、iteration、evaluation の上限があり、超過は未収束値ではなく
 例外になります。標本化に基づくため、検出すべき最短現象より `stepSeconds` を短くします。
-幾何学的パスは照明や目視可能性を意味せず、それらは `not-computed` です。

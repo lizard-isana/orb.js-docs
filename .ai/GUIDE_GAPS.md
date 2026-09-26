@@ -28,37 +28,31 @@ interpretation.
 - The corresponding concept pages retain only shared representation rules and
   link to the calculation guides.
 
+## Completed P1 coverage
+
+1. **Structured Kepler conversion.** The Kepler guide now runs a structured
+   element/state round trip and demonstrates the circular/equatorial
+   singular-case convention.
+2. **Event families.** The Events guide now runs principal lunar phases,
+   satellite passes, and generic crossing/local-maximum examples in addition
+   to rise/set/transit. Generic roots and extrema remain on the Events page as
+   the bounded numerical primitives underlying the astronomical searches.
+3. **Errors and reproducibility.** The guide now catches and checks a
+   validation error, and builds a fixed-input provenance record with a
+   regression tolerance explicitly separated from physical accuracy.
+4. **Structured Earth/Sun ephemeris states.** A bilingual EPV00 task guide now
+   explains time scale, center, frame, units, validity, omitted corrections,
+   and when to choose the structured model.
+
 ## Proposed next work
-
-### P1 — Complete calculations already claimed by a guide
-
-1. **Structured Kepler conversion.** The Kepler guide explains
-   `elementsToState()` and `stateToElements()`, but its executable example uses
-   compatible `Orb.Kepler`. Add a structured round-trip example, including the
-   circular/equatorial singular-case convention.
-2. **Event families.** The Events guide claims rise/set/transit, lunar phases,
-   maxima, and satellite passes, but only runs a rise/set/transit example. Add
-   executable examples for principal phases and satellite passes. Decide
-   whether generic roots/extrema belong on the same page or a separate
-   numerical-search guide.
-3. **Errors and reproducibility.** The guide has no executable example. Add one
-   example that catches a validation error and one reproducibility record with
-   fixed time, model/options, provenance, and a justified tolerance.
-
-### P1 — Add an unrepresented public calculation
-
-4. **Structured Earth/Sun ephemeris states.** `earthEpv00` and `sunEpv00` have
-   a tested reference example but no task guide explaining center, frame,
-   units, validity, and when to choose them instead of compatible Sun/planet
-   models. Add a bilingual structured-ephemeris guide.
 
 ### P2 — Add workflows when reader demand justifies them
 
-5. **Compatible-to-structured adapters.** The API-surface concept explains the
+1. **Compatible-to-structured adapters.** The API-surface concept explains the
    boundary, but a migration-style guide could show one legacy body adapted
    into a structured observer/frame pipeline without implying that adapters
    repair ambiguous metadata.
-6. **ENU and horizontal vector conversion.** The geodesy guide names the
+2. **ENU and horizontal vector conversion.** The geodesy guide names the
    continuation from ECEF to ENU and horizontal coordinates. Add a second
    executable example if users need the low-level vector workflow separately
    from the higher-level observer guide.

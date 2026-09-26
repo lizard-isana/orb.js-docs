@@ -4,10 +4,18 @@ description: 検証失敗を明示的に扱い、結果の再現に必要な入�
 target: manual
 apiVersion: "3.2"
 contentType: guide
+apiEntries:
+  - kepler.elementsToState
+  - models.earth-epv00.EPV00_PROVENANCE
+  - models.earth-epv00.earthEpv00
 translationStatus: complete
 sourceSections:
   - usage.errors
 ---
+
+import { Code } from '@astrojs/starlight/components';
+import validationExample from '../../../../../examples/3.2.0/errors/validation.mjs?raw';
+import recordExample from '../../../../../examples/3.2.0/errors/reproducibility-record.mjs?raw';
 
 このガイドでは、数値計算の周辺で必要になる二つの実装責任を扱います。不正な入力を
 どう処理するかと、後から同じ結果を得て解釈するための情報をどう残すかです。ここでいう
@@ -18,8 +26,31 @@ sourceSections:
 例外は通常、不正入力、非収束、未対応モデルを示します。推測値に置き換えたり握りつぶしたり
 しないでください。
 
+## 検証エラーを扱う
+
+例外を捕捉するのは、呼び出し側が有用な文脈を追加できる場合、または文書化された回復経路を
+選べる場合に限ります。error classと想定した条件を確認し、無関係なprogramming errorは
+失敗として上位へ伝えます。
+
+<Code code={validationExample} lang="js" title="examples/3.2.0/errors/validation.mjs" />
+
+この例は、意図的に負の離心率を渡します。文書化された`RangeError`を捕捉し、理由を確認し、
+別のerrorなら再送出します。離心率を任意の既定値へ置き換えると、別の軌道を計算したうえで
+不正な入力を隠すことになります。
+
+## 再現可能な結果を記録する
+
 再現可能な結果には、正確なパッケージ版、固定 UTC と時刻系入力、座標系・中心・単位・元期、
 モデルと係数、観測地点、補正と省略効果、元の TLE／OMM と元期を記録します。
+
+次のrecordは、実際にインストールされたpackageの正確な版、固定時刻、EPV00モデルと
+評価時刻系TT、座標系、中心、単位、provenance、結果値を保存し、許容値の目的も明記します。
+
+<Code code={recordExample} lang="js" title="examples/3.2.0/errors/reproducibility-record.mjs" />
+
+`positionKm: 1e-6`と`velocityKmPerSecond: 1e-12`は、同じ数値計算を再実行するための
+回帰許容値です。天体暦の物理的精度が1 mmまたはその速度尺度であるという意味ではありません。
+科学的な比較では、モデル出典が示す約1秒角の精度と用途から、別の許容値を定めます。
 
 テストでは実行時の `new Date()` を避けます。浮動小数点の比較は表示桁数ではなく、モデルと用途に
 合う許容値を使います。保存した参照値の近くに metadata を置き、変更が配布・入力・数値意味の

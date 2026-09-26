@@ -17,6 +17,7 @@ sourceSections:
 
 import { Code } from '@astrojs/starlight/components';
 import elementsExample from '../../../../examples/3.2.0/kepler/elements.mjs?raw';
+import roundTripExample from '../../../../examples/3.2.0/kepler/round-trip.mjs?raw';
 
 This guide begins with Keplerian orbital elements and derives the position and
 velocity of a body on the described orbit. Advancing an already known
@@ -83,6 +84,14 @@ date.
 `elementsToState()` converts elements at a specified `trueAnomaly` to a
 Cartesian state. It does not accept a date or solve the mean-anomaly form of
 Kepler's equation. `stateToElements()` performs the reverse conversion.
+
+<Code code={roundTripExample} lang="js" title="examples/3.2.0/kepler/round-trip.mjs" />
+
+The first result should recover the six supplied elements within the stated
+numerical tolerance. The second conversion shows the singular convention for
+an exactly circular, equatorial orbit. Such an orbit has no unique ascending
+node or periapsis direction, so `raan` and `argumentOfPeriapsis` are set to
+zero and `trueAnomaly` carries the physical longitude around the orbit.
 
 These structured functions use km, km/s, radians, and km³/s². For circular
 and equatorial singularities, `raan` and/or `argumentOfPeriapsis` become zero

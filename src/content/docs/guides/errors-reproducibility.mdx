@@ -4,10 +4,18 @@ description: Treat validation failures explicitly and preserve the inputs needed
 target: manual
 apiVersion: "3.2"
 contentType: guide
+apiEntries:
+  - kepler.elementsToState
+  - models.earth-epv00.EPV00_PROVENANCE
+  - models.earth-epv00.earthEpv00
 translationStatus: complete
 sourceSections:
   - usage.errors
 ---
+
+import { Code } from '@astrojs/starlight/components';
+import validationExample from '../../../../examples/3.2.0/errors/validation.mjs?raw';
+import recordExample from '../../../../examples/3.2.0/errors/reproducibility-record.mjs?raw';
 
 This guide is about two programming responsibilities around a numerical
 calculation: handling a rejected input and retaining enough context to obtain
@@ -20,6 +28,21 @@ ranges, unknown options, transform paths, and bounded-search limits. A thrown
 error normally means invalid input, non-convergence, or an unsupported model
 path. Do not replace it with a guessed value or silently ignore it.
 
+## Handle a validation failure
+
+Catch an error only where the program can add useful context or choose a
+documented recovery path. Check the error class and expected condition; an
+unrelated programming error must continue to fail.
+
+<Code code={validationExample} lang="js" title="examples/3.2.0/errors/validation.mjs" />
+
+This example deliberately supplies a negative eccentricity. It handles the
+documented `RangeError`, verifies the reason, and rethrows any different error.
+Changing the eccentricity to an arbitrary fallback would produce a different
+orbit and would conceal the invalid input.
+
+## Record a reproducible result
+
 For a reproducible result, record:
 
 - the exact package version;
@@ -29,6 +52,19 @@ For a reproducible result, record:
 - observer coordinates and WGS-84 height;
 - enabled corrections and known omitted effects; and
 - the original TLE/OMM plus epoch for satellite work.
+
+The following record reads the exact installed package version, fixes the
+input instant, identifies the EPV00 model and TT evaluation scale, preserves
+frame, center, units, provenance, and result values, and states why its
+tolerance exists.
+
+<Code code={recordExample} lang="js" title="examples/3.2.0/errors/reproducibility-record.mjs" />
+
+`positionKm: 1e-6` and `velocityKmPerSecond: 1e-12` are regression tolerances
+for repeating the same numerical calculation. They are not claims that the
+physical ephemeris is accurate to a millimeter or to that velocity scale. A
+scientific comparison needs a separate tolerance derived from the model's
+approximately one-arcsecond source accuracy and the application's purpose.
 
 Tests should use fixed times rather than `new Date()` at execution. Floating
 point assertions should use tolerances justified by the model and task, not by

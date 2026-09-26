@@ -1,0 +1,55 @@
+---
+title: 地球・太陽の天体暦状態（EPV00）
+description: EPV00モデルで地球と太陽の構造化位置・速度状態を計算します。
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - models.earth-epv00.AU_KM
+  - models.earth-epv00.EPV00_PROVENANCE
+  - models.earth-epv00.earthEpv00
+  - models.earth-epv00.sunEpv00
+translationStatus: complete
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.2.0/models/earth-epv00.mjs?raw';
+
+## このガイドで計算するもの
+
+太陽に対する地球と、地球に対する太陽の直交位置・速度ベクトルを計算します。天体暦
+（ephemeris）とは、時刻に応じた天体位置を与えるモデルまたは表です。ここでは地球の
+位置・速度モデルEPV00を使います。
+
+| 入力・結果 | 意味 |
+|---|---|
+| 入力時刻 | `AstroInstant`。系列の評価にはTTを使います |
+| `earthEpv00` | 太陽を中心とした地球の位置・速度 |
+| `sunEpv00` | 地球を中心とした太陽の位置・速度 |
+| 座標軸 | J2000に固定された赤道座標軸 |
+| 単位 | 位置はkm、速度はkm/s |
+
+二つの結果は同じ座標軸を使い、同じ地球・太陽相対状態を反対向きに表します。地上の
+観測地点から見た測心方向ではなく、光行時間、年周光行差、大気差も含みません。
+
+## 二つの状態を計算する
+
+このモデルは任意のsubpathからimportします。既定のUMD bundleには含まれません。
+
+<Code code={example} lang="js" title="examples/3.2.0/models/earth-epv00.mjs" />
+
+各結果は`t`、`frame`、`center`、`r`、`v`を持つ構造化状態です。`earth`の
+`center: 'sun'`は、`r`が太陽から地球へ向くことを表します。`sun`の
+`center: 'earth'`では、`r`は地球から太陽へ向きます。速度は同じ座標系・単位での
+時間微分です。
+
+## モデル・年代範囲・APIの選択
+
+実装は、JPL DE405へ適合したERFA EPV00調和級数に基づきます。公開provenanceが示す
+想定年代は1900〜2100年、出典上の概算精度は約1秒角です。範囲外でも有限値が返ることは
+ありますが、外挿の精度を保証するものではありません。
+
+別の構造化APIへ、座標系、中心、単位、速度、provenanceを明示した地球・太陽状態を
+渡す場合にこのモデルを選びます。JavaScript `Date`から赤経・赤緯や惑星位置を短く
+求める場合は[太陽・月・惑星](../positions/)を使います。WGS-84観測地点からの方位角・
+仰角が必要なら、必要な補正を明示して[天体の視位置の計算](../observers/)へ進みます。

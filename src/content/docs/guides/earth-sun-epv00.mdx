@@ -1,0 +1,63 @@
+---
+title: Earth and Sun Ephemeris States (EPV00)
+description: Calculate structured Earth and Sun position/velocity states with the EPV00 model.
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - models.earth-epv00.AU_KM
+  - models.earth-epv00.EPV00_PROVENANCE
+  - models.earth-epv00.earthEpv00
+  - models.earth-epv00.sunEpv00
+translationStatus: complete
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.2.0/models/earth-epv00.mjs?raw';
+
+## What this guide calculates
+
+This guide calculates rectangular position and velocity state vectors for the
+Earth relative to the Sun and the Sun relative to the Earth. An ephemeris is a
+model or table that provides the position of a celestial body as a function of
+time. EPV00 is the Earth position/velocity model used here.
+
+| Input or result | Meaning |
+|---|---|
+| input time | an `AstroInstant`; the series is evaluated on TT |
+| `earthEpv00` | Earth position and velocity with the Sun as center |
+| `sunEpv00` | Sun position and velocity with the Earth as center |
+| axes | fixed equatorial J2000 axes |
+| units | position in km; velocity in km/s |
+
+The two results use the same axes and are opposite directions of the same
+Earth–Sun relative state. They are not topocentric directions from a place on
+Earth and do not include light time, annual aberration, or atmospheric
+refraction.
+
+## Calculate both states
+
+Import this model from its optional subpath. It is deliberately outside the
+default UMD bundle.
+
+<Code code={example} lang="js" title="examples/3.2.0/models/earth-epv00.mjs" />
+
+Each result is a structured state with `t`, `frame`, `center`, `r`, and `v`.
+For `earth`, `center: 'sun'` means that `r` points from the Sun toward Earth.
+For `sun`, `center: 'earth'` means that `r` points from Earth toward the Sun.
+The velocity is the time derivative in the same frame and units.
+
+## Model, range, and choice of API
+
+The implementation follows the ERFA EPV00 harmonic series fitted to JPL
+DE405. Its published provenance gives an intended range of 1900–2100 and an
+approximate source accuracy of one arcsecond. A finite result outside that
+range is an extrapolation, not an accuracy guarantee.
+
+Choose this structured model when another structured API needs an explicit
+Earth or Sun state, frame, center, units, velocity, and provenance. For a
+short compatible call returning right ascension, declination, or a planet
+position from a JavaScript `Date`, use [Sun, Moon, and planets](../positions/).
+For azimuth and elevation from a WGS-84 site, continue to
+[Calculating apparent positions](../observers/) and select the required
+corrections explicitly.

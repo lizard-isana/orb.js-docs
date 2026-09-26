@@ -67,6 +67,7 @@ export default defineConfig({
             { label: 'Time Scale Conversion', translations: { ja: '時刻系の変換' }, slug: 'guides/time' },
             { label: 'Frame Transformation', translations: { ja: '座標系の変換' }, slug: 'guides/frames' },
             { label: 'Geodetic Conversion', translations: { ja: '測地座標の変換' }, slug: 'guides/geodesy' },
+            { label: 'Earth and Sun EPV00', translations: { ja: '地球・太陽のEPV00' }, slug: 'guides/earth-sun-epv00' },
             { label: 'Sun, Moon, and Planets', translations: { ja: '太陽・月・惑星' }, slug: 'guides/positions' },
             { label: 'Apparent Positions', translations: { ja: '天体の視位置' }, slug: 'guides/observers' },
             { label: 'Keplerian Elements', translations: { ja: 'ケプラー軌道要素' }, slug: 'guides/kepler' },

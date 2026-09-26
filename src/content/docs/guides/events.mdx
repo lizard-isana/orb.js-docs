@@ -5,6 +5,8 @@ target: manual
 apiVersion: "3.2"
 contentType: guide
 apiEntries:
+  - events.findCrossings
+  - events.findLocalMaxima
   - events.HORIZON_CONSTANTS
   - events.riseSetTransit
   - events.principalPhases
@@ -15,7 +17,10 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/events/rise-set.mjs?raw';
+import riseSetExample from '../../../../examples/3.2.0/events/rise-set.mjs?raw';
+import phaseExample from '../../../../examples/3.2.0/events/principal-phases.mjs?raw';
+import passExample from '../../../../examples/3.2.0/events/satellite-passes.mjs?raw';
+import searchExample from '../../../../examples/3.2.0/events/numerical-search.mjs?raw';
 
 This guide searches a finite interval for times at which a changing
 astronomical quantity meets a condition. Inputs are the start and end
@@ -24,10 +29,13 @@ Outputs are chronologically ordered event objects rather than a continuously
 sampled ephemeris.
 
 All structured event times are `AstroInstant` and public angles are radians.
+
+## Rise, transit, and set
+
 This example requests a solar upper-limb crossing by supplying the solar
 semidiameter explicitly.
 
-<Code code={example} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
+<Code code={riseSetExample} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
 
 The example logs events whose `type` is `rise`, `transit`, or `set`, each with
 an `AstroInstant` and the values evaluated at that event. It asks for the
@@ -41,11 +49,55 @@ and conventional horizons, but none is silently selected. Do not combine a
 precombined conventional horizon with the same correction again.
 
 `transit` means upper meridian crossing (topocentric hour angle zero), not the
-numerical elevation maximum. A satellite pass `culmination` is the maximum
-inside that pass window.
+numerical elevation maximum.
+
+## Principal lunar phases
+
+`principalPhases()` finds new moon, first quarter, full moon, and last quarter
+from the geocentric ecliptic-longitude difference between the Moon and Sun.
+That is a phase-angle convention; it does not calculate the Moon's illuminated
+fraction or whether the Moon is visible from a particular site.
+
+orb.js currently supplies the compatible `Orb.Luna` lunar model. The example
+uses `adaptLegacyMoon()` to give that model the explicit frame, center, unit,
+and `state(instant)` contract required by the structured event API.
+
+<Code code={phaseExample} lang="js" title="examples/3.2.0/events/principal-phases.mjs" />
+
+The result is time ordered. Each object identifies the `phase`, its
+`AstroInstant`, the calculated elongation, the target elongation, and the
+remaining angular `residual`. Light time and annual aberration are disabled
+unless requested explicitly.
+
+## Satellite passes
+
+`satellitePasses()` combines a WGS-84 observer, a structured SGP4 satellite,
+and a finite search interval. The fixed TLE in this example is evaluated near
+its 2020 epoch; do not reuse it as current ISS orbital data.
+
+<Code code={passExample} lang="js" title="examples/3.2.0/events/satellite-passes.mjs" />
+
+Each pass contains threshold crossings named `rise` and `set`, plus the
+maximum-elevation sample named `culmination`. Here the threshold is 10 degrees,
+not the geometric horizon. The calculation does not test sunlight, eclipse,
+sky brightness, terrain, or magnitude, so `opticalVisibility` and `sunlight`
+remain `not-computed`. See [TLE, OMM, and SGP4](../sgp4/) for the input model.
+
+## Lower-level crossings and maxima
+
+`findCrossings()` and `findLocalMaxima()` remain on this page because they are
+the bounded numerical primitives used to build astronomical event searches.
+The caller supplies a synchronous scalar function of `AstroInstant`; orb.js
+finds the event times but does not assign astronomical meaning to that scalar.
+
+<Code code={searchExample} lang="js" title="examples/3.2.0/events/numerical-search.mjs" />
+
+The example deliberately uses simple functions so the expected five-second
+crossing and 3.5-second maximum are unambiguous. In a real calculation, replace
+them with an elevation, angular separation, or another continuous astronomical
+quantity.
 
 Searches are bounded by step, tolerance, iteration, and evaluation limits.
 Exceeding a bound throws instead of returning an unconverged event. Detection
 is sample-based: choose `stepSeconds` shorter than the narrowest feature that
-must be detected. A geometric satellite pass does not establish illumination
-or optical visibility; those result fields are `not-computed`.
+must be detected.
