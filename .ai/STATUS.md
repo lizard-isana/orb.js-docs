@@ -1,10 +1,10 @@
 # Status
 
-Updated: 2026-09-26
+Updated: 2026-09-27
 
 ## Current milestone
 
-D4a — Content and link review (complete)
+D4b — Kepler guide clarification (complete)
 
 ## Established
 
@@ -181,6 +181,42 @@ before treating either warning as a project defect.
 - The link check now resolves links from each generated page URL, rejects
   root-absolute paths outside the configured base, validates fragments, and
   rejects relative Japanese content links that escape the Japanese locale.
+- Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
+  unchanged.
+
+## D4b checklist
+
+- [x] Lead the Kepler guide with orbital elements and the calculation of a
+      position/velocity state.
+- [x] Explain the classical elliptic Kepler equation separately from the
+      universal-variable two-body propagator.
+- [x] Record `propagateTwoBody()` as the planned next-version name without
+      presenting it as part of the pinned 3.1.1 API.
+- [x] Verify bilingual content, executable examples, links, and production
+      output.
+
+## D4b verification
+
+- The English and Japanese guide now begins with orbital size/shape,
+  orientation, and phase, then explains the elliptic equation
+  `M = E - e * sin(E)` and the conversion into a Cartesian position/velocity
+  state before introducing direct state propagation.
+- The guide distinguishes the compatible `Orb.Kepler` calculation, the
+  internal elliptic equation solve, structured state/element conversion, and
+  universal-variable two-body propagation. It also states that 3.1.1 has no
+  standalone public Kepler-equation solver.
+- `propagateTwoBody()` is recorded as the planned next-version canonical name,
+  while all stable metadata and executable code continue to use the real
+  3.1.1 export `propagateKepler()`.
+- A new orbital-element example executes against the pinned package and is
+  embedded from the same source in both locales. The suite now runs 13
+  examples.
+- `npm run check` passes. The production build contains 89 HTML pages,
+  Pagefind indexes 44 pages per locale, and link validation covers 6,619
+  internal links and 1,790 fragments.
+- The Japanese production guide was inspected at desktop width. The element
+  table, calculation sequence, both code examples, version boundary, table of
+  contents, and locale-preserving navigation render correctly.
 - Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
   unchanged.
 

@@ -1,6 +1,6 @@
 ---
-title: Kepler Propagation
-description: Propagate two-body states and understand compatible element conventions.
+title: Orbital Elements and Two-Body Propagation
+description: Calculate position and velocity from orbital elements, then advance an unperturbed two-body state.
 target: stable
 apiVersion: 3.1.1
 contentType: guide
@@ -17,32 +17,115 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/kepler/propagate.mjs?raw';
+import elementsExample from '../../../../examples/3.1.1/kepler/elements.mjs?raw';
+import propagationExample from '../../../../examples/3.1.1/kepler/propagate.mjs?raw';
 
-This guide takes a Cartesian position and velocity at one epoch and calculates
-the state after a specified elapsed time. A Cartesian state expresses position
-and velocity along three perpendicular axes. The output is another `r` and `v`
-pair in the same axes and about the same central body.
+This guide separates two operations that are often both described as
+“Kepler calculations”:
 
-The structured universal-variable solver uses km, km/s, seconds, radians, and
-km³/s². One bounded path covers elliptic, parabolic, and hyperbolic motion.
+1. deriving a position and velocity from orbital elements; and
+2. advancing an existing position and velocity under unperturbed two-body
+   gravity.
 
-<Code code={example} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
+The first operation begins with an element representation. The second begins
+with a Cartesian state vector and does not convert it to classical orbital
+elements while propagating it.
 
-The example starts with a position in kilometers and velocity in kilometers
-per second, propagates it by 600 seconds using Earth's gravitational parameter,
-and logs the resulting position `state.r` and velocity `state.v`.
+## What the orbital elements specify
 
-This is unperturbed two-body propagation, not an Earth-satellite force model.
-Invalid physical input or failure to converge throws.
+Classical orbital elements divide the description of an orbit into three
+parts:
 
-`elementsToState()` and `stateToElements()` use structured conventions for
-circular and equatorial singularities: `raan` and/or `argumentOfPeriapsis`
-become zero and the remaining angle carries the physical longitude.
+| Role | Elements | Meaning |
+| --- | --- | --- |
+| Size and shape | semimajor axis or periapsis distance, eccentricity | Selects the conic and its scale. |
+| Orientation | inclination, longitude of the ascending node, argument of periapsis | Places the orbital plane and periapsis direction in three-dimensional space. |
+| Phase | mean anomaly and epoch, or time of periapsis | Selects where the body is on the orbit at a stated time. |
 
-The compatible `Orb.Kepler` accepts degrees, au, and TT Julian dates. Supply
-either `semi_major_axis` or `periapsis_distance`, and either
-`time_of_periapsis` or `mean_anomaly` plus `epoch`. Its `xyz()` returns au and
-au/day; `radec()` returns hours, degrees, and au. Avoid the older
-`Orb.Cartesian` angular fields for exact circular/equatorial states because
-they can be `NaN` under its historical convention.
+Position alone is not the complete result. The elements and the central
+body's gravitational parameter determine a position **and velocity** relative
+to the chosen center and axes.
+
+The compatible `Orb.Kepler` API accepts angles in degrees, distances in au,
+and epochs as TT Julian dates. Supply either `semi_major_axis` or
+`periapsis_distance`, and describe the phase with either `mean_anomaly` plus
+`epoch`, or `time_of_periapsis`.
+
+## From mean anomaly to position
+
+For an elliptic orbit (`0 <= e < 1`), the classical calculation is:
+
+1. Advance the mean anomaly with the mean motion
+   `n = sqrt(mu / a^3)`, so `M(t) = M0 + n * (t - t0)`.
+2. Solve **Kepler's equation**, `M = E - e * sin(E)`, numerically for the
+   eccentric anomaly `E`.
+3. Convert `E` to the true anomaly and orbital radius. These locate the body
+   in the two-dimensional perifocal plane whose x-axis points toward
+   periapsis.
+4. Form the perifocal position and velocity, then rotate them by the argument
+   of periapsis, inclination, and longitude of the ascending node into the
+   requested three-dimensional axes.
+
+In orb.js 3.1.1, compatible `Orb.Kepler` solves the elliptic Kepler equation
+when `mean_anomaly` and `epoch` are supplied, using it to establish the true
+anomaly at the epoch. It then converts the elements to a Cartesian state and
+uses the universal-variable two-body solver to reach the requested date. With
+`time_of_periapsis`, it starts from the periapsis state instead. This common
+state-based path also covers parabolic and hyperbolic trajectories without a
+separate target-date equation for each conic.
+
+There is no standalone public `solveKeplerEquation()` function in 3.1.1. The
+elliptic equation solving described here is an internal step of compatible
+`Orb.Kepler`; the structured `elementsToState()` function expects a true
+anomaly that has already been determined.
+
+<Code code={elementsExample} lang="js" title="examples/3.1.1/kepler/elements.mjs" />
+
+The example defines an orbit using the default solar gravitational parameter,
+including its shape, orientation, and mean anomaly at an epoch. `xyz()`
+returns ecliptic J2000 position in au and velocity in au/day at the requested
+date.
+
+## Direct two-body state propagation
+
+If a position and velocity are already available, the lower-level operation
+takes:
+
+- initial position `r0` in km;
+- initial velocity `v0` in km/s;
+- elapsed time in seconds; and
+- gravitational parameter `mu` in km³/s².
+
+It returns position `r` and velocity `v` in the same axes and about the same
+central body. The universal-variable formulation solves directly from the
+state vector and does **not** call `stateToElements()` or
+`elementsToState()` internally. One bounded numerical path covers elliptic,
+parabolic, and hyperbolic motion.
+
+### Function name by version
+
+The pinned 3.1.1 package exports this operation as `propagateKepler()`. Here,
+“Kepler” names the unperturbed two-body model, not an orbital-element input.
+The next runtime revision plans to rename the canonical function to
+`propagateTwoBody()` to make that distinction explicit. That new export is
+not part of 3.1.1, so the executable stable example below necessarily uses
+the released name.
+
+<Code code={propagationExample} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
+
+The example propagates an Earth-centered state by 600 seconds. This is an
+ideal two-body calculation, not an Earth-satellite force model: oblateness,
+third-body gravity, radiation pressure, and atmospheric drag are omitted.
+Invalid physical input and non-convergence throw.
+
+## Structured state/element conversion
+
+`elementsToState()` converts elements at a specified `trueAnomaly` to a
+Cartesian state. It does not accept a date or solve the mean-anomaly form of
+Kepler's equation. `stateToElements()` performs the reverse conversion.
+
+These structured functions use km, km/s, radians, and km³/s². For circular
+and equatorial singularities, `raan` and/or `argumentOfPeriapsis` become zero
+and the remaining angle carries the physical longitude. The older compatible
+`Orb.Cartesian` angular fields can instead be `NaN` for exactly circular or
+equatorial states.
