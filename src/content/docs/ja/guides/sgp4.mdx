@@ -1,8 +1,8 @@
 ---
 title: TLE・OMM・SGP4
 description: GP データを解析し、地球中心 TEME 状態を伝播します。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.SGP4
@@ -17,7 +17,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.1.1/sgp4/iss.mjs?raw';
+import example from '../../../../../examples/3.2.0/sgp4/iss.mjs?raw';
 
 地球衛星のGP（general perturbations）軌道データから、指定時刻の状態を計算します。
 二行軌道要素（TLE）とOrbit Mean-Elements Message（OMM）は、SGP4モデルが使う
@@ -27,7 +27,7 @@ import example from '../../../../../examples/3.1.1/sgp4/iss.mjs?raw';
 `state()` は地球中心 TEME を km・km/s、`geodetic()` は必要な TEME→ECEF 経路を使い、
 WGS-84 の緯度・経度・高さをラジアン・ラジアン・km で返します。
 
-<Code code={example} lang="js" title="examples/3.1.1/sgp4/iss.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/sgp4/iss.mjs" />
 
 出力される`state`にはTEME位置`r`と速度`v`が含まれます。`subpoint`は衛星の
 直下にある地球上または上空の点をWGS-84緯度・経度・高さで表します。緯度・経度は

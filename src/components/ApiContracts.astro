@@ -1,9 +1,26 @@
 ---
 import { Code } from '@astrojs/starlight/components';
-import inventory from '../../api/snapshots/3.1.1/package-exports.generated.json';
-import classification from '../../api/snapshots/3.1.1/public-api.json';
-import contractData from '../../api/reference/3.1.1/contracts.json';
+import evidence from '../../api/targets/evidence.json';
 import { resolveContractGroups } from '../lib/reference-contracts.mjs';
+
+const inventoryModules = import.meta.glob('../../api/snapshots/*/package-exports.generated.json', {
+  eager: true,
+  import: 'default'
+}) as Record<string, any>;
+const classificationModules = import.meta.glob('../../api/snapshots/*/public-api.json', {
+  eager: true,
+  import: 'default'
+}) as Record<string, any>;
+const contractModules = import.meta.glob('../../api/reference/*/contracts.json', {
+  eager: true,
+  import: 'default'
+}) as Record<string, any>;
+const inventory = inventoryModules[`../../api/snapshots/${evidence.version}/package-exports.generated.json`];
+const classification = classificationModules[`../../api/snapshots/${evidence.version}/public-api.json`];
+const contractData = contractModules[`../../api/reference/${evidence.version}/contracts.json`];
+if (!inventory || !classification || !contractData) {
+  throw new Error(`Missing API evidence for ${evidence.version}`);
+}
 
 interface Props {
   page: string;
@@ -48,7 +65,7 @@ const groups = (resolveContractGroups(contractData, inventory, classification) a
 const resultDescriptions = contractData.resultDescriptions as Record<string, LocalizedText>;
 if (groups.length === 0) throw new Error(`No semantic API contracts for ${page}`);
 
-const exampleModules = import.meta.glob('../../examples/3.1.1/**/*.mjs', {
+const exampleModules = import.meta.glob('../../examples/**/*.mjs', {
   query: '?raw',
   import: 'default',
   eager: true

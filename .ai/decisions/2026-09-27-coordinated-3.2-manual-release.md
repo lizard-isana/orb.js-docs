@@ -10,9 +10,10 @@ The first public detailed orb.js manual will document the exact
 `@lizard-isana/orb@3.2.0` release and will be published together with that
 runtime release.
 
-The currently verified 3.1.1 site remains the private, reproducible baseline
-for content, examples, API inventories, contracts, and provenance. It will not
-be launched as a separate public manual. The D4 public-launch timing in
+The currently verified 3.1.1 artifact remains the private, reproducible
+evidence baseline for examples, API inventories, contracts, and provenance.
+It is not a separate manual target and will not be launched as a public
+manual. The D4 public-launch timing in
 `2026-09-25-private-until-launch.md` is therefore superseded; its repository
 audit and deployment checks remain required for the coordinated 3.2 launch.
 
@@ -23,9 +24,13 @@ the stable contract. Documentation-only corrections can proceed directly.
 
 Until an exact 3.2 candidate artifact is available:
 
-- runnable examples and generated API evidence continue to target 3.1.1;
-- proposed 3.2 APIs must be labelled as planned or preview behavior; and
-- the site must not present an unreleased 3.2 contract as stable.
+- every page intended for the first public manual targets the buildable 3.2
+  preview;
+- runnable evidence and generated API facts continue to use 3.1.1, while
+  versioned 3.2 examples remain pending;
+- proposed 3.2 APIs are labelled as preview release contracts rather than
+  claims about the installed evidence package; and
+- the site-wide manual manifest remains non-publishable.
 
 When the candidate artifact is delivered, create versioned 3.2 examples,
 inventories, contracts, and source provenance. Do not overwrite or relabel the
@@ -61,8 +66,8 @@ candidate package.
 - Content review and 3.2 runtime scope collection can proceed together.
 - A manual finding does not become a documented stable API merely by being
   entered in the findings ledger.
-- The manual version switch occurs only after artifact-based verification, not
-  by changing frontmatter or prose ahead of the code.
+- Publication status switches only after artifact-based verification; page
+  frontmatter does not need a release-time bulk rewrite.
 - Runtime and documentation release notes must identify the same accepted
   changes and compatibility guarantees.
 - Cross-repository coordination uses explicit findings and artifact handoffs;

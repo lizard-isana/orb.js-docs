@@ -8,7 +8,7 @@ export const collections = {
     loader: docsLoader(),
     schema: docsSchema({
       extend: z.object({
-        target: z.enum(['stable', 'next']),
+        target: z.enum(['manual', 'next']),
         apiVersion: z.string(),
         contentType: z.enum([
           'orientation',

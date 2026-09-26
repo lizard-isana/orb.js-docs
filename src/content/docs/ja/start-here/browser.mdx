@@ -1,8 +1,8 @@
 ---
 title: ブラウザで使う
 description: 互換 UMD ビルドを読み込み、対応ブラウザを確認します。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: orientation
 apiEntries:
   - compatibility.checkCompatibility
@@ -15,7 +15,7 @@ sourceSections:
 classic script 用の完全版は `dist/orb.js` で、互換 API を `window.Orb` として公開します。
 
 ```html
-<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js"></script>
+<script src="https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb.js"></script>
 <script>
   const moon = new Orb.Luna().radec(new Date());
 </script>
@@ -30,14 +30,14 @@ classic script 用の完全版は `dist/orb.js` で、互換 API を `window.Orb
 
 ```html
 <div id="orb-status"></div>
-<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb-compat.min.js"></script>
+<script src="https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb-compat.min.js"></script>
 <script>
   var report = OrbCompatibility.checkCompatibility();
   if (!report.supported) {
     document.getElementById('orb-status').textContent = report.message;
   } else {
     var script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js';
+    script.src = 'https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb.js';
     document.head.appendChild(script);
   }
 </script>
@@ -53,4 +53,4 @@ Chrome／Edge 92+、Firefox 90+、Safari／iOS Safari 15.4+、Chrome for Android
 2.5、旧ブラウザは非対応で、組み込み WebView は別途保証しません。
 
 構造化サブパスには package-aware bundler を使います。bare import には import map
-などが必要で、3.1.1 は CDN URL からの ESM サブパス直接読み込みを対応経路にしていません。
+などが必要で、3.2.0 は CDN URL からの ESM サブパス直接読み込みを対応経路にしていません。

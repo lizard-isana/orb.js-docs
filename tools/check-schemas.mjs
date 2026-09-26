@@ -3,12 +3,15 @@ import fs from 'node:fs/promises';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
+const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const evidenceVersion = evidence.version;
 const pairs = [
-  ['api/schemas/target.schema.json', 'api/targets/stable.json'],
-  ['api/schemas/provenance.schema.json', 'api/snapshots/3.1.1/provenance.json'],
-  ['api/schemas/package-exports.schema.json', 'api/snapshots/3.1.1/package-exports.generated.json'],
-  ['api/schemas/public-api.schema.json', 'api/snapshots/3.1.1/public-api.json'],
-  ['api/schemas/reference-contracts.schema.json', 'api/reference/3.1.1/contracts.json'],
+  ['api/schemas/manual-target.schema.json', 'api/targets/manual.json'],
+  ['api/schemas/target.schema.json', 'api/targets/evidence.json'],
+  ['api/schemas/provenance.schema.json', `api/snapshots/${evidenceVersion}/provenance.json`],
+  ['api/schemas/package-exports.schema.json', `api/snapshots/${evidenceVersion}/package-exports.generated.json`],
+  ['api/schemas/public-api.schema.json', `api/snapshots/${evidenceVersion}/public-api.json`],
+  ['api/schemas/reference-contracts.schema.json', `api/reference/${evidenceVersion}/contracts.json`],
   ['api/schemas/expected-api.schema.json', 'api/expected/3.2.0.json']
 ];
 

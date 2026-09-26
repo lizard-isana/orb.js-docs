@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { apiIdentifiers, resultIdentifiers, resolveContractGroups } from '../src/lib/reference-contracts.mjs';
 
-const inventory = JSON.parse(await fs.readFile('api/snapshots/3.1.1/package-exports.generated.json', 'utf8'));
-const classification = JSON.parse(await fs.readFile('api/snapshots/3.1.1/public-api.json', 'utf8'));
-const contracts = JSON.parse(await fs.readFile('api/reference/3.1.1/contracts.json', 'utf8'));
+const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const inventory = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/package-exports.generated.json`, 'utf8'));
+const classification = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/public-api.json`, 'utf8'));
+const contracts = JSON.parse(await fs.readFile(`api/reference/${evidence.version}/contracts.json`, 'utf8'));
 
 assert.equal(contracts.schemaVersion, 1);
 assert.equal(contracts.package, classification.package);
@@ -60,9 +61,6 @@ assert.deepEqual(
 for (const [id, description] of Object.entries(contracts.resultDescriptions)) {
   assert.ok(description.en && description.ja, `${id}: bilingual result description required`);
 }
-assert.equal(api.filter((entry) => entry.audience === 'public').length, 299);
-assert.equal(api.filter((entry) => entry.audience !== 'public').length, 7);
-assert.equal(results.length, 20);
 assert.deepEqual([...examplePages].sort(), [...pages].sort(), 'every reference contract page requires an example');
 
-console.log(`Semantic reference covers ${api.length} API IDs (${api.filter((entry) => entry.audience === 'public').length} public, 7 non-public) and ${results.length} result shapes in ${groups.length} contract groups across ${pages.size} example-backed pages.`);
+console.log(`Semantic reference covers ${api.length} API IDs (${api.filter((entry) => entry.audience === 'public').length} public, ${api.filter((entry) => entry.audience !== 'public').length} non-public) and ${results.length} result shapes in ${groups.length} contract groups across ${pages.size} example-backed pages.`);

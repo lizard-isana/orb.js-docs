@@ -1,8 +1,8 @@
 ---
 title: Observer Calculations
 description: Compute compatible or structured topocentric directions from a WGS-84 site.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Observation
@@ -16,7 +16,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/observer/observe-sun.mjs?raw';
+import example from '../../../../examples/3.2.0/observer/observe-sun.mjs?raw';
 
 This guide calculates where a target appears from a specified place on Earth.
 The astronomical result is a topocentric horizontal direction: azimuth around
@@ -30,7 +30,7 @@ Use radians for latitude/longitude, km for WGS-84 height, and an
 `AstroInstant`. This example explicitly enables light time, annual aberration,
 and refraction, then requests provenance metadata.
 
-<Code code={example} lang="js" title="examples/3.1.1/observer/observe-sun.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/observer/observe-sun.mjs" />
 
 The input is a WGS-84 latitude, longitude, and height; a structured body model;
 and an `AstroInstant`. The result's angles are radians. `range` is

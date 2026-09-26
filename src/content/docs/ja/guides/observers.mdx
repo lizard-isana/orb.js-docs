@@ -1,8 +1,8 @@
 ---
 title: 観測地点からの計算
 description: WGS-84 地点から互換または構造化された測心方向を計算します。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Observation
@@ -16,7 +16,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.1.1/observer/observe-sun.mjs?raw';
+import example from '../../../../../examples/3.2.0/observer/observe-sun.mjs?raw';
 
 地球上の指定地点から、対象天体がどの方向に見えるかを計算します。天文学上の結果は
 測心地平座標で、局所地平線に沿った方位角、その上下の仰角、観測者から対象までの
@@ -28,7 +28,7 @@ import example from '../../../../../examples/3.1.1/observer/observe-sun.mjs?raw'
 緯度・経度はラジアン、WGS-84 高さは km、時刻は `AstroInstant` です。次の例は
 光行時間、年周光行差、大気差を明示的に有効化し、provenance metadata を要求します。
 
-<Code code={example} lang="js" title="examples/3.1.1/observer/observe-sun.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/observer/observe-sun.mjs" />
 
 入力はWGS-84緯度・経度・高さ、構造化天体モデル、`AstroInstant`です。結果の角度は
 ラジアン、`range`は観測者から対象まで、`geocentricDistance`は地心から対象

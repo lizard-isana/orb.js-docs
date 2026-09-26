@@ -1,8 +1,8 @@
 ---
 title: Optional Full VSOP87A Data
 description: Register full planet coefficients without enlarging the default UMD bundle.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.registerVSOP87A
@@ -14,7 +14,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/vsop87a/mars-full.mjs?raw';
+import example from '../../../../examples/3.2.0/vsop87a/mars-full.mjs?raw';
 
 VSOP87A is a planetary theory encoded as coefficient series for calculating
 heliocentric planet positions. This guide changes the coefficient data used by
@@ -26,7 +26,7 @@ in au using that full table.
 Full coefficient modules are published separately so the default package-root
 and UMD bundle remain small. Import and register only the required planets.
 
-<Code code={example} lang="js" title="examples/3.1.1/vsop87a/mars-full.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/vsop87a/mars-full.mjs" />
 
 Modules are available for Mercury, Venus, Earth, Mars, Jupiter, Saturn,
 Uranus, and Neptune. Their vendored source and generation are checked for

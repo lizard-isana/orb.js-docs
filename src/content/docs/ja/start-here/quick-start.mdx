@@ -1,8 +1,8 @@
 ---
 title: クイックスタート
 description: 構造化 API で天文時刻を明示的に作成します。
-apiVersion: 3.1.1
-target: stable
+apiVersion: "3.2"
+target: manual
 contentType: orientation
 apiEntries:
   - time.AstroInstant
@@ -12,12 +12,12 @@ translationStatus: complete
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.1.1/time/astro-instant.mjs?raw';
+import example from '../../../../../examples/3.2.0/time/astro-instant.mjs?raw';
 
 このサイトが対象とするバージョンを指定してインストールします。
 
 ```sh
-npm install @lizard-isana/orb@3.1.1
+npm install @lizard-isana/orb@3.2.0
 ```
 
 最初の例では、複数の時刻系で同じ一瞬を表す、orb.jsの不変時刻オブジェクト
@@ -25,7 +25,7 @@ npm install @lizard-isana/orb@3.1.1
 使う計算で必要になるUT1−UTCの観測差を秒で表します。利用するデータソースに対応する
 値を渡してください。
 
-<Code code={example} lang="js" title="examples/3.1.1/time/astro-instant.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/time/astro-instant.mjs" />
 
 この例は、同じ瞬間をISO形式のUTC文字列、UTCのユリウス日、地球時（TT）の
 ユリウス日として表示します。ユリウス日は天文学で使う連続した日数です。UTCとTTの

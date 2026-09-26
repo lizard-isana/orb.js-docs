@@ -1,13 +1,16 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import manual from './api/targets/manual.json';
+
+const preview = manual.status === 'preview';
 
 export default defineConfig({
   site: 'https://lizard-isana.github.io',
   base: '/orb.js-docs',
   integrations: [
     starlight({
-      title: 'orb.js 3.1.1',
-      description: 'Documentation for @lizard-isana/orb 3.1.1',
+      title: `orb.js ${manual.manualVersion}${preview ? ' Preview' : ''}`,
+      description: `${preview ? 'Preview documentation' : 'Documentation'} for @lizard-isana/orb ${manual.manualVersion}`,
       favicon: '/favicon.svg',
       editLink: {
         baseUrl: 'https://github.com/lizard-isana/orb.js-docs/edit/main/'
@@ -64,6 +67,7 @@ export default defineConfig({
             { label: 'Positions', translations: { ja: '天体の位置' }, slug: 'guides/positions' },
             { label: 'Observers', translations: { ja: '観測地点' }, slug: 'guides/observers' },
             { label: 'Keplerian Elements', translations: { ja: 'ケプラー軌道要素' }, slug: 'guides/kepler' },
+            { label: 'Two-Body Propagation', translations: { ja: '二体問題の状態伝播' }, slug: 'guides/two-body' },
             { label: 'SGP4', slug: 'guides/sgp4' },
             { label: 'Events', translations: { ja: 'イベント' }, slug: 'guides/events' },
             { label: 'Full VSOP87A', translations: { ja: '完全版VSOP87A' }, slug: 'guides/full-vsop87a' },

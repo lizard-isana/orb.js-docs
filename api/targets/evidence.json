@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/target.schema.json",
   "schemaVersion": 1,
-  "channel": "stable",
+  "channel": "evidence",
   "package": "@lizard-isana/orb",
   "version": "3.1.1",
   "snapshot": "../snapshots/3.1.1"

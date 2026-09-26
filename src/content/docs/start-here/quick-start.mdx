@@ -1,8 +1,8 @@
 ---
 title: Quick Start
 description: Create an explicit astronomical instant with the structured API.
-apiVersion: 3.1.1
-target: stable
+apiVersion: "3.2"
+target: manual
 contentType: orientation
 apiEntries:
   - time.AstroInstant
@@ -12,12 +12,12 @@ translationStatus: complete
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/time/astro-instant.mjs?raw';
+import example from '../../../../examples/3.2.0/time/astro-instant.mjs?raw';
 
 Install the exact version documented here:
 
 ```sh
-npm install @lizard-isana/orb@3.1.1
+npm install @lizard-isana/orb@3.2.0
 ```
 
 This first example creates an `AstroInstant`: orb.js's immutable representation
@@ -26,7 +26,7 @@ timestamp. The optional `dut1` value is the observed difference UT1−UTC in
 seconds, used when a calculation depends on Earth rotation; pass the value
 required by your data source.
 
-<Code code={example} lang="js" title="examples/3.1.1/time/astro-instant.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/time/astro-instant.mjs" />
 
 The example prints the same instant as an ISO UTC string, a UTC Julian date,
 and a Terrestrial Time (TT) Julian date. A Julian date is a continuous day

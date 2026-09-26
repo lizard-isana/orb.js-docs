@@ -1,16 +1,18 @@
 ---
 title: Fixtures and Reproducibility
 description: Preserve deterministic inputs and meaningful numerical assertions.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
 Documentation examples use fixed timestamps, embedded TLE/OMM inputs, and no
-network access. They execute against the exact installed package version.
-Displayed source is imported from `examples/3.1.1/`, so the tested and rendered
-program cannot drift into two copies.
+network access. Displayed 3.2 manual source is imported from
+`examples/3.2.0/`, so the future tested and rendered program cannot drift into
+two copies. During preview, those examples remain pending while the preserved
+`examples/3.1.1/` evidence set executes against the exact installed evidence
+package. Installing the 3.2.0 candidate activates the matching 3.2 examples.
 
 Numerical tests should state units and use model-appropriate tolerances. Avoid
 current-time inputs, excessive decimal assertions, or snapshots that omit

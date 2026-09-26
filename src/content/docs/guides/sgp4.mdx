@@ -1,8 +1,8 @@
 ---
 title: TLE, OMM, and SGP4
 description: Parse general perturbations data and propagate an Earth-centered TEME state.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.SGP4
@@ -17,7 +17,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/sgp4/iss.mjs?raw';
+import example from '../../../../examples/3.2.0/sgp4/iss.mjs?raw';
 
 This guide starts with general-perturbations orbit data for an Earth satellite
 and calculates its state at a requested time. A two-line element set (TLE) and
@@ -30,7 +30,7 @@ position.
 uses the required TEME-to-ECEF path and returns WGS-84 latitude, longitude,
 and height in radians/radians/km.
 
-<Code code={example} lang="js" title="examples/3.1.1/sgp4/iss.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/sgp4/iss.mjs" />
 
 The logged `state` contains TEME position `r` and velocity `v`. The logged
 `subpoint` contains the WGS-84 latitude, longitude, and height of the point on

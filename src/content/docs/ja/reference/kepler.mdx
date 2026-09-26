@@ -1,8 +1,8 @@
 ---
 title: Kepler API
 description: 普遍変数による伝播と状態・軌道要素変換。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: reference
 translationStatus: complete
 ---
@@ -16,10 +16,10 @@ import ApiInventory from '../../../../components/ApiInventory.astro';
 結果は理想的なKepler軌道であり、摂動、抗力、SGP4のような地球衛星用モデルは
 含みません。
 
-固定対象の3.1.1では、状態を直接伝播する関数名は`propagateKepler()`です。ここでの
-「Kepler」は軌道要素という入力形式ではなく、二体運動モデルを指します。次のruntime
-改訂では標準名を`propagateTwoBody()`へ変更する予定ですが、これは3.1.1のexportでは
-ありません。
+3.2では、状態を直接伝播する標準名を`propagateTwoBody()`とします。従来の
+`propagateKepler()`は、同じ関数objectを指す互換aliasとして維持します。preview中、
+以下の生成済み契約とインベントリは記録済みの3.1.1検証用パッケージに基づいており、
+公開前に正確な3.2.0候補から再生成する必要があります。
 
 <ApiContracts page="reference/kepler" />
 

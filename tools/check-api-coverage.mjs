@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-const SNAPSHOT = 'api/snapshots/3.1.1';
+const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const SNAPSHOT = `api/snapshots/${evidence.version}`;
 const DOCUMENTATION_STATUSES = new Set(['indexed', 'planned', 'complete']);
 const inventory = JSON.parse(await fs.readFile(`${SNAPSHOT}/package-exports.generated.json`, 'utf8'));
 const contract = JSON.parse(await fs.readFile(`${SNAPSHOT}/public-api.json`, 'utf8'));

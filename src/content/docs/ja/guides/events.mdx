@@ -1,8 +1,8 @@
 ---
 title: イベントと上限付き探索
 description: 出・没・南中・月相・極大・衛星パスを探索します。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - events.HORIZON_CONSTANTS
@@ -15,7 +15,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.1.1/events/rise-set.mjs?raw';
+import example from '../../../../../examples/3.2.0/events/rise-set.mjs?raw';
 
 時間とともに変化する天文量が条件を満たす時刻を、有限の区間から探索します。入力は
 開始・終了`AstroInstant`、必要に応じて観測地点と天体、探索オプションです。出力は
@@ -24,7 +24,7 @@ import example from '../../../../../examples/3.1.1/events/rise-set.mjs?raw';
 イベント時刻は `AstroInstant`、公開角度はラジアンです。次の例は太陽の視半径を明示して、
 上縁の地平線通過を求めます。
 
-<Code code={example} lang="js" title="examples/3.1.1/events/rise-set.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
 
 例は`type`が`rise`、`transit`、`set`のイベントを出力します。それぞれに
 `AstroInstant`と、そのイベント時に評価した値が含まれます。太陽中心から縁までの

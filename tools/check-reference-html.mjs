@@ -3,9 +3,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { resolveContractGroups } from '../src/lib/reference-contracts.mjs';
 
-const inventory = JSON.parse(await fs.readFile('api/snapshots/3.1.1/package-exports.generated.json', 'utf8'));
-const classification = JSON.parse(await fs.readFile('api/snapshots/3.1.1/public-api.json', 'utf8'));
-const contracts = JSON.parse(await fs.readFile('api/reference/3.1.1/contracts.json', 'utf8'));
+const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const inventory = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/package-exports.generated.json`, 'utf8'));
+const classification = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/public-api.json`, 'utf8'));
+const contracts = JSON.parse(await fs.readFile(`api/reference/${evidence.version}/contracts.json`, 'utf8'));
 const groups = resolveContractGroups(contracts, inventory, classification);
 
 function countId(html, id) {

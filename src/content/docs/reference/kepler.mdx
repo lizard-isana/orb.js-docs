@@ -1,8 +1,8 @@
 ---
 title: Kepler API
 description: Universal-variable propagation and state/element conversion.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: reference
 translationStatus: complete
 ---
@@ -17,10 +17,12 @@ kilometers, kilometers per second, seconds, radians, and an explicit
 gravitational parameter. The result is an ideal Keplerian orbit: perturbations,
 drag, and an Earth-satellite model such as SGP4 are not included.
 
-In the pinned 3.1.1 API the direct state propagator is named
-`propagateKepler()`, where “Kepler” identifies the two-body model rather than
-an orbital-element input. The next runtime revision plans the clearer
-canonical name `propagateTwoBody()`; it is not an export of 3.1.1.
+In 3.2, the direct state propagator's canonical name is
+`propagateTwoBody()`. The earlier `propagateKepler()` name remains a supported
+compatibility alias to the same function object. The generated contracts and
+inventory below still come from the recorded 3.1.1 evidence package during
+preview and must be regenerated from the exact 3.2.0 candidate before
+publication.
 
 <ApiContracts page="reference/kepler" />
 

@@ -5,9 +5,10 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
+const evidence = JSON.parse(await fs.readFile(new URL('../api/targets/evidence.json', import.meta.url), 'utf8'));
 const PACKAGE_NAME = '@lizard-isana/orb';
-const EXPECTED_VERSION = '3.1.1';
-const OUTPUT = 'api/snapshots/3.1.1/package-exports.generated.json';
+const EXPECTED_VERSION = evidence.version;
+const OUTPUT = `api/snapshots/${EXPECTED_VERSION}/package-exports.generated.json`;
 const require = createRequire(import.meta.url);
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageJsonPath = require.resolve(`${PACKAGE_NAME}/package.json`);

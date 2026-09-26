@@ -1,6 +1,19 @@
 ---
-import inventory from '../../api/snapshots/3.1.1/package-exports.generated.json';
-import contract from '../../api/snapshots/3.1.1/public-api.json';
+import evidence from '../../api/targets/evidence.json';
+import inventoryShape from '../../api/snapshots/3.1.1/package-exports.generated.json';
+import contractShape from '../../api/snapshots/3.1.1/public-api.json';
+
+const inventoryModules = import.meta.glob('../../api/snapshots/*/package-exports.generated.json', {
+  eager: true,
+  import: 'default'
+}) as Record<string, any>;
+const contractModules = import.meta.glob('../../api/snapshots/*/public-api.json', {
+  eager: true,
+  import: 'default'
+}) as Record<string, any>;
+const inventory = inventoryModules[`../../api/snapshots/${evidence.version}/package-exports.generated.json`] as typeof inventoryShape;
+const contract = contractModules[`../../api/snapshots/${evidence.version}/public-api.json`] as typeof contractShape;
+if (!inventory || !contract) throw new Error(`Missing API evidence for ${evidence.version}`);
 
 interface Props {
   subpaths: string[];

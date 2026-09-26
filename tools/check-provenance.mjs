@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-const target = JSON.parse(await fs.readFile('api/targets/stable.json', 'utf8'));
-const provenance = JSON.parse(await fs.readFile('api/snapshots/3.1.1/provenance.json', 'utf8'));
+const target = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const provenance = JSON.parse(await fs.readFile(`api/snapshots/${target.version}/provenance.json`, 'utf8'));
 const project = JSON.parse(await fs.readFile('package.json', 'utf8'));
 const lock = JSON.parse(await fs.readFile('package-lock.json', 'utf8'));
 const installed = JSON.parse(await fs.readFile('node_modules/@lizard-isana/orb/package.json', 'utf8'));
-const sourceManifest = JSON.parse(await fs.readFile('sources/3.1.1/manifest.json', 'utf8'));
+const sourceManifest = JSON.parse(await fs.readFile(`sources/${target.version}/manifest.json`, 'utf8'));
 
 assert.equal(target.package, provenance.package.name);
 assert.equal(target.version, provenance.package.version);
@@ -18,11 +18,11 @@ assert.ok(lockEntry, 'orb package missing from lockfile');
 assert.equal(lockEntry.version, target.version);
 assert.equal(lockEntry.integrity, provenance.package.integrity);
 assert.equal(lockEntry.resolved, provenance.package.tarball);
-assert.equal(installed.version, target.version, 'installed orb version differs from stable target');
+assert.equal(installed.version, target.version, 'installed orb version differs from evidence target');
 assert.match(provenance.source.commit, /^[0-9a-f]{40}$/);
 assert.equal(provenance.source.tag, `v${target.version}`);
 assert.equal(provenance.inventory.input, 'installed npm artifact');
-assert.equal(sourceManifest.packageVersion, target.version, 'source manifest version differs from stable target');
+assert.equal(sourceManifest.packageVersion, target.version, 'source manifest version differs from evidence target');
 assert.equal(sourceManifest.sourceCommit, provenance.source.commit, 'source manifest commit differs from package provenance');
 
 const sourcePaths = new Set();
@@ -45,4 +45,4 @@ for (const section of sourceManifest.sections) {
   assert.ok(section.canonicalRoute, `${section.id}: missing canonical route`);
 }
 
-console.log(`Provenance matches installed ${target.package}@${target.version}; ${sourcePaths.size} D2 source documents and ${sourceSectionIds.size} section mappings are pinned.`);
+console.log(`Provenance matches installed evidence package ${target.package}@${target.version}; ${sourcePaths.size} D2 source documents and ${sourceSectionIds.size} section mappings are pinned.`);

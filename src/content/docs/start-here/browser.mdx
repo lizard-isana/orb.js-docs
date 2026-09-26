@@ -1,8 +1,8 @@
 ---
 title: Browser Usage
 description: Load the compatible UMD build and check the supported browser baseline.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: orientation
 apiEntries:
   - compatibility.checkCompatibility
@@ -16,7 +16,7 @@ The complete classic browser build is `dist/orb.js`. It exposes the compatible
 API as `window.Orb`:
 
 ```html
-<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js"></script>
+<script src="https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb.js"></script>
 <script>
   const moon = new Orb.Luna().radec(new Date());
 </script>
@@ -33,14 +33,14 @@ bundle:
 
 ```html
 <div id="orb-status"></div>
-<script src="https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb-compat.min.js"></script>
+<script src="https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb-compat.min.js"></script>
 <script>
   var report = OrbCompatibility.checkCompatibility();
   if (!report.supported) {
     document.getElementById('orb-status').textContent = report.message;
   } else {
     var script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lizard-isana/orb@3.1.1/dist/orb.js';
+    script.src = 'https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb.js';
     document.head.appendChild(script);
   }
 </script>
@@ -59,4 +59,4 @@ web views are not guaranteed separately.
 
 Use a package-aware bundler for structured subpaths. Native bare imports need
 an import map or URL mapping; direct CDN ESM subpath loading is not a supported
-entry path in 3.1.1.
+entry path in 3.2.0.

@@ -23,6 +23,7 @@
     "check:links": "node tools/check-links.mjs",
     "check:search": "node tools/check-search.mjs",
     "check:3.2-release": "node tools/check-3.2-release.mjs",
+    "check:public-release": "node tools/check-3.2-release.mjs --require-publishable",
     "test:examples": "node tools/check-examples.mjs",
     "check:drafts": "node tools/check-drafts.mjs",
     "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:content && npm run check:reference && npm run check:locales && npm run test:examples && npm run build && npm run check:reference-html && npm run check:links && npm run check:search && npm run check:drafts && npm run check:3.2-release"

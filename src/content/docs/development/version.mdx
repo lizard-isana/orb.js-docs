@@ -1,23 +1,30 @@
 ---
 title: Version and Provenance
-description: Exact npm artifact and source revision documented by this site.
-target: stable
-apiVersion: 3.1.1
+description: Manual target, publication state, and the exact runtime evidence currently used for verification.
+target: manual
+apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-This documentation targets exactly **`@lizard-isana/orb@3.1.1`**.
+This is a preview of the **orb.js 3.2** manual. The first public manual will be
+released with exactly **`@lizard-isana/orb@3.2.0`**. It is not publishable
+until the recorded evidence artifact is also 3.2.0 and all release checks pass.
 
 | Item | Value |
 |---|---|
-| npm package | [`@lizard-isana/orb@3.1.1`](https://www.npmjs.com/package/@lizard-isana/orb/v/3.1.1) |
-| source tag | [`v3.1.1`](https://github.com/lizard-isana/orb.js/tree/v3.1.1) |
-| source commit | [`3681515d138661420295c2b005f702040515fe55`](https://github.com/lizard-isana/orb.js/commit/3681515d138661420295c2b005f702040515fe55) |
+| manual target | orb.js 3.2 |
+| intended release artifact | `@lizard-isana/orb@3.2.0` — not yet accepted |
+| publication state | preview; not publishable |
+| current evidence package | [`@lizard-isana/orb@3.1.1`](https://www.npmjs.com/package/@lizard-isana/orb/v/3.1.1) |
+| evidence source tag | [`v3.1.1`](https://github.com/lizard-isana/orb.js/tree/v3.1.1) |
+| evidence source commit | [`3681515d138661420295c2b005f702040515fe55`](https://github.com/lizard-isana/orb.js/commit/3681515d138661420295c2b005f702040515fe55) |
 | source repository | [`lizard-isana/orb.js`](https://github.com/lizard-isana/orb.js) |
 | documentation repository | [`lizard-isana/orb.js-docs`](https://github.com/lizard-isana/orb.js-docs) |
 
 Inventory generation and executable examples resolve the installed npm
-artifact. They do not silently import from a neighboring source checkout.
-Documentation changes for this runtime version can be published independently
-from an npm release once the site passes its launch gates.
+evidence artifact. They do not silently import from a neighboring source
+checkout. Versioned 3.2 examples may be displayed during preview, but remain
+pending until the exact candidate package is installed. The public-release
+gate rejects the site while the manual is marked as preview or the evidence
+artifact differs from 3.2.0.

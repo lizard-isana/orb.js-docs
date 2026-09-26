@@ -1,9 +1,8 @@
 ---
 title: 二体問題による状態伝播
 description: 直交座標の位置と速度を、propagateTwoBody()で理想的な二体重力として時間伝播します。
-draft: true
-target: next
-apiVersion: 3.2-next
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - kepler.GM
@@ -62,9 +61,10 @@ orb.js 3.2では`propagateTwoBody()`が標準名です。従来の`propagateKepl
 関数objectを指す互換aliasとして引き続き利用できます。別のアルゴリズムではなく、
 この名称変更によって非推奨になるものでもありません。
 
-このページは`@lizard-isana/orb@3.2.0`を対象とします。例の実行、両方のexport、同一
-関数objectであること、生成したAPIインベントリを正確な3.2リリース候補で確認するまで、
-ローカルだけに表示するdraftとして扱います。
+このページは`@lizard-isana/orb@3.2.0`を対象とします。サイトがpreviewの間、この例と
+新しいexportは、現在インストールされている検証用パッケージについての記述ではなく、
+リリース時に満たすべき契約です。例の実行、両方のexport、同一関数objectであること、
+生成したAPIインベントリを正確な3.2リリース候補で確認しなければ公開できません。
 
 ## エラーと数値計算option
 

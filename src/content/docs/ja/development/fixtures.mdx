@@ -1,14 +1,17 @@
 ---
 title: Fixture と再現性
 description: 決定的な入力と意味のある数値 assertion を保ちます。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-ドキュメント例は固定時刻、埋め込み TLE／OMM、network 非依存です。正確に固定した package で実行し、
-表示ソースも `examples/3.1.1/` から import するため、試験版と表示版が分かれません。
+ドキュメント例は固定時刻、埋め込みTLE／OMM、network非依存です。3.2マニュアルに
+表示するソースは`examples/3.2.0/`からimportするため、将来の試験版と表示版が
+分かれません。preview中はこれらを保留し、保存済みの`examples/3.1.1/`検証一式を
+正確に固定した検証用パッケージで実行します。3.2.0候補の導入後は、対応する3.2例が
+実行対象になります。
 
 数値 test では単位を明記し、モデルに合う tolerance を使います。現在時刻、過剰な小数桁 assertion、
 座標系・中心・元期・補正・モデルを欠く snapshot は避けます。

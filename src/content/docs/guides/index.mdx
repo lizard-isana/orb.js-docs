@@ -1,8 +1,8 @@
 ---
 title: Guides
 description: Task-oriented workflows built from orb.js APIs.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 translationStatus: complete
 ---
@@ -13,11 +13,13 @@ its inputs, units, defaults, model choices, corrections, and omitted effects.
 - [Sun, Moon, and planet positions](./positions/)
 - [Observer calculations](./observers/)
 - [Keplerian orbital elements](./kepler/)
+- [Two-body state propagation](./two-body/)
 - [TLE, OMM, and SGP4](./sgp4/)
 - [Rise, set, transit, phases, and passes](./events/)
 - [Optional full VSOP87A tables](./full-vsop87a/)
 - [Errors and reproducibility](./errors-reproducibility/)
 
-Runnable examples live once under `examples/3.1.1/`, execute against the
-pinned package, and are embedded into both language versions from the same
-source.
+Manual examples are staged under `examples/3.2.0/` and embedded into both
+language versions from the same source. Until the exact 3.2 candidate is
+available, unchanged behavior is checked against the preserved 3.1.1 evidence
+examples; the 3.2 examples become executable release gates with the candidate.

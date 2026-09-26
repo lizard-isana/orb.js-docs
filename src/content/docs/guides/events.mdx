@@ -1,8 +1,8 @@
 ---
 title: Events and Bounded Searches
 description: Search for rise, set, transit, lunar phases, maxima, and satellite passes.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - events.HORIZON_CONSTANTS
@@ -15,7 +15,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/events/rise-set.mjs?raw';
+import example from '../../../../examples/3.2.0/events/rise-set.mjs?raw';
 
 This guide searches a finite interval for times at which a changing
 astronomical quantity meets a condition. Inputs are the start and end
@@ -27,7 +27,7 @@ All structured event times are `AstroInstant` and public angles are radians.
 This example requests a solar upper-limb crossing by supplying the solar
 semidiameter explicitly.
 
-<Code code={example} lang="js" title="examples/3.1.1/events/rise-set.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
 
 The example logs events whose `type` is `rise`, `transit`, or `set`, each with
 an `AstroInstant` and the values evaluated at that event. It asks for the

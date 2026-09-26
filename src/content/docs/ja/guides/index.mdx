@@ -1,8 +1,8 @@
 ---
 title: ガイド
 description: orb.js のAPIを組み合わせた目的別の手順。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 translationStatus: complete
 ---
@@ -13,10 +13,12 @@ translationStatus: complete
 - [太陽・月・惑星の位置](./positions/)
 - [観測地点からの計算](./observers/)
 - [ケプラー軌道要素](./kepler/)
+- [二体問題による状態伝播](./two-body/)
 - [TLE・OMM・SGP4](./sgp4/)
 - [出・没・南中・位相・衛星パス](./events/)
 - [任意の完全版 VSOP87A](./full-vsop87a/)
 - [エラーと再現性](./errors-reproducibility/)
 
-実行可能例は `examples/3.1.1/` に一度だけ保存し、固定したパッケージで実行して、
-英日ページへ同じソースを埋め込みます。
+マニュアルの例は`examples/3.2.0/`に一度だけ保存し、英日ページへ同じソースを
+埋め込みます。正確な3.2候補が用意されるまでは、変更のない動作を保存済みの3.1.1
+検証例で確認し、候補受領後は3.2の例を実行必須のリリースゲートにします。

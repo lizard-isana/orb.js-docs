@@ -1,8 +1,8 @@
 ---
 title: Sun, Moon, and Planet Positions
 description: Compute compatible equatorial and ecliptic positions with explicit units.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Sun
@@ -15,7 +15,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.1.1/compatible/positions.mjs?raw';
+import example from '../../../../examples/3.2.0/compatible/positions.mjs?raw';
 
 ## What this guide calculates
 
@@ -30,7 +30,7 @@ The compatible package root is the shortest path to Sun, Moon, and planet
 positions. It accepts JavaScript `Date` and uses method-specific astronomy
 units.
 
-<Code code={example} lang="js" title="examples/3.1.1/compatible/positions.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/compatible/positions.mjs" />
 
 The logged `sun`, `moon`, and `mars` objects each contain `ra`, `dec`, and
 `distance`. Do not combine the distances until their different units have

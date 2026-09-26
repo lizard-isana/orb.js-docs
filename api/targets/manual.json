@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/manual-target.schema.json",
+  "schemaVersion": 1,
+  "package": "@lizard-isana/orb",
+  "manualVersion": "3.2",
+  "releaseVersion": "3.2.0",
+  "status": "preview",
+  "publishable": false,
+  "evidence": "./evidence.json"
+}

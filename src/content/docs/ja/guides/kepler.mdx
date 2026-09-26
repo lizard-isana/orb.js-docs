@@ -1,8 +1,8 @@
 ---
 title: ケプラー軌道要素
 description: ケプラー軌道要素で軌道を表し、位置と速度を求めます。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Kepler
@@ -16,7 +16,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import elementsExample from '../../../../../examples/3.1.1/kepler/elements.mjs?raw';
+import elementsExample from '../../../../../examples/3.2.0/kepler/elements.mjs?raw';
 
 このガイドでは、ケプラー軌道要素から、その軌道上にある天体の位置と速度を求めます。
 すでに分かっている直交座標の位置・速度を時間方向に進める操作は、軌道要素を入力する
@@ -52,17 +52,17 @@ import elementsExample from '../../../../../examples/3.1.1/kepler/elements.mjs?r
 4. 近点座標系で位置・速度を作り、近点引数、軌道傾斜角、昇交点黄経によって回転し、
    指定された三次元の座標軸へ移します。
 
-orb.js 3.1.1の互換`Orb.Kepler`は、`mean_anomaly`と`epoch`が指定された場合、
+互換`Orb.Kepler`は、`mean_anomaly`と`epoch`が指定された場合、
 楕円のケプラー方程式を解いて元期の真近点角を決めます。続いて軌道要素を直交座標の
 状態へ変換し、universal-variable二体ソルバーで目的日時まで進めます。
 `time_of_periapsis`を指定した場合は、近点の状態から伝播を始めます。この共通の
 状態伝播経路により、放物線・双曲線でも目的日時ごとに別の方程式を用意せず扱えます。
 
-3.1.1には、単独で公開された`solveKeplerEquation()`関数はありません。ここで説明した
+単独で公開された`solveKeplerEquation()`関数はありません。ここで説明した
 楕円の方程式求解は互換`Orb.Kepler`の内部処理です。構造化`elementsToState()`は、
 すでに求められた真近点角を受け取ります。
 
-<Code code={elementsExample} lang="js" title="examples/3.1.1/kepler/elements.mjs" />
+<Code code={elementsExample} lang="js" title="examples/3.2.0/kepler/elements.mjs" />
 
 この例では、既定の太陽重力パラメータを使い、軌道の形、空間内の向き、元期の
 平均近点角を指定しています。`xyz()`は指定日時のJ2000黄道直交座標での位置をau、

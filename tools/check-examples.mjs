@@ -24,7 +24,9 @@ async function examples(directory) {
 const files = await examples('examples');
 assert.ok(files.length > 0, 'no runnable examples found');
 const content = await contentEntries();
-const contracts = JSON.parse(await fs.readFile('api/reference/3.1.1/contracts.json', 'utf8'));
+const manual = JSON.parse(await fs.readFile('api/targets/manual.json', 'utf8'));
+const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const contracts = JSON.parse(await fs.readFile(`api/reference/${evidence.version}/contracts.json`, 'utf8'));
 let executed = 0;
 let pending = 0;
 
@@ -32,6 +34,19 @@ for (const file of files) {
   const reference = file.replaceAll(path.sep, '/');
   const [exampleVersion] = path.relative('examples', file).split(path.sep);
   assert.match(exampleVersion, /^\d+\.\d+\.\d+$/, `${file}: example directory must be an exact version`);
+  const manualReference = exampleVersion === evidence.version
+    ? reference.replace(`examples/${evidence.version}/`, `examples/${manual.releaseVersion}/`)
+    : null;
+  const manualCopy = manualReference
+    ? await fs.readFile(manualReference, 'utf8').catch(() => null)
+    : null;
+  if (manualCopy !== null) {
+    assert.equal(
+      manualCopy,
+      await fs.readFile(file, 'utf8'),
+      `${manualReference}: staged manual copy differs from evidence example ${file}`
+    );
+  }
   for (const locale of ['en', 'ja']) {
     const semanticPages = contracts.groups
       .filter((group) => group.example === reference)
@@ -39,6 +54,7 @@ for (const file of files) {
     assert.ok(
       content.some((entry) => entry.locale === locale && (
         entry.source.includes(reference)
+        || (manualCopy !== null && entry.source.includes(manualReference))
         || semanticPages.some((page) => entry.slug === page && entry.source.includes('<ApiContracts'))
       )),
       `${file} is not embedded in ${locale} content`

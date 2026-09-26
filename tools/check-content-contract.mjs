@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { contentEntries } from './content-files.mjs';
 
-const target = JSON.parse(await fs.readFile('api/targets/stable.json', 'utf8'));
-const inventory = JSON.parse(await fs.readFile('api/snapshots/3.1.1/package-exports.generated.json', 'utf8'));
-const contract = JSON.parse(await fs.readFile('api/snapshots/3.1.1/public-api.json', 'utf8'));
-const referenceContracts = JSON.parse(await fs.readFile('api/reference/3.1.1/contracts.json', 'utf8'));
-const sourceManifest = JSON.parse(await fs.readFile('sources/3.1.1/manifest.json', 'utf8'));
+const manual = JSON.parse(await fs.readFile('api/targets/manual.json', 'utf8'));
+const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8'));
+const inventory = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/package-exports.generated.json`, 'utf8'));
+const contract = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/public-api.json`, 'utf8'));
+const referenceContracts = JSON.parse(await fs.readFile(`api/reference/${evidence.version}/contracts.json`, 'utf8'));
+const sourceManifest = JSON.parse(await fs.readFile(`sources/${evidence.version}/manifest.json`, 'utf8'));
 const expected32 = JSON.parse(await fs.readFile('api/expected/3.2.0.json', 'utf8'));
 const entries = await contentEntries();
 
@@ -30,15 +31,16 @@ for (const member of contract.members) validApiIds.add(member.id);
 for (const shape of contract.resultShapes) validApiIds.add(shape.id);
 
 for (const entry of entries) {
-  assert.ok(['stable', 'next'].includes(entry.data.target), `${entry.file}: invalid target`);
-  if (entry.data.target === 'stable') {
-    assert.equal(entry.data.apiVersion, target.version, `${entry.file}: stable apiVersion differs from target`);
+  assert.ok(['manual', 'next'].includes(entry.data.target), `${entry.file}: invalid target`);
+  if (entry.data.target === 'manual') {
+    assert.equal(entry.data.apiVersion, manual.manualVersion, `${entry.file}: manual apiVersion differs from target`);
+    assert.notEqual(entry.data.draft, true, `${entry.file}: manual pages must remain in preview builds`);
   } else {
-    assert.equal(entry.data.draft, true, `${entry.file}: next-version content must remain draft`);
+    assert.equal(entry.data.draft, true, `${entry.file}: non-manual content must remain draft`);
   }
   for (const id of entry.data.apiEntries ?? []) {
     const valid = validApiIds.has(id)
-      || (entry.data.target === 'next' && expected32ApiIds.has(id));
+      || (entry.data.target === 'manual' && expected32ApiIds.has(id));
     assert.ok(valid, `${entry.file}: unknown API entry ${id}`);
   }
   for (const id of entry.data.sourceSections ?? []) {
@@ -51,7 +53,7 @@ const requiredSlugs = [
   'start-here/api-surfaces', 'start-here/browser', 'concepts', 'concepts/time',
   'concepts/frames-centers', 'concepts/units-state', 'concepts/models-corrections',
   'concepts/accuracy-provenance', 'concepts/composition', 'guides',
-  'guides/positions', 'guides/observers', 'guides/kepler', 'guides/sgp4',
+  'guides/positions', 'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sgp4',
   'guides/events', 'guides/full-vsop87a', 'guides/errors-reproducibility', 'reference',
   'reference/package-root', 'reference/compatibility', 'reference/time',
   'reference/frames', 'reference/geodesy', 'reference/vocab', 'reference/kepler',
@@ -63,8 +65,8 @@ const requiredSlugs = [
   'development/package-architecture', 'development/contributing'
 ];
 for (const locale of ['en', 'ja']) {
-  const slugs = new Set(entries.filter((entry) => entry.locale === locale && entry.data.target === 'stable').map((entry) => entry.slug));
-  for (const slug of requiredSlugs) assert.ok(slugs.has(slug), `${locale}: missing stable D1 route '${slug}'`);
+  const slugs = new Set(entries.filter((entry) => entry.locale === locale && entry.data.target === 'manual').map((entry) => entry.slug));
+  for (const slug of requiredSlugs) assert.ok(slugs.has(slug), `${locale}: missing manual route '${slug}'`);
 }
 
 for (const section of sourceManifest.sections) {
@@ -99,4 +101,4 @@ for (const pageSlug of referencePages) {
   }
 }
 
-console.log(`Content contract checked: ${entries.length} files, ${requiredSlugs.length} stable routes per locale, ${validApiIds.size} valid API/result IDs, ${referencePages.size} semantic reference pages, and ${validSourceSections.size} migrated source sections.`);
+console.log(`Content contract checked: ${entries.length} files, ${requiredSlugs.length} orb.js ${manual.manualVersion} manual routes per locale, ${validApiIds.size} evidence API/result IDs, ${referencePages.size} semantic reference pages, and ${validSourceSections.size} migrated source sections.`);

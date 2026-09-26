@@ -1,23 +1,28 @@
 ---
 title: バージョンとprovenance
-description: このサイトが対象とするnpm成果物とソースrevision。
-target: stable
-apiVersion: 3.1.1
+description: マニュアル対象、公開状態、現在の検証に使う正確なruntime成果物。
+target: manual
+apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-このドキュメントが対象とするのは、正確に
-**`@lizard-isana/orb@3.1.1`**です。
+これは**orb.js 3.2**マニュアルのpreviewです。最初の公式マニュアルは、正確に
+**`@lizard-isana/orb@3.2.0`**と同時公開します。記録された検証用成果物も3.2.0に
+なり、すべてのリリース検査を通過するまで公開できません。
 
 | 項目 | 値 |
 |---|---|
-| npmパッケージ | [`@lizard-isana/orb@3.1.1`](https://www.npmjs.com/package/@lizard-isana/orb/v/3.1.1) |
-| ソースタグ | [`v3.1.1`](https://github.com/lizard-isana/orb.js/tree/v3.1.1) |
-| ソースコミット | [`3681515d138661420295c2b005f702040515fe55`](https://github.com/lizard-isana/orb.js/commit/3681515d138661420295c2b005f702040515fe55) |
+| マニュアル対象 | orb.js 3.2 |
+| 公開予定成果物 | `@lizard-isana/orb@3.2.0` — 未受け入れ |
+| 公開状態 | preview・公開不可 |
+| 現在の検証用パッケージ | [`@lizard-isana/orb@3.1.1`](https://www.npmjs.com/package/@lizard-isana/orb/v/3.1.1) |
+| 検証用ソースタグ | [`v3.1.1`](https://github.com/lizard-isana/orb.js/tree/v3.1.1) |
+| 検証用ソースコミット | [`3681515d138661420295c2b005f702040515fe55`](https://github.com/lizard-isana/orb.js/commit/3681515d138661420295c2b005f702040515fe55) |
 | ソースリポジトリ | [`lizard-isana/orb.js`](https://github.com/lizard-isana/orb.js) |
 | ドキュメントリポジトリ | [`lizard-isana/orb.js-docs`](https://github.com/lizard-isana/orb.js-docs) |
 
-インベントリ生成と実行可能例は、インストールされたnpm成果物を解決します。
-隣接するソースcheckoutを暗黙にimportしません。このランタイム版に対する文書
-変更は、公開ゲートを通過した後、npmリリースとは独立して公開できます。
+インベントリ生成と実行可能例は、インストールされた検証用npm成果物を解決し、隣接する
+ソースcheckoutを暗黙にimportしません。previewではversion付き3.2例を表示できますが、
+正確な候補パッケージを導入するまで実行は保留です。マニュアルがpreviewのまま、または
+検証用成果物が3.2.0と異なる間は、公式公開ゲートが失敗します。

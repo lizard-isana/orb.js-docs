@@ -1,8 +1,8 @@
 ---
 title: Keplerian Orbital Elements
 description: Describe an orbit with Keplerian elements and calculate its position and velocity.
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Kepler
@@ -16,7 +16,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import elementsExample from '../../../../examples/3.1.1/kepler/elements.mjs?raw';
+import elementsExample from '../../../../examples/3.2.0/kepler/elements.mjs?raw';
 
 This guide begins with Keplerian orbital elements and derives the position and
 velocity of a body on the described orbit. Advancing an already known
@@ -58,20 +58,20 @@ For an elliptic orbit (`0 <= e < 1`), the classical calculation is:
    of periapsis, inclination, and longitude of the ascending node into the
    requested three-dimensional axes.
 
-In orb.js 3.1.1, compatible `Orb.Kepler` solves the elliptic Kepler equation
-when `mean_anomaly` and `epoch` are supplied, using it to establish the true
+Compatible `Orb.Kepler` solves the elliptic Kepler equation when
+`mean_anomaly` and `epoch` are supplied, using it to establish the true
 anomaly at the epoch. It then converts the elements to a Cartesian state and
 uses the universal-variable two-body solver to reach the requested date. With
 `time_of_periapsis`, it starts from the periapsis state instead. This common
 state-based path also covers parabolic and hyperbolic trajectories without a
 separate target-date equation for each conic.
 
-There is no standalone public `solveKeplerEquation()` function in 3.1.1. The
+There is no standalone public `solveKeplerEquation()` function. The
 elliptic equation solving described here is an internal step of compatible
 `Orb.Kepler`; the structured `elementsToState()` function expects a true
 anomaly that has already been determined.
 
-<Code code={elementsExample} lang="js" title="examples/3.1.1/kepler/elements.mjs" />
+<Code code={elementsExample} lang="js" title="examples/3.2.0/kepler/elements.mjs" />
 
 The example defines an orbit using the default solar gravitational parameter,
 including its shape, orientation, and mean anomaly at an epoch. `xyz()`

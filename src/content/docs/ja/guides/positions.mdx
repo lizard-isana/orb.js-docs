@@ -1,8 +1,8 @@
 ---
 title: 太陽・月・惑星の位置
 description: 単位を確認しながら互換 API で赤道・黄道座標を計算します。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Sun
@@ -15,7 +15,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.1.1/compatible/positions.mjs?raw';
+import example from '../../../../../examples/3.2.0/compatible/positions.mjs?raw';
 
 ## このガイドで計算するもの
 
@@ -27,7 +27,7 @@ import example from '../../../../../examples/3.1.1/compatible/positions.mjs?raw'
 互換パッケージルートは太陽・月・惑星の位置を得る最短経路です。JavaScript `Date` を
 受け付け、メソッドごとに定めた天文単位を使います。
 
-<Code code={example} lang="js" title="examples/3.1.1/compatible/positions.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/compatible/positions.mjs" />
 
 出力される`sun`、`moon`、`mars`には、それぞれ`ra`、`dec`、`distance`が
 含まれます。距離の単位が異なるため、変換せずに互いを比較・合成しないでください。

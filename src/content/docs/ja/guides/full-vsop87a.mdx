@@ -1,8 +1,8 @@
 ---
 title: 任意の完全版 VSOP87A
 description: 既定 UMD を肥大化させず、完全版惑星係数を登録します。
-target: stable
-apiVersion: 3.1.1
+target: manual
+apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.registerVSOP87A
@@ -14,7 +14,7 @@ sourceSections:
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.1.1/vsop87a/mars-full.mjs?raw';
+import example from '../../../../../examples/3.2.0/vsop87a/mars-full.mjs?raw';
 
 VSOP87Aは、太陽中心の惑星位置を計算する係数級数として表現された惑星理論です。
 このガイドでは互換惑星classが使う係数データを変更し、別の位置計算algorithmを
@@ -23,7 +23,7 @@ VSOP87Aは、太陽中心の惑星位置を計算する係数級数として表�
 
 既定のルート／UMD を小さく保つため、完全版係数は別モジュールです。必要な惑星だけ import・登録します。
 
-<Code code={example} lang="js" title="examples/3.1.1/vsop87a/mars-full.mjs" />
+<Code code={example} lang="js" title="examples/3.2.0/vsop87a/mars-full.mjs" />
 
 Mercury、Venus、Earth、Mars、Jupiter、Saturn、Uranus、Neptune を提供します。
 一次データと生成の再現性は orb.js リポジトリで検証します。
