@@ -7,6 +7,8 @@ site. `AGENT.md` is the short entrypoint; details live here.
   architecture.
 - `CONTENT_GUIDE.md` — audience, terminology, page structure, translation,
   and link rules for public prose.
+- `3.2_FINDINGS.md` — documentation-review findings proposed for the orb.js
+  3.2 runtime and manual.
 - `STATUS.md` — current milestone, completed work, verification, and next
   actions.
 - `plans/` — milestone implementation plans.
@@ -17,3 +19,8 @@ The initial architecture was adapted from
 `0c66c04`. The source document described repository creation as a future step;
 this repository now exists and its local records are authoritative for
 documentation-site implementation.
+
+The accepted release direction is recorded in
+`decisions/2026-09-27-coordinated-3.2-manual-release.md`. It supersedes the
+3.1.1 public-launch timing in the earlier private-until-launch decision without
+discarding the verified 3.1.1 baseline.
