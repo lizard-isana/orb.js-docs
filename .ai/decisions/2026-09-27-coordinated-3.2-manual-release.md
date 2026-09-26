@@ -35,6 +35,19 @@ The traceability work previously associated with 3.2 is not part of the v3 or
 3.2 release line. It remains a release-unassigned experiment and is not a gate
 for the runtime or manual release.
 
+## Workstream ownership
+
+The documentation workstream owns changes in the `orb.js-docs` repository.
+It may inspect the orb.js repository as read-only evidence for current
+behavior, accepted decisions, tests, exports, and release artifacts, but it
+does not modify or commit orb.js files.
+
+If manual review identifies a runtime change, this workstream records the
+evidence, intended contract, compatibility concerns, and required verification
+in `../3.2_FINDINGS.md`. Implementation and runtime-side decisions are handed
+to a separate orb.js workstream. Only accepted and verified results return to
+this repository as documentation inputs.
+
 ## Initial API direction
 
 For two-body state propagation, the 3.2 manual will use
@@ -52,3 +65,5 @@ candidate package.
   by changing frontmatter or prose ahead of the code.
 - Runtime and documentation release notes must identify the same accepted
   changes and compatibility guarantees.
+- Cross-repository coordination uses explicit findings and artifact handoffs;
+  it does not blur repository or thread ownership.
