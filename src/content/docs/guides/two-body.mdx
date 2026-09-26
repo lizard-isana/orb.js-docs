@@ -1,0 +1,81 @@
+---
+title: Two-Body State Propagation
+description: Advance a Cartesian position and velocity under ideal two-body gravity with propagateTwoBody().
+draft: true
+target: next
+apiVersion: 3.2-next
+contentType: guide
+apiEntries:
+  - kepler.GM
+  - kepler.propagateTwoBody
+  - kepler.propagateKepler
+translationStatus: complete
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.2.0/kepler/propagate-two-body.mjs?raw';
+
+This guide starts with a Cartesian **state vector**: a position and velocity
+known at the same initial time. It advances that state under the ideal
+gravitational attraction of one central body.
+
+This is not an orbital-element conversion. `propagateTwoBody()` works directly
+from position and velocity and does not convert the state to classical
+Keplerian elements while propagating it.
+
+## What goes in and what comes out
+
+`propagateTwoBody(r0, v0, dtSeconds, mu, options)` takes:
+
+| Input | Meaning | Units |
+| --- | --- | --- |
+| `r0` | Initial position relative to the central body, as a three-component vector | km |
+| `v0` | Initial velocity in the same axes as `r0` | km/s |
+| `dtSeconds` | Elapsed time from the initial state; negative values propagate backward | s |
+| `mu` | Gravitational parameter, `G` times the central body's mass | km³/s² |
+| `options` | Optional numerical iteration limit and tolerance | — |
+
+It returns `{ r, v }`. The result uses the same center and axis directions as
+the input: `r` is in km and `v` is in km/s. The function does not attach a
+coordinate-frame or epoch label, so the caller must keep that context with the
+state.
+
+## The physical model
+
+The two-body problem assumes that two point masses interact only through
+Newtonian gravity. With one mass treated as the central body, the propagated
+object follows an unperturbed conic trajectory. The universal-variable method
+used here covers elliptic, parabolic, and hyperbolic motion through one bounded
+numerical path.
+
+The result does not include oblateness, third-body gravity, atmospheric drag,
+radiation pressure, thrust, or relativistic corrections. For an Earth
+satellite described by TLE or OMM mean elements, use the SGP4 workflow instead
+of treating those elements as an instantaneous Cartesian state.
+
+## Propagate an Earth-centered state
+
+<Code code={example} lang="js" title="examples/3.2.0/kepler/propagate-two-body.mjs" />
+
+The example advances an Earth-centered state by 600 seconds. `GM.earth`
+supplies a gravitational parameter in units compatible with the km, km/s, and
+seconds used by the other arguments.
+
+## Name and compatibility in 3.2
+
+`propagateTwoBody()` is the canonical name in orb.js 3.2. The earlier
+`propagateKepler()` name remains a supported compatibility alias to the same
+function object; it is not a separate algorithm and is not deprecated by this
+rename.
+
+This page targets `@lizard-isana/orb@3.2.0`. It remains a local draft until the
+example, both exports, their shared identity, and the generated API inventory
+have been verified against the exact 3.2 release candidate.
+
+## Errors and numerical controls
+
+Non-finite vectors or time, a non-positive `mu`, a zero initial position, an
+invalid `maxIterations` or `tolerance`, and numerical non-convergence throw.
+The defaults are intended for ordinary use; override numerical controls only
+when the chosen tolerance and failure behavior are part of the application's
+reproducibility requirements.

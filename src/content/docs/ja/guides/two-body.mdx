@@ -1,0 +1,74 @@
+---
+title: 二体問題による状態伝播
+description: 直交座標の位置と速度を、propagateTwoBody()で理想的な二体重力として時間伝播します。
+draft: true
+target: next
+apiVersion: 3.2-next
+contentType: guide
+apiEntries:
+  - kepler.GM
+  - kepler.propagateTwoBody
+  - kepler.propagateKepler
+translationStatus: complete
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.2.0/kepler/propagate-two-body.mjs?raw';
+
+このガイドの入力は、同じ初期時刻における直交座標の**状態ベクトル**、つまり位置と
+速度の組です。その状態を、一つの中心天体による理想的な重力だけが働くものとして
+時間方向に進めます。
+
+これは軌道要素の変換ではありません。`propagateTwoBody()`は位置と速度から直接計算し、
+伝播の途中で状態を古典ケプラー軌道要素へ変換しません。
+
+## 何を入力し、何が返るか
+
+`propagateTwoBody(r0, v0, dtSeconds, mu, options)`の入力は次のとおりです。
+
+| 入力 | 意味 | 単位 |
+| --- | --- | --- |
+| `r0` | 中心天体に対する初期位置を表す3成分ベクトル | km |
+| `v0` | `r0`と同じ座標軸で表した初期速度 | km/s |
+| `dtSeconds` | 初期状態からの経過時間。負の値なら過去へ伝播 | 秒 |
+| `mu` | 万有引力定数`G`と中心天体質量の積である重力パラメータ | km³/s² |
+| `options` | 反復回数上限と許容誤差を指定する任意option | — |
+
+戻り値は`{ r, v }`です。結果の中心と座標軸の向きは入力と同じで、`r`はkm、`v`は
+km/sです。関数は座標系名や元期を結果へ付加しないため、その文脈は呼び出し側で状態と
+一緒に管理する必要があります。
+
+## 物理モデル
+
+二体問題（two-body problem）は、二つの質点の間にニュートン重力だけが働くと仮定する
+モデルです。一方を中心天体として扱うと、伝播対象は摂動のない円錐曲線軌道を進みます。
+ここで使う普遍変数法（universal-variable method）は、楕円・放物線・双曲線を、反復
+回数に上限のある一つの数値計算経路で扱います。
+
+結果には、天体の扁平、第三天体重力、大気抵抗、放射圧、推力、相対論補正を含みません。
+TLEまたはOMMの平均軌道要素で表された地球衛星には、それらを瞬間的な直交座標状態と
+みなさず、SGP4の手順を使います。
+
+## 地球中心の状態を伝播する
+
+<Code code={example} lang="js" title="examples/3.2.0/kepler/propagate-two-body.mjs" />
+
+この例では、地球中心の状態を600秒進めます。`GM.earth`は、ほかの引数で使うkm、
+km/s、秒と整合する単位の重力パラメータです。
+
+## 3.2での関数名と互換性
+
+orb.js 3.2では`propagateTwoBody()`が標準名です。従来の`propagateKepler()`は、同じ
+関数objectを指す互換aliasとして引き続き利用できます。別のアルゴリズムではなく、
+この名称変更によって非推奨になるものでもありません。
+
+このページは`@lizard-isana/orb@3.2.0`を対象とします。例の実行、両方のexport、同一
+関数objectであること、生成したAPIインベントリを正確な3.2リリース候補で確認するまで、
+ローカルだけに表示するdraftとして扱います。
+
+## エラーと数値計算option
+
+有限でないベクトルや時刻、正でない`mu`、長さ0の初期位置、不正な
+`maxIterations`または`tolerance`、数値計算の非収束は例外になります。通常は既定値を
+使い、許容誤差や失敗条件をアプリケーションの再現性要件として固定する必要がある場合に
+だけ数値計算optionを変更します。

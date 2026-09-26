@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "package": "@lizard-isana/orb",
+  "version": "3.2.0",
+  "apiEntries": [
+    {
+      "id": "kepler.propagateTwoBody",
+      "subpath": "./kepler",
+      "export": "propagateTwoBody",
+      "kind": "function",
+      "status": "accepted-runtime-candidate",
+      "canonical": true,
+      "compatibilityAlias": "propagateKepler",
+      "sameFunctionObject": true
+    }
+  ]
+}

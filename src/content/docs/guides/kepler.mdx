@@ -1,13 +1,12 @@
 ---
-title: Orbital Elements and Two-Body Propagation
-description: Calculate position and velocity from orbital elements, then advance an unperturbed two-body state.
+title: Keplerian Orbital Elements
+description: Describe an orbit with Keplerian elements and calculate its position and velocity.
 target: stable
 apiVersion: 3.1.1
 contentType: guide
 apiEntries:
   - root.Kepler
   - kepler.GM
-  - kepler.propagateKepler
   - kepler.elementsToState
   - kepler.stateToElements
 translationStatus: complete
@@ -18,18 +17,11 @@ sourceSections:
 
 import { Code } from '@astrojs/starlight/components';
 import elementsExample from '../../../../examples/3.1.1/kepler/elements.mjs?raw';
-import propagationExample from '../../../../examples/3.1.1/kepler/propagate.mjs?raw';
 
-This guide separates two operations that are often both described as
-“Kepler calculations”:
-
-1. deriving a position and velocity from orbital elements; and
-2. advancing an existing position and velocity under unperturbed two-body
-   gravity.
-
-The first operation begins with an element representation. The second begins
-with a Cartesian state vector and does not convert it to classical orbital
-elements while propagating it.
+This guide begins with Keplerian orbital elements and derives the position and
+velocity of a body on the described orbit. Advancing an already known
+Cartesian position and velocity is a different task: it is direct two-body
+state propagation, not an orbital-element input workflow.
 
 ## What the orbital elements specify
 
@@ -86,38 +78,6 @@ including its shape, orientation, and mean anomaly at an epoch. `xyz()`
 returns ecliptic J2000 position in au and velocity in au/day at the requested
 date.
 
-## Direct two-body state propagation
-
-If a position and velocity are already available, the lower-level operation
-takes:
-
-- initial position `r0` in km;
-- initial velocity `v0` in km/s;
-- elapsed time in seconds; and
-- gravitational parameter `mu` in km³/s².
-
-It returns position `r` and velocity `v` in the same axes and about the same
-central body. The universal-variable formulation solves directly from the
-state vector and does **not** call `stateToElements()` or
-`elementsToState()` internally. One bounded numerical path covers elliptic,
-parabolic, and hyperbolic motion.
-
-### Function name by version
-
-The pinned 3.1.1 package exports this operation as `propagateKepler()`. Here,
-“Kepler” names the unperturbed two-body model, not an orbital-element input.
-The next runtime revision plans to rename the canonical function to
-`propagateTwoBody()` to make that distinction explicit. That new export is
-not part of 3.1.1, so the executable stable example below necessarily uses
-the released name.
-
-<Code code={propagationExample} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
-
-The example propagates an Earth-centered state by 600 seconds. This is an
-ideal two-body calculation, not an Earth-satellite force model: oblateness,
-third-body gravity, radiation pressure, and atmospheric drag are omitted.
-Invalid physical input and non-convergence throw.
-
 ## Structured state/element conversion
 
 `elementsToState()` converts elements at a specified `trueAnomaly` to a
@@ -129,3 +89,7 @@ and equatorial singularities, `raan` and/or `argumentOfPeriapsis` become zero
 and the remaining angle carries the physical longitude. The older compatible
 `Orb.Cartesian` angular fields can instead be `NaN` for exactly circular or
 equatorial states.
+
+These conversion functions change the representation of one instantaneous
+state; they do not advance time. The separate two-body guide for orb.js 3.2
+documents time propagation from an existing Cartesian state.

@@ -7,9 +7,11 @@ const inventory = JSON.parse(await fs.readFile('api/snapshots/3.1.1/package-expo
 const contract = JSON.parse(await fs.readFile('api/snapshots/3.1.1/public-api.json', 'utf8'));
 const referenceContracts = JSON.parse(await fs.readFile('api/reference/3.1.1/contracts.json', 'utf8'));
 const sourceManifest = JSON.parse(await fs.readFile('sources/3.1.1/manifest.json', 'utf8'));
+const expected32 = JSON.parse(await fs.readFile('api/expected/3.2.0.json', 'utf8'));
 const entries = await contentEntries();
 
 const validApiIds = new Set();
+const expected32ApiIds = new Set(expected32.apiEntries.map((entry) => entry.id));
 const validSourceSections = new Set(sourceManifest.sections.map((section) => section.id));
 for (const module of inventory.modules) {
   const rule = contract.modules.find((entry) => entry.subpath === module.subpath);
@@ -35,7 +37,9 @@ for (const entry of entries) {
     assert.equal(entry.data.draft, true, `${entry.file}: next-version content must remain draft`);
   }
   for (const id of entry.data.apiEntries ?? []) {
-    assert.ok(validApiIds.has(id), `${entry.file}: unknown API entry ${id}`);
+    const valid = validApiIds.has(id)
+      || (entry.data.target === 'next' && expected32ApiIds.has(id));
+    assert.ok(valid, `${entry.file}: unknown API entry ${id}`);
   }
   for (const id of entry.data.sourceSections ?? []) {
     assert.ok(validSourceSections.has(id), `${entry.file}: unknown source section ${id}`);

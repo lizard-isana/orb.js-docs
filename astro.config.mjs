@@ -63,11 +63,7 @@ export default defineConfig({
             { label: 'Guide Map', translations: { ja: 'ガイド一覧' }, slug: 'guides' },
             { label: 'Positions', translations: { ja: '天体の位置' }, slug: 'guides/positions' },
             { label: 'Observers', translations: { ja: '観測地点' }, slug: 'guides/observers' },
-            {
-              label: 'Orbital Elements and Two-Body',
-              translations: { ja: '軌道要素と二体伝播' },
-              slug: 'guides/kepler'
-            },
+            { label: 'Keplerian Elements', translations: { ja: 'ケプラー軌道要素' }, slug: 'guides/kepler' },
             { label: 'SGP4', slug: 'guides/sgp4' },
             { label: 'Events', translations: { ja: 'イベント' }, slug: 'guides/events' },
             { label: 'Full VSOP87A', translations: { ja: '完全版VSOP87A' }, slug: 'guides/full-vsop87a' },

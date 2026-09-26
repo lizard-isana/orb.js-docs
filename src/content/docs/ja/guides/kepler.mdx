@@ -1,13 +1,12 @@
 ---
-title: ケプラー軌道要素と二体伝播
-description: 軌道要素から位置・速度を求め、摂動なしの二体運動として時間を進めます。
+title: ケプラー軌道要素
+description: ケプラー軌道要素で軌道を表し、位置と速度を求めます。
 target: stable
 apiVersion: 3.1.1
 contentType: guide
 apiEntries:
   - root.Kepler
   - kepler.GM
-  - kepler.propagateKepler
   - kepler.elementsToState
   - kepler.stateToElements
 translationStatus: complete
@@ -18,15 +17,10 @@ sourceSections:
 
 import { Code } from '@astrojs/starlight/components';
 import elementsExample from '../../../../../examples/3.1.1/kepler/elements.mjs?raw';
-import propagationExample from '../../../../../examples/3.1.1/kepler/propagate.mjs?raw';
 
-このガイドでは、どちらも「ケプラー計算」と呼ばれることのある二つの操作を区別します。
-
-1. 軌道要素から位置・速度を求める。
-2. すでに分かっている位置・速度を、摂動なしの二体重力で時間方向に進める。
-
-前者の入力は軌道要素です。後者の入力は直交座標の状態ベクトルであり、伝播の途中で
-古典軌道要素へ変換するわけではありません。
+このガイドでは、ケプラー軌道要素から、その軌道上にある天体の位置と速度を求めます。
+すでに分かっている直交座標の位置・速度を時間方向に進める操作は、軌道要素を入力する
+処理ではなく、別の「二体問題の状態伝播」です。
 
 ## 軌道要素は何を表すか
 
@@ -74,34 +68,6 @@ orb.js 3.1.1の互換`Orb.Kepler`は、`mean_anomaly`と`epoch`が指定され�
 平均近点角を指定しています。`xyz()`は指定日時のJ2000黄道直交座標での位置をau、
 速度をau/dayで返します。
 
-## 状態ベクトルを直接二体伝播する
-
-位置と速度がすでに分かっている場合、低水準の状態伝播には次を入力します。
-
-- 初期位置`r0`（km）
-- 初期速度`v0`（km/s）
-- 経過時間（秒）
-- 重力パラメータ`mu`（km³/s²）
-
-結果は、同じ座標軸・同じ中心天体に対する位置`r`と速度`v`です。universal-variable
-形式は状態ベクトルから直接計算し、内部で`stateToElements()`や`elementsToState()`を
-呼びません。楕円・放物線・双曲線を、反復回数に上限のある一つの数値計算経路で
-扱います。
-
-### バージョンごとの関数名
-
-固定対象の3.1.1では、この操作を`propagateKepler()`として公開しています。ここでの
-「Kepler」は軌道要素という入力形式ではなく、摂動なしの二体運動モデルを指します。
-次のruntime改訂では、この違いを明確にするため、標準名を`propagateTwoBody()`へ
-変更する予定です。新しいexportは3.1.1には存在しないため、以下の実行可能なstable例は
-リリース済みの名前を使用します。
-
-<Code code={propagationExample} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
-
-この例は地球中心の状態を600秒進めます。これは理想的な二体計算であり、地球の扁平、
-第三天体重力、放射圧、大気抵抗を含む地球衛星用の力学モデルではありません。物理的に
-不正な入力と非収束は例外です。
-
 ## 構造化された状態・軌道要素変換
 
 `elementsToState()`は、指定された`trueAnomaly`での軌道要素を直交座標の状態へ
@@ -112,3 +78,6 @@ orb.js 3.1.1の互換`Orb.Kepler`は、`mean_anomaly`と`epoch`が指定され�
 特異点では`raan`や`argumentOfPeriapsis`を0とし、残る角に物理的な経度を持たせる
 規約です。旧来の互換`Orb.Cartesian`では、正確な円・赤道軌道の角度欄が`NaN`に
 なることがあります。
+
+これらの変換関数は、ある瞬間の状態の表現方法を変えるだけで、時刻を進めません。
+既存の直交座標状態を時間伝播する方法は、orb.js 3.2向けの二体問題ガイドで別に扱います。
