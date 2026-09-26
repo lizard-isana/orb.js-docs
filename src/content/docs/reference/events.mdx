@@ -10,8 +10,13 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/events`. Searches are bounded by explicit time
-intervals, tolerances, iteration limits, and evaluation limits.
+Import from `@lizard-isana/orb/events`. This module searches a finite time
+interval for astronomical events: a quantity crossing a threshold, reaching a
+maximum, a body rising or setting, an upper-meridian transit, a principal lunar
+phase, or a satellite pass. Inputs use `AstroInstant` boundaries plus a body,
+observing site, or numeric function. Results identify event times and values;
+they do not by themselves establish optical visibility. Every search is
+bounded by explicit step, tolerance, iteration, and evaluation limits.
 
 <ApiContracts page="reference/events" />
 

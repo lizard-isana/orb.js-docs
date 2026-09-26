@@ -10,8 +10,10 @@ sourceSections:
   - usage.api-surfaces
 ---
 
-orb.js has two complementary public surfaces. Choosing one is mainly a choice
-about how explicit the calculation contract needs to be.
+An API surface is the set of imports, functions, classes, and value shapes an
+application uses. orb.js has two complementary public surfaces. Choosing one
+is mainly a choice about how explicit the astronomical meaning of a
+calculation needs to be in the code.
 
 | | Compatible package root | Structured subpaths |
 |---|---|---|
@@ -28,7 +30,13 @@ does not silently enable structured correction options. Structured APIs add
 strict validation and explicit semantics; they do not replace the package
 root.
 
+Choose the compatible root for existing code or a short calculation where the
+method-specific units and coordinate conventions are already understood.
+Choose structured subpaths when results will be combined, stored, audited, or
+transformed and therefore need machine-readable time, frame, center, unit,
+model, and correction metadata.
+
 You can mix both surfaces through the adapters exported by `/frames`. Keep the
 boundary visible: inspect compatible `coordinate_keywords`, `unit_keywords`,
 and center markers before converting a result into a structured state. See
-[Compatible and structured composition](../concepts/composition/).
+[Compatible and structured composition](../../concepts/composition/).

@@ -16,6 +16,11 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../../examples/3.1.1/vsop87a/mars-full.mjs?raw';
 
+VSOP87Aは、太陽中心の惑星位置を計算する係数級数として表現された惑星理論です。
+このガイドでは互換惑星classが使う係数データを変更し、別の位置計算algorithmを
+呼ぶわけではありません。入力は一つの惑星の完全版係数オブジェクトです。登録後は
+通常の`xyz()`が、その完全版を使った太陽中心黄道J2000位置をauで返します。
+
 既定のルート／UMD を小さく保つため、完全版係数は別モジュールです。必要な惑星だけ import・登録します。
 
 <Code code={example} lang="js" title="examples/3.1.1/vsop87a/mars-full.mjs" />

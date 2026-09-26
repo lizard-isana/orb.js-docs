@@ -14,9 +14,11 @@ sourceSections:
 ---
 
 The package root retains traditional astronomy units: right ascension is often
-hours, angles are generally degrees, and distance may be au or km depending on
-the body and method. Read each result's `unit_keywords`; do not infer one unit
-for every compatible object.
+hours, angles are generally degrees, and distance may be astronomical units
+(au) or kilometers (km) depending on the body and method. One au is the
+standard astronomical unit of length, approximately the mean Earth–Sun
+distance. Read each result's `unit_keywords`; do not infer one unit for every
+compatible object.
 
 Structured APIs standardize their calculation boundaries:
 
@@ -28,11 +30,13 @@ Structured APIs standardize their calculation boundaries:
 | duration | seconds |
 | gravitational parameter | km³/s² |
 
-A structured state uses `r: [x, y, z]` and, when available,
+A state vector combines an object's position and velocity at one time. A
+structured state uses `r: [x, y, z]` and, when available,
 `v: [vx, vy, vz]`, plus time, frame, and center. Units alone do not make a
 state interchangeable: check all four parts of that contract.
 
-The `/geodesy` subpath provides pure WGS-84 conversions between geodetic,
-ECEF, ENU, and horizontal forms. Geodetic latitude and longitude are radians,
+The `/geodesy` subpath provides pure WGS-84 conversions between geodetic
+coordinates, Earth-centered Earth-fixed (ECEF) coordinates, local
+east-north-up (ENU) vectors, and horizontal coordinates. Geodetic latitude and longitude are radians,
 `height` is km, ECEF/ENU vectors are km, and horizontal azimuth/elevation are
 radians. Azimuth is measured from north toward east.

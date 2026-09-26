@@ -13,10 +13,15 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb` は互換 API を提供します。`dist/orb.js` を classic script
-として読み込んだ場合も、同じ名前が `Orb` グローバルに公開されます。
+`@lizard-isana/orb`は、太陽・月・惑星、Kepler軌道、人工衛星、時刻、座標、
+観測地点からの見え方を計算する、従来のオブジェクト指向APIを提供します。
+`dist/orb.js`をclassic scriptとして読み込んだ場合も、同じ名前が`Orb`
+グローバルに公開されます。多くの呼び出しは同期的で、JavaScriptの`Date`、
+通常のオブジェクト、class instanceを使います。単位と座標の意味はメソッドごとに
+異なるため、各項目で明示します。
+
 以下では、サポート対象APIと外部から観測できる実装状態を分離し、従来APIの
-単位・モデル・別名・結果shapeを明示します。
+単位・モデル・別名・結果オブジェクトの形を示します。
 
 `legacy` と `deprecated` は別の状態です。明示的に deprecated とされない
 互換 API はサポート対象です。

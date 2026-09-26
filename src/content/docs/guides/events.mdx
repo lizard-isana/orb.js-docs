@@ -17,11 +17,22 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.1.1/events/rise-set.mjs?raw';
 
+This guide searches a finite interval for times at which a changing
+astronomical quantity meets a condition. Inputs are the start and end
+`AstroInstant`, the observing site and body when required, and search options.
+Outputs are chronologically ordered event objects rather than a continuously
+sampled ephemeris.
+
 All structured event times are `AstroInstant` and public angles are radians.
 This example requests a solar upper-limb crossing by supplying the solar
 semidiameter explicitly.
 
 <Code code={example} lang="js" title="examples/3.1.1/events/rise-set.mjs" />
+
+The example logs events whose `type` is `rise`, `transit`, or `set`, each with
+an `AstroInstant` and the values evaluated at that event. It asks for the
+Sun's upper edge by providing a semidiameter—the apparent angular radius from
+the center to the limb.
 
 Without options, rise/set means the geometric body center crossing a
 zero-radian horizon. Satellite passes likewise default to zero minimum

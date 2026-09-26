@@ -15,8 +15,9 @@ then follow the durable records under `.ai/`.
 
 1. `.ai/README.md`
 2. `.ai/ARCHITECTURE.md`
-3. `.ai/STATUS.md`
-4. The active plan in `.ai/plans/`
+3. `.ai/CONTENT_GUIDE.md`
+4. `.ai/STATUS.md`
+5. The active plan in `.ai/plans/`
 
 ## Repository boundaries
 
@@ -35,6 +36,9 @@ then follow the durable records under `.ai/`.
   files in MDX instead of copying code blocks.
 - Keep units, frames, centers, time scales, defaults, and omitted corrections
   explicit in technical content.
+- Introduce specialist terms with enough context to identify what they are and
+  to search for them elsewhere. Keep astronomical meaning separate from the
+  JavaScript calling contract.
 - `draft: true` controls publication only. It does not identify a target API
   version.
 - Production builds must exclude drafts. Do not link stable pages to drafts.

@@ -3,26 +3,26 @@
   "schemaVersion": 1,
   "package": "@lizard-isana/orb@3.1.1",
   "resultDescriptions": {
-    "frames.StateVector": { "en": "Shared structured state passed through frame transformations.", "ja": "座標系変換を通して共有される構造化状態です。" },
-    "frames.HorizontalState": { "en": "Structured horizontal result with explicit frame and center.", "ja": "座標系と中心を明示した構造化地平座標結果です。" },
-    "geodesy.GeodeticCoordinates": { "en": "WGS-84 geodetic result shared by observer and satellite APIs.", "ja": "observer APIとsatellite APIが共有するWGS-84測地結果です。" },
-    "geodesy.HorizontalCoordinates": { "en": "Horizontal radians-and-kilometers result from an ENU vector.", "ja": "ENU vectorから得るラジアン・km単位の地平座標結果です。" },
-    "kepler.CartesianState": { "en": "Position and velocity pair returned by structured Kepler conversion and propagation.", "ja": "構造化Kepler変換・伝播が返す位置・速度の組です。" },
-    "kepler.ClassicalElements": { "en": "Canonical classical-element result including singular-case conventions.", "ja": "特異ケースの規約を含む標準的な古典軌道要素結果です。" },
-    "models.EpvBody": { "en": "Body-model interface shared by Earth and Sun EPV00 exports.", "ja": "Earth・Sun EPV00 exportが共有するbody model interfaceです。" },
-    "models.Provenance": { "en": "Model identity, range, and accuracy metadata consumed by observer results.", "ja": "observer結果でも使われるモデル識別・範囲・精度metadataです。" },
-    "observer.ObserverSite": { "en": "Factory-returned observing site interface.", "ja": "factoryが返す観測地点interfaceです。" },
-    "observer.ObservationResult": { "en": "Primary structured observer result; metadata is option-dependent.", "ja": "主要な構造化observer結果で、metadataはoptionに依存します。" },
-    "sgp4.SatelliteBody": { "en": "Factory-returned SGP4 body interface, including observable satrec compatibility state.", "ja": "観測可能なsatrec互換状態を含む、factoryが返すSGP4 body interfaceです。" },
-    "sgp4.GeodeticState": { "en": "Structured WGS-84 satellite location result.", "ja": "構造化されたWGS-84衛星位置結果です。" },
-    "sgp4.MeanElements": { "en": "Normalized TLE/OMM mean-element contract used to initialize SGP4.", "ja": "SGP4初期化に使う正規化TLE／OMM平均軌道要素契約です。" },
-    "events.Crossing": { "en": "Bounded root-crossing search result.", "ja": "上限付き零点交差探索の結果です。" },
-    "events.Maximum": { "en": "Bounded maximum-search result with evaluation accounting.", "ja": "評価回数を記録する上限付き極大探索結果です。" },
-    "events.RiseSetTransitEvent": { "en": "Rise, set, or transit event returned in chronological arrays.", "ja": "時系列配列で返す出・没・南中eventです。" },
-    "events.SatellitePass": { "en": "Satellite pass interval and its sampled boundary and culmination points.", "ja": "衛星pass区間と、その境界・最高点のsampleです。" },
-    "events.PrincipalPhase": { "en": "Geocentric lunar phase event with explicit definition and corrections.", "ja": "定義と補正を明示した地心月相eventです。" },
-    "root.Constants": { "en": "Long-standing compatible constant table; Const is an alias.", "ja": "従来からの互換定数tableで、Constは別名です。" },
-    "root.HorizontalCoordinates": { "en": "Significant compatible result shape consumed by existing applications.", "ja": "既存applicationが利用する重要な互換結果shapeです。" }
+    "frames.StateVector": { "en": "A position and optional velocity at one time, with explicit coordinate frame and center.", "ja": "一つの時刻における位置と任意の速度を、座標系・中心とともに保持します。" },
+    "frames.HorizontalState": { "en": "An observer-centered azimuth, elevation, and range result with explicit time and frame metadata.", "ja": "観測者中心の方位角・仰角・距離を、時刻・座標系metadataとともに保持します。" },
+    "geodesy.GeodeticCoordinates": { "en": "WGS-84 latitude, longitude, and ellipsoidal height shared by observer and satellite APIs.", "ja": "観測地点APIと衛星APIで共有する、WGS-84緯度・経度・楕円体高です。" },
+    "geodesy.HorizontalCoordinates": { "en": "Azimuth, elevation, and range obtained from a local ENU vector.", "ja": "局所ENU vectorから得た方位角・仰角・距離です。" },
+    "kepler.CartesianState": { "en": "A Cartesian position and velocity pair returned by Kepler conversion or propagation.", "ja": "Kepler変換・伝播が返す直交座標の位置・速度の組です。" },
+    "kepler.ClassicalElements": { "en": "Classical orbital elements using documented conventions for circular and equatorial singular cases.", "ja": "円軌道・赤道軌道の特異ケースに文書化した規約を使う古典軌道要素です。" },
+    "models.EpvBody": { "en": "The state(instant) body-model interface shared by the Earth and Sun EPV00 exports.", "ja": "地球・太陽EPV00 exportが共有するstate(instant)天体モデルinterfaceです。" },
+    "models.Provenance": { "en": "Metadata identifying a model's source, revision, intended range, and accuracy statement.", "ja": "モデルの出典・版・想定範囲・精度記述を示すmetadataです。" },
+    "observer.ObserverSite": { "en": "A frozen observing-site object containing WGS-84 location, ECEF position, and observe().", "ja": "WGS-84地点、ECEF位置、observe()を持つfreeze済み観測地点objectです。" },
+    "observer.ObservationResult": { "en": "Topocentric azimuth, elevation, and range, with optional correction and provenance metadata.", "ja": "測心方位角・仰角・距離と、任意の補正・来歴metadataです。" },
+    "sgp4.SatelliteBody": { "en": "A frozen SGP4 satellite object with state() and geodetic() methods plus exposed compatibility state.", "ja": "state()・geodetic()と互換状態を持つfreeze済みSGP4衛星objectです。" },
+    "sgp4.GeodeticState": { "en": "A satellite subpoint expressed as WGS-84 latitude, longitude, and height.", "ja": "衛星直下点をWGS-84緯度・経度・高さで表した結果です。" },
+    "sgp4.MeanElements": { "en": "Normalized model-specific mean elements parsed from TLE or OMM for SGP4 initialization.", "ja": "SGP4初期化用にTLE・OMMから解析・正規化したモデル固有の平均軌道要素です。" },
+    "events.Crossing": { "en": "A refined zero-crossing time, direction, value, and evaluation count from a bounded search.", "ja": "上限付き探索で絞り込んだ零点交差の時刻・方向・値・評価回数です。" },
+    "events.Maximum": { "en": "A refined maximum time and value with the bounded search's evaluation count.", "ja": "絞り込んだ極大の時刻・値と、上限付き探索の評価回数です。" },
+    "events.RiseSetTransitEvent": { "en": "A rise, set, or upper-meridian-transit time and the horizontal values evaluated there.", "ja": "出・没・上方子午線通過の時刻と、その時刻に評価した地平座標値です。" },
+    "events.SatellitePass": { "en": "An above-threshold satellite-pass interval with its rise, culmination, and set samples.", "ja": "衛星が指定仰角より上にある区間と、その出・最高点・没の標本です。" },
+    "events.PrincipalPhase": { "en": "A geocentric new, first-quarter, full, or last-quarter Moon event with explicit corrections.", "ja": "補正を明示した、地心の新月・上弦・満月・下弦eventです。" },
+    "root.Constants": { "en": "The long-standing compatible constant table; Const is an alias of Constant.", "ja": "従来からの互換定数tableです。ConstはConstantの別名です。" },
+    "root.HorizontalCoordinates": { "en": "The compatible azimuth/elevation/refraction/distance result used by existing applications.", "ja": "既存アプリケーション向けの互換方位角・仰角・大気差・距離結果です。" }
   },
   "groups": [
     {
@@ -31,6 +31,7 @@
       "selectors": ["root.BROWSER_BASELINE", "root.checkCompatibility", "root.RoundAngle", "root.ZeroFill"],
       "signature": ["checkCompatibility() -> CompatibilityReport", "RoundAngle(degrees) -> degrees", "ZeroFill(value, width) -> string"],
       "summary": { "en": "The root re-exports the browser diagnostic and two legacy formatting/angle helpers. The diagnostic has no side effects and does not install polyfills.", "ja": "ルートはブラウザ診断と従来の書式・角度補助関数を再公開します。診断に副作用はなく、polyfillも導入しません。" },
+      "inputs": { "en": "checkCompatibility takes no input. RoundAngle takes a numeric angle in degrees. ZeroFill takes a value and requested string width.", "ja": "checkCompatibilityは引数なしです。RoundAngleは度単位の数値角、ZeroFillは値と文字列幅を受け取ります。" },
       "returns": { "en": "A compatibility report, a normalized degree angle, or a zero-padded string.", "ja": "互換性レポート、正規化した度角、またはゼロ埋め文字列。" },
       "errors": { "en": "Utility inputs must be usable by their legacy numeric/string operations; use the structured APIs for strict validation.", "ja": "入力は従来の数値・文字列演算で扱える必要があります。厳密な検証には構造化APIを使います。" },
       "since": "3.1.1 reference target"
@@ -41,6 +42,8 @@
       "selectors": ["root.Constant", "root.Const", "root.J2000Epoch"], "resultSelectors": ["root.Constants"],
       "signature": ["Constant.PI; Constant.AU; Constant.GM", "Const === Constant", "J2000Epoch"],
       "summary": { "en": "Long-standing astronomy constants remain available for compatible code. Const is an alias of Constant.", "ja": "従来コード向けの天文定数を維持します。ConstはConstantの別名です。" },
+      "inputs": { "en": "No function call. Read the required named property from Constant/Const or the J2000Epoch value.", "ja": "関数呼び出しはありません。Constant／Constの必要な名前付きproperty、またはJ2000Epochを読み取ります。" },
+      "returns": { "en": "Numeric constants and the compatible constant table; each property has its own astronomical meaning and unit.", "ja": "数値定数と互換定数tableです。天文学上の意味と単位はpropertyごとに異なります。" },
       "units": { "en": "Mixed legacy units; inspect the named constant before use.", "ja": "従来の複数単位が混在するため、定数名ごとの意味を確認します。" },
       "mutability": { "en": "Treat the exported tables as read-only configuration.", "ja": "公開テーブルは読み取り専用として扱います。" },
       "aliases": "root.Const -> root.Constant"
@@ -59,7 +62,8 @@
       "page": "reference/package-root", "anchor": "compatible-sun",
       "title": { "en": "Sun", "ja": "太陽" }, "selectors": ["root.Sun", "root.Sun#*"],
       "signature": ["new Orb.Sun().radec(date)", "new Orb.Sun().xyz(date)"],
-      "summary": { "en": "Compatible Meeus-style solar coordinates with legacy helper methods retained on the instance.", "ja": "従来のinstance helperを維持したMeeus系の互換太陽座標です。" },
+      "summary": { "en": "Calculates compatible Meeus-style solar coordinates while retaining established helper methods on the Sun instance.", "ja": "Meeus系モデルで太陽座標を計算し、Sun instance上の従来補助methodも維持します。" },
+      "inputs": { "en": "A JavaScript Date identifying the requested instant.", "ja": "計算時刻を示すJavaScriptのDate。" },
       "returns": { "en": "radec: hours/degrees/au; xyz: geocentric equatorial rectangular coordinates of date in au.", "ja": "radecは時・度・au、xyzは当日赤道の地心直交座標（au）です。" },
       "time": { "en": "Accepts Date; ephemeris evaluation uses TT internally.", "ja": "Dateを受け取り、天体暦評価は内部でTTを使います。" },
       "model": { "en": "Established compatible Sun model; not the optional EPV00 body.", "ja": "従来の互換Sunモデルで、任意のEPV00 bodyとは別です。" }
@@ -68,7 +72,8 @@
       "page": "reference/package-root", "anchor": "compatible-moon",
       "title": { "en": "Moon", "ja": "月" }, "selectors": ["root.Luna", "root.Moon", "root.Luna#*"],
       "signature": ["new Orb.Luna().radec(date)", "luna.latlng(date); luna.xyz(date); luna.phase(date)"],
-      "summary": { "en": "Truncated compatible lunar series. Moon is an alias of Luna.", "ja": "短縮級数による互換月モデルです。MoonはLunaの別名です。" },
+      "summary": { "en": "Calculates compatible lunar coordinates, distance, parallax, and phase age with a truncated lunar series. Moon is an alias of Luna.", "ja": "短縮月理論で月の座標・距離・視差・月齢を計算します。MoonはLunaの別名です。" },
+      "inputs": { "en": "A JavaScript Date identifying the requested instant.", "ja": "計算時刻を示すJavaScriptのDate。" },
       "returns": { "en": "RA hours, angles degrees, distance/rectangular coordinates km, parallax degrees, and phase age days.", "ja": "赤経は時、角度は度、距離・直交座標はkm、視差は度、phaseは日数です。" },
       "frame": { "en": "Geocentric; ecliptic/equatorial of date as documented by each method.", "ja": "地球中心。メソッドに応じて当日黄道または当日赤道です。" },
       "aliases": "root.Moon -> root.Luna"
@@ -78,7 +83,8 @@
       "title": { "en": "Earth and planets", "ja": "地球と惑星" },
       "selectors": ["root.Earth", "root.Mercury", "root.Venus", "root.Mars", "root.Jupiter", "root.Saturn", "root.Uranus", "root.Neptune", "root.VSOP", "root.Planet", "root.Earth#radec", "root.Earth#xyz", "root.VSOP#exec_vsop", "root.VSOP#radec", "root.VSOP#radecOfDate", "root.VSOP#xyz", "root.VSOP#target"],
       "signature": ["new Orb.Mars({ vsop87a: 'compact' | 'full' })", "planet.radec(date); planet.xyz(date)"],
-      "summary": { "en": "Compatible VSOP87A bodies. Concrete planet constructors share the VSOP contract; Planet is an alias of VSOP.", "ja": "互換VSOP87A天体です。各惑星constructorはVSOP契約を共有し、PlanetはVSOPの別名です。" },
+      "summary": { "en": "Calculates compatible Earth and planet positions with VSOP87A coefficient series. Concrete planet constructors share the VSOP contract; Planet is an alias of VSOP.", "ja": "VSOP87A係数級数で地球・惑星位置を計算します。各惑星constructorは共通のVSOP契約を使い、PlanetはVSOPの別名です。" },
+      "inputs": { "en": "A JavaScript Date and, when constructing a planet, an optional compact/full coefficient selection.", "ja": "計算時刻を示すJavaScriptのDateと、惑星生成時の任意の短縮版／完全版係数指定。" },
       "returns": { "en": "radec: geocentric hours/degrees/au of date; xyz: heliocentric ecliptic J2000 au.", "ja": "radecは当日分点の地心・時・度・au、xyzは太陽中心黄道J2000・auです。" },
       "defaults": { "en": "Compact coefficients unless full data has been registered and requested.", "ja": "完全版を登録して指定しない限り短縮版係数です。" },
       "corrections": { "en": "Legacy apparent-place conventions; full coefficients do not add omitted corrections.", "ja": "従来の視位置規約で、完全版係数も省略補正を追加しません。" },
@@ -91,6 +97,8 @@
       "selectors": ["root.ConvertRectangularPlane", "root.EclipticJ2000ToDate", "root.EclipticToEquatorial", "root.EclipticToEquatorialJ2000", "root.EclipticToEquatorialOfDate", "root.EquatorialToEcliptic", "root.MeanObliquity", "root.Nutation", "root.Obliquity", "root.Precession", "root.RadecToXYZ", "root.XYZtoRadec", "root.XYZtoRadecOfDate"],
       "signature": ["RadecToXYZ({ ra, dec, distance, ... })", "XYZtoRadec(rectangular)", "EclipticToEquatorial(ecliptic)"],
       "summary": { "en": "Legacy object-shaped coordinate rotations and precession/nutation helpers.", "ja": "従来形式オブジェクトを扱う座標回転・歳差・章動補助関数です。" },
+      "inputs": { "en": "Compatible coordinate objects containing numeric components plus the unit, frame, center, and time markers required by the selected helper.", "ja": "数値成分と、選んだ補助関数に必要な単位・座標系・中心・時刻markerを持つ互換座標object。" },
+      "returns": { "en": "A rotated or precessed compatible coordinate object, or a numeric obliquity/nutation value, with method-specific units and metadata.", "ja": "回転・歳差変換後の互換座標object、または黄道傾斜・章動の数値。単位とmetadataはmethodごとに異なります。" },
       "units": { "en": "Angles and metadata follow each compatible object's unit_keywords; RA is commonly hours and other angles degrees.", "ja": "角度は各互換objectのunit_keywordsに従い、赤経は主に時、他は度です。" },
       "frame": { "en": "Center markers are preserved; unmarked ecliptic inputs retain historical heliocentric-input behavior.", "ja": "中心markerを維持し、未指定黄道入力は歴史的な太陽中心入力として扱います。" },
       "errors": { "en": "Ambiguous or unsupported coordinate/unit combinations may throw in 3.1.1.", "ja": "曖昧または未対応の座標・単位の組合せは3.1.1で例外になり得ます。" }
@@ -122,6 +130,7 @@
       "selectors": ["root.SGP4", "root.Satellite", "root.ParseCatalogNumber", "root.SGP4#DecodeTLE", "root.SGP4#ExecSGP4", "root.SGP4#latlng", "root.SGP4#ParseEpoch", "root.SGP4#RectangularToGeographic", "root.SGP4#TLE2OMM", "root.SGP4#xyz", "root.SGP4#apogee", "root.SGP4#elements", "root.SGP4#omm", "root.SGP4#orbital_elements", "root.SGP4#orbital_period", "root.SGP4#perigee", "root.SGP4#tle"],
       "signature": ["new Orb.SGP4(tleOrOmm)", "satellite.xyz(date); satellite.latlng(date)"],
       "summary": { "en": "Compatible TLE/OMM parsing and Vallado SGP4/SDP4 propagation. Satellite is an alias.", "ja": "互換TLE／OMM解析とVallado SGP4／SDP4伝播です。Satelliteは別名です。" },
+      "inputs": { "en": "TLE text/lines or an OMM-like object when constructing the satellite, then a JavaScript Date for propagation.", "ja": "衛星生成時のTLE文字列・行またはOMM形式objectと、伝播時刻を示すJavaScriptのDate。" },
       "returns": { "en": "xyz: Earth-centered TEME km and km/s; latlng: WGS-84 degrees/degrees/km.", "ja": "xyzは地球中心TEMEのkm・km/s、latlngはWGS-84の度・度・kmです。" },
       "model": { "en": "WGS-72 for propagation; WGS-84 for geodesy. Elements are mean, not osculating.", "ja": "伝播はWGS-72、測地はWGS-84。要素は平均要素で接触要素ではありません。" },
       "aliases": "root.Satellite -> root.SGP4"
@@ -131,7 +140,9 @@
       "title": { "en": "Full VSOP87A registry", "ja": "完全版VSOP87A registry" },
       "selectors": ["root.hasVSOP87A", "root.normalizeVSOP87ABody", "root.registerVSOP87A", "root.resolveVSOP87ACoefficients", "root.unregisterVSOP87A"],
       "signature": ["registerVSOP87A(body, coefficients)", "hasVSOP87A(body) -> boolean", "unregisterVSOP87A(body)"],
-      "summary": { "en": "Process-local registry used by compatible planet constructors for optional full coefficient tables.", "ja": "互換惑星constructorが任意の完全版係数を利用するためのprocess-local registryです。" },
+      "summary": { "en": "Stores optional full coefficient tables in the current JavaScript process so compatible planet constructors can use them.", "ja": "互換惑星constructorから使えるよう、任意の完全版係数表を現在のJavaScript実行環境内に登録します。" },
+      "inputs": { "en": "A supported planet name and, for registration, that planet's full VSOP87A coefficient object.", "ja": "対応する惑星名と、登録時にはその惑星の完全版VSOP87A係数object。" },
+      "returns": { "en": "Registration/removal status, a presence boolean, a normalized body name, or the registered coefficient object, depending on the function.", "ja": "関数に応じて、登録・解除結果、登録有無のboolean、正規化した天体名、登録済み係数objectを返します。" },
       "mutability": { "en": "Registration changes module-global registry state for the current JavaScript realm.", "ja": "登録は現在のJavaScript realm内のmodule-global状態を変更します。" },
       "errors": { "en": "Unknown body names or malformed coefficient structures throw.", "ja": "未知の天体名または不正な係数構造は例外になります。" }
     },
@@ -140,7 +151,9 @@
       "title": { "en": "Exposed implementation state (not public)", "ja": "外部から見える実装状態（非公開）" },
       "selectors": ["root.Earth#vsop_options", "root.Earth#vsop_target", "root.VSOP#vsop_options", "root.VSOP#vsop_target", "root.SGP4#_record", "root.SGP4#SetSGP4", "root.SGP4#sgp4"],
       "signature": ["Do not depend on these members."],
-      "summary": { "en": "These fields or seams are observable on compatible objects but are classified package-internal or private. They may change without public API documentation guarantees.", "ja": "これらは互換objectから観測できますが、package-internalまたはprivateです。公開API文書の互換保証対象ではありません。" },
+      "summary": { "en": "These fields or seams are observable on compatible objects but are classified package-internal or private. They may change without public API documentation guarantees.", "ja": "これらのfieldや接続点は互換objectから見えますが、package内部用またはprivateです。公開APIとしての互換性は保証しません。" },
+      "inputs": { "en": "No supported input contract. Applications must not call or mutate these members.", "ja": "サポートする入力契約はありません。アプリケーションから呼び出したり変更したりしないでください。" },
+      "returns": { "en": "No supported result contract; observed values are implementation state only.", "ja": "サポートする結果契約はありません。外部から見える値も実装状態にすぎません。" },
       "errors": { "en": "External mutation can invalidate object state.", "ja": "外部から変更するとobject状態を破壊する可能性があります。" }
     },
 
@@ -149,9 +162,10 @@
       "title": { "en": "Browser compatibility diagnostic", "ja": "ブラウザ互換性診断" },
       "selectors": ["compatibility.BROWSER_BASELINE", "compatibility.checkCompatibility"],
       "signature": ["checkCompatibility() -> { supported, baseline, scope, syntaxChecked, checked, missing, failed, message }"],
-      "summary": { "en": "Checks the runtime built-ins required by orb.js without user-agent parsing, syntax compilation, logging, global mutation, or polyfills.", "ja": "user agent解析、構文compile、logging、global変更、polyfillなしでorb.jsが必要とする組み込み機能を検査します。" },
+      "summary": { "en": "Checks the runtime built-ins required by orb.js without user-agent parsing, syntax compilation, logging, global mutation, or polyfills.", "ja": "user agent解析、実行時compileによる構文検査、log出力、global変更、polyfill導入を行わず、orb.jsに必要な組み込み機能を検査します。" },
+      "inputs": { "en": "No arguments; the function inspects the current JavaScript runtime.", "ja": "引数はありません。現在のJavaScript実行環境を検査します。" },
       "defaults": { "en": "syntaxChecked is false by design to remain compatible with restrictive Content Security Policy.", "ja": "厳格なContent Security Policyと両立するためsyntaxCheckedは意図的にfalseです。" },
-      "returns": { "en": "A report using the fixed published baseline, suitable for application-controlled UI.", "ja": "公開済みの固定baselineを使い、application側のUIで利用できるreport。" },
+      "returns": { "en": "A report using the fixed published baseline, suitable for application-controlled UI.", "ja": "公開時に固定した対応基準に対する検査レポート。表示方法はアプリケーション側で制御します。" },
       "example": "examples/3.1.1/compatibility/check.mjs"
     },
 
@@ -162,6 +176,7 @@
       "signature": ["AstroInstant.from(value, { dut1 = 0 })", "AstroInstant.fromJD(jd, scale, options)", "AstroInstant.fromJD2(jd1, jd2, scale, options)"],
       "summary": { "en": "Creates an immutable astronomical instant from AstroInstant, Date, ISO, Unix milliseconds, or explicitly scaled Julian dates.", "ja": "AstroInstant、Date、ISO、Unix millisecond、時刻系を明示したユリウス日から不変instantを作ります。" },
       "inputs": { "en": "dut1 is UT1−UTC seconds and must be within −0.9…+0.9. Julian-date factories require utc, ut1, or tt.", "ja": "dut1はUT1−UTC秒で−0.9〜+0.9。ユリウス日factoryはutc・ut1・ttを必須とします。" },
+      "returns": { "en": "A frozen AstroInstant representing the same physical instant across its UTC, UT1, and TT projections.", "ja": "UTC・UT1・TTで表現できる同じ物理的瞬間を保持した、freeze済みAstroInstant。" },
       "time": { "en": "Internally stores a two-part TT Julian date and corresponding UTC milliseconds.", "ja": "内部では2分割TTユリウス日と対応するUTC millisecondを保持します。" },
       "errors": { "en": "Invalid dates, non-finite values, unknown scales, and out-of-range dut1 throw.", "ja": "不正な日付・非有限値・未知の時刻系・範囲外dut1は例外です。" },
       "mutability": { "en": "Instances are frozen/immutable.", "ja": "instanceは不変です。" },
@@ -173,6 +188,7 @@
       "selectors": ["time.AstroInstant#jd", "time.AstroInstant#jd2parts", "time.AstroInstant#julianCenturies", "time.AstroInstant#toDate", "time.AstroInstant#toISOString", "time.AstroInstant#ttMinusUtc", "time.AstroInstant#dut1", "time.AstroInstant#jd1", "time.AstroInstant#jd2", "time.AstroInstant#utcMs"],
       "signature": ["instant.jd('utc' | 'ut1' | 'tt')", "instant.jd2parts(scale)", "instant.julianCenturies(scale)", "instant.toDate(); instant.toISOString()"],
       "summary": { "en": "Projects the same instant onto explicit time scales or JavaScript civil-time forms.", "ja": "同一instantを明示した時刻系またはJavaScript市民時形式へ射影します。" },
+      "inputs": { "en": "An AstroInstant instance and, for scale-dependent methods, one of utc, ut1, or tt.", "ja": "AstroInstant instanceと、時刻系を選ぶmethodではutc・ut1・ttのいずれか。" },
       "returns": { "en": "Julian dates/doublets, Julian centuries from J2000, Date, ISO string, or TT−UTC seconds.", "ja": "ユリウス日・2分割値、J2000からのユリウス世紀、Date、ISO文字列、TT−UTC秒。" },
       "time": { "en": "Always choose the scale explicitly when scale affects interpretation.", "ja": "解釈に影響する場合は時刻系を明示します。" }
     },
@@ -182,6 +198,7 @@
       "selectors": ["time.AstroInstant#addDays", "time.AstroInstant#addSeconds", "time.AstroInstant#differenceSeconds", "time.AstroInstant#differenceTtSeconds"],
       "signature": ["instant.addSeconds(seconds)", "instant.addDays(days)", "instant.differenceSeconds(other)", "instant.differenceTtSeconds(other)"],
       "summary": { "en": "Unix-like duration operations plus a separate TT-coordinate difference.", "ja": "Unix的な継続時間演算と、別にTT座標値の差を提供します。" },
+      "inputs": { "en": "A finite duration in seconds/days, or another AstroInstant for a signed difference.", "ja": "有限の秒数・日数、または符号付き差を求める別のAstroInstant。" },
       "time": { "en": "addSeconds/differenceSeconds are inverse on the Date timeline; addDays uses exactly 86,400 seconds per day.", "ja": "addSeconds／differenceSecondsはDate時間軸で逆演算となり、addDaysの1日は正確に86,400秒です。" },
       "returns": { "en": "New AstroInstant or signed seconds.", "ja": "新しいAstroInstantまたは符号付き秒。" }
     },
@@ -191,6 +208,8 @@
       "selectors": ["time.deltaT", "time.ttMinusUtc", "time.timeConstants"],
       "signature": ["deltaT(year, month = 6) -> seconds", "ttMinusUtc(utcMs) -> seconds", "timeConstants"],
       "summary": { "en": "Standalone TT−UT1 estimate, historical TT−UTC lookup, and conversion constants.", "ja": "独立したTT−UT1推定、歴史的TT−UTC lookup、変換定数です。" },
+      "inputs": { "en": "deltaT takes a calendar year and optional month; ttMinusUtc takes Unix milliseconds; timeConstants is read directly.", "ja": "deltaTは暦年と任意の月、ttMinusUtcはUnix millisecondを受け取ります。timeConstantsは直接読み取ります。" },
+      "returns": { "en": "A time-scale offset in seconds or named numeric conversion constants.", "ja": "時刻系間の差を秒で返すか、名前付きの数値変換定数を提供します。" },
       "validity": { "en": "deltaT is an approximation whose uncertainty grows away from well-observed eras; ttMinusUtc uses the packaged leap-offset table and pre-1972 convention.", "ja": "deltaTは近似で観測の乏しい年代ほど不確かです。ttMinusUtcは同梱leap offset tableと1972年以前の規約を使います。" },
       "units": { "en": "Seconds; utcMs is Unix milliseconds.", "ja": "秒。utcMsはUnix millisecondです。" }
     },
@@ -200,7 +219,9 @@
       "title": { "en": "State construction and transforms", "ja": "状態の生成と変換" },
       "selectors": ["frames.GRAPH_FRAMES", "frames.makeState", "frames.transform", "frames.transformationMatrix"], "resultSelectors": ["frames.StateVector"],
       "signature": ["makeState({ t, frame, center, r, v = null })", "transform(state, { frame, observer })", "transformationMatrix(from, to, instant)"],
-      "summary": { "en": "Validated state vectors and supported paths across the frame graph.", "ja": "検証済み状態vectorとframe graph上の対応変換経路です。" },
+      "summary": { "en": "Creates validated state vectors and expresses them in another supported coordinate frame along the frame graph.", "ja": "検証済み状態ベクトルを作り、対応する座標系変換経路に沿って別の座標系で表します。" },
+      "inputs": { "en": "A time, frame token, center token, three-component position, optional velocity, and for local transforms an observer location.", "ja": "時刻、座標系token、中心token、3成分の位置、任意の速度。局所座標変換では観測地点も必要です。" },
+      "returns": { "en": "A validated StateVector in the requested frame, or a 3×3 transformation matrix.", "ja": "指定座標系の検証済みStateVector、または3×3変換matrix。" },
       "units": { "en": "r km; v km/s; matrices dimensionless.", "ja": "rはkm、vはkm/s、matrixは無次元です。" },
       "frame": { "en": "Rotational frame changes preserve the declared center. ENU paths require observer context and change between Earth and observer centers.", "ja": "回転によるframe変換は指定centerを維持します。ENU経路にはobserver contextが必要で、Earth中心とobserver中心を切り替えます。" },
       "errors": { "en": "Unknown vocabulary, malformed vectors, missing observer data, and unsupported paths throw.", "ja": "未知語彙、不正vector、observer不足、未対応経路は例外です。" },
@@ -212,6 +233,8 @@
       "selectors": ["frames.toHorizontal", "frames.fromHorizontal"], "resultSelectors": ["frames.HorizontalState"],
       "signature": ["toHorizontal(state, { observer })", "fromHorizontal({ t, azimuth, elevation, range })"],
       "summary": { "en": "Converts supported Earth-centered states to or from local horizontal coordinates.", "ja": "対応する地球中心状態と局所地平座標を相互変換します。" },
+      "inputs": { "en": "An Earth-centered state plus observer context, or a time with local azimuth, elevation, and range.", "ja": "地球中心状態と観測地点、または時刻・局所方位角・仰角・距離。" },
+      "returns": { "en": "An observer-centered horizontal state or the corresponding supported Earth-centered state.", "ja": "観測者中心の地平座標状態、または対応する地球中心状態。" },
       "units": { "en": "Angles radians; range km.", "ja": "角度はラジアン、距離はkmです。" },
       "frame": { "en": "Horizontal/observer-centered result; azimuth is north through east.", "ja": "observer中心の地平座標で、方位角は北から東向きです。" }
     },
@@ -221,6 +244,8 @@
       "selectors": ["frames.ARCSEC", "frames.DEG", "frames.HOUR", "frames.TWO_PI", "frames.degrees", "frames.radians", "frames.normalizeAngle", "frames.normalizeSignedAngle"],
       "signature": ["radians(degrees) -> radians", "degrees(radians) -> degrees", "normalizeAngle(angle); normalizeSignedAngle(angle)"],
       "summary": { "en": "Conversions and canonical wrapping for radian angles.", "ja": "ラジアン角の変換と標準範囲へのwrapです。" },
+      "inputs": { "en": "A finite numeric angle in the unit named by the conversion function; normalization functions take radians.", "ja": "変換関数名で示した単位の有限数値角。正規化関数はラジアンを受け取ります。" },
+      "returns": { "en": "A converted angle, or a radian angle wrapped to the documented unsigned or signed interval.", "ja": "単位変換した角度、または文書化した符号なし・符号付き範囲へ正規化したラジアン角。" },
       "units": { "en": "Public structured angles are radians unless the conversion function name says otherwise.", "ja": "変換関数名で明記しない限り構造化APIの角度はラジアンです。" }
     },
     {
@@ -229,6 +254,8 @@
       "selectors": ["frames.meanObliquity", "frames.meanObliquity2006", "frames.trueObliquity", "frames.nutation", "frames.nutation2000B", "frames.nutationMatrix", "frames.nutationMatrix2000B", "frames.precessionAngles", "frames.precessionAngles2006", "frames.precessionMatrix", "frames.precessionMatrix2006", "frames.precessionNutationMatrix"],
       "signature": ["precessionAngles2006(instant)", "nutation2000B(instant)", "precessionNutationMatrix(instant)"],
       "summary": { "en": "IAU 2006 precession and IAU 2000B nutation primitives used by the frame graph.", "ja": "frame graphが使うIAU 2006歳差とIAU 2000B章動の基本関数です。" },
+      "inputs": { "en": "An AstroInstant identifying the date for which Earth-axis orientation terms are required.", "ja": "地球軸方向の項を求める日付を示すAstroInstant。" },
+      "returns": { "en": "Precession/nutation angles, mean or true obliquity, or a dimensionless rotation matrix, depending on the function.", "ja": "関数に応じて、歳差・章動角、平均・真黄道傾斜、無次元回転matrixを返します。" },
       "time": { "en": "Input is AstroInstant; TT drives the model arguments.", "ja": "入力はAstroInstantで、model argumentにはTTを使います。" },
       "units": { "en": "Angles radians; matrices dimensionless.", "ja": "角度はラジアン、matrixは無次元です。" },
       "aliases": "Short names without model suffix alias the explicit 2006/2000B functions."
@@ -239,6 +266,8 @@
       "selectors": ["frames.gast", "frames.gmst82"],
       "signature": ["gast(instant) -> radians", "gmst82(instant) -> radians"],
       "summary": { "en": "Greenwich apparent sidereal time and IAU 1982 mean sidereal time for frame rotation.", "ja": "frame回転用のGreenwich視恒星時とIAU 1982平均恒星時です。" },
+      "inputs": { "en": "An AstroInstant with the UT1−UTC value required by the desired Earth-rotation accuracy.", "ja": "必要な地球回転精度に対応するUT1−UTC値を持つAstroInstant。" },
+      "returns": { "en": "Greenwich apparent sidereal angle or IAU 1982 mean sidereal angle in radians.", "ja": "Greenwich視恒星角、またはIAU 1982平均恒星角をラジアンで返します。" },
       "time": { "en": "Earth rotation uses UT1 derived from instant.dut1; nutation terms use TT.", "ja": "地球回転はdut1から得るUT1、章動項はTTを使います。" }
     },
     {
@@ -246,7 +275,9 @@
       "title": { "en": "Compatible-body adapters", "ja": "互換天体adapter" },
       "selectors": ["frames.adaptLegacyBody", "frames.adaptLegacyKepler", "frames.adaptLegacyMoon", "frames.adaptLegacyPlanet", "frames.adaptLegacySatellite", "frames.adaptLegacySun"],
       "signature": ["adaptLegacyBody(body, options) -> structured body", "adaptLegacyPlanet(body, options)"],
-      "summary": { "en": "Wraps compatible bodies behind the structured body-model state interface.", "ja": "互換天体を構造化body-model state interfaceで包みます。" },
+      "summary": { "en": "Wraps a supported compatible body so structured APIs can request a state with explicit metadata.", "ja": "対応する互換天体を、構造化APIから明示metadata付き状態を取得できる天体モデルとして包みます。" },
+      "inputs": { "en": "A supported package-root body instance plus any unit, frame, center, or model context required by that adapter.", "ja": "対応するpackage-root天体instanceと、そのadapterに必要な単位・座標系・中心・モデル情報。" },
+      "returns": { "en": "A structured body-model object whose state(instant) method returns an explicit StateVector.", "ja": "state(instant)で明示的なStateVectorを返す構造化天体モデルobject。" },
       "errors": { "en": "Unsupported body shapes, missing unit/center context, or incompatible outputs throw rather than being guessed.", "ja": "未対応body、単位・center情報不足、非互換outputは推測せず例外です。" },
       "relationships": { "en": "Use at an explicit compatible/structured boundary, not as a silent global conversion.", "ja": "暗黙の全体変換ではなく、互換／構造化の明示境界で使います。" }
     },
@@ -256,6 +287,7 @@
       "selectors": ["frames.vec3", "frames.add", "frames.subtract", "frames.sub", "frames.scale", "frames.dot", "frames.cross", "frames.norm", "frames.normalize"],
       "signature": ["vec3(x = 0, y = 0, z = 0)", "add(a, b); subtract(a, b); scale(a, scalar)", "dot(a, b); cross(a, b); norm(a); normalize(a)"],
       "summary": { "en": "Pure three-vector arithmetic used by structured calculations.", "ja": "構造化計算で使う純粋な3-vector演算です。" },
+      "inputs": { "en": "Three finite numeric components, one or two three-component vectors, and where required a finite scalar.", "ja": "三つの有限数値成分、1個または2個の3成分vector、必要な場合は有限scalar。" },
       "returns": { "en": "Float64Array vectors or scalar numbers; sub aliases subtract.", "ja": "Float64Array vectorまたはscalar number。subはsubtractの別名です。" },
       "errors": { "en": "Malformed vectors and normalization of a zero vector throw.", "ja": "不正vectorとzero vectorのnormalizeは例外です。" }
     },
@@ -265,6 +297,8 @@
       "selectors": ["frames.identityMatrix", "frames.matIdentity", "frames.matMul", "frames.matRotX", "frames.matRotY", "frames.matRotZ", "frames.matTVec", "frames.matVec", "frames.matrixVector", "frames.multiplyMatrices", "frames.transposeMatrix", "frames.transposeMatrixVector", "frames.rotateX", "frames.rotateY", "frames.rotateZ", "frames.rotationX", "frames.rotationY", "frames.rotationZ", "frames.rotx", "frames.roty", "frames.rotz"],
       "signature": ["matrixVector(matrix, vector)", "multiplyMatrices(a, b)", "rotationX(angle); rotateX(vector, angle)"],
       "summary": { "en": "Pure row-major 3×3 matrix and axis-rotation primitives with compatibility aliases.", "ja": "純粋なrow-major 3×3 matrixと軸回転、および互換aliasです。" },
+      "inputs": { "en": "Row-major 3×3 numeric matrices, three-component vectors, and rotation angles in radians as required by the function.", "ja": "関数に応じて、row-major 3×3数値matrix、3成分vector、ラジアン単位の回転角。" },
+      "returns": { "en": "A new matrix, transformed vector, or axis-rotation matrix; inputs are not mutated.", "ja": "新しいmatrix、変換後vector、軸回転matrix。入力は変更しません。" },
       "units": { "en": "Rotation angles radians; matrices dimensionless.", "ja": "回転角はラジアン、matrixは無次元です。" },
       "aliases": "mat*/rot* short names alias the descriptive functions listed in the inventory."
     },
@@ -275,6 +309,8 @@
       "selectors": ["geodesy.WGS84", "geodesy.geodeticToEcef", "geodesy.ecefToGeodetic"], "resultSelectors": ["geodesy.GeodeticCoordinates"],
       "signature": ["geodeticToEcef({ latitude, longitude, height })", "ecefToGeodetic([x, y, z])"],
       "summary": { "en": "Pure conversion between WGS-84 ellipsoidal coordinates and Earth-centered Earth-fixed position.", "ja": "WGS-84楕円体座標と地球中心地球固定位置の純粋な相互変換です。" },
+      "inputs": { "en": "WGS-84 geodetic latitude/longitude in radians and ellipsoidal height in km, or an ECEF [x, y, z] position in km.", "ja": "WGS-84測地緯度・経度（ラジアン）と楕円体高（km）、またはECEFの[x, y, z]位置（km）。" },
+      "returns": { "en": "An ECEF Float64Array position or a { latitude, longitude, height } geodetic object.", "ja": "ECEF位置のFloat64Array、または{ latitude, longitude, height }測地object。" },
       "units": { "en": "Latitude/longitude radians; height and ECEF coordinates km.", "ja": "緯度・経度はラジアン、高さとECEFはkmです。" },
       "errors": { "en": "Non-finite positions and invalid latitude/height inputs throw.", "ja": "非有限位置と不正な緯度・高さは例外です。" },
       "example": "examples/3.1.1/geodesy/site.mjs"
@@ -285,6 +321,8 @@
       "selectors": ["geodesy.enuMatrix", "geodesy.ecefVectorToEnu", "geodesy.enuVectorToEcef", "geodesy.ecefPositionToEnu", "geodesy.enuToEcefPosition"],
       "signature": ["enuMatrix(observer)", "ecefVectorToEnu(vector, observer)", "ecefPositionToEnu(position, observer)"],
       "summary": { "en": "Separates free-vector rotation from position translation around a WGS-84 observing site.", "ja": "WGS-84観測地点を基準に、自由vectorの回転と位置の平行移動を分けます。" },
+      "inputs": { "en": "A WGS-84 observer location and either an ECEF/ENU free vector or an absolute position, all distances in km.", "ja": "WGS-84観測地点と、ECEF／ENUの自由vectorまたは絶対位置。距離はすべてkm。" },
+      "returns": { "en": "A 3×3 ENU rotation matrix or a converted three-component vector/position.", "ja": "3×3 ENU回転matrix、または変換後の3成分vector・位置。" },
       "units": { "en": "Observer angles radians; all vectors/positions km.", "ja": "地点角はラジアン、vector・位置はkmです。" },
       "frame": { "en": "ENU axes are east, north, up at the observer.", "ja": "ENU軸は観測地点の東・北・上です。" }
     },
@@ -294,6 +332,8 @@
       "selectors": ["geodesy.enuToHorizontal", "geodesy.enuToAzEl", "geodesy.horizontalToEnu"], "resultSelectors": ["geodesy.HorizontalCoordinates"],
       "signature": ["enuToHorizontal([east, north, up])", "horizontalToEnu({ azimuth, elevation, range })"],
       "summary": { "en": "Pure conversion between local vectors and azimuth/elevation/range.", "ja": "局所vectorと方位角・仰角・距離の純粋な相互変換です。" },
+      "inputs": { "en": "An [east, north, up] vector in km, or azimuth/elevation in radians with range in km.", "ja": "[east, north, up] vector（km）、または方位角・仰角（ラジアン）と距離（km）。" },
+      "returns": { "en": "A horizontal-coordinate object or the corresponding local ENU vector.", "ja": "地平座標object、または対応する局所ENU vector。" },
       "units": { "en": "Angles radians; range km. Azimuth is north through east.", "ja": "角度はラジアン、距離はkm。方位角は北から東向きです。" },
       "aliases": "geodesy.enuToAzEl -> geodesy.enuToHorizontal"
     },
@@ -304,6 +344,8 @@
       "selectors": ["kepler.GM", "kepler.stumpffC", "kepler.stumpffS"],
       "signature": ["GM.earth", "stumpffC(z); stumpffS(z)"],
       "summary": { "en": "Common gravitational parameters and numerically stable universal-variable helper functions.", "ja": "主要天体の重力定数と数値的に安定したuniversal-variable補助関数です。" },
+      "inputs": { "en": "Read a named GM property, or pass a finite dimensionless universal-variable z to a Stumpff function.", "ja": "名前付きGM propertyを読み取るか、Stumpff関数へ有限・無次元の普遍変数zを渡します。" },
+      "returns": { "en": "A gravitational parameter in km³/s² or a dimensionless Stumpff C/S value.", "ja": "km³/s²単位の重力パラメータ、または無次元のStumpff C／S値。" },
       "units": { "en": "GM values km³/s²; Stumpff input/output dimensionless.", "ja": "GMはkm³/s²、Stumpffの入出力は無次元です。" }
     },
     {
@@ -312,6 +354,8 @@
       "selectors": ["kepler.propagateKepler", "kepler.stateToElements", "kepler.elementsToState"], "resultSelectors": ["kepler.CartesianState", "kepler.ClassicalElements"],
       "signature": ["propagateKepler(r0, v0, dtSeconds, mu, options = {})", "stateToElements({ r, v }, mu)", "elementsToState(elements, mu)"],
       "summary": { "en": "Bounded universal-variable two-body propagation and canonical classical-element conversion.", "ja": "上限付きuniversal-variable二体伝播と標準的な古典軌道要素変換です。" },
+      "inputs": { "en": "Cartesian position r in km, velocity v in km/s, elapsed seconds, gravitational parameter mu in km³/s², or the corresponding classical elements in radians/km.", "ja": "直交位置r（km）、速度v（km/s）、経過秒、重力パラメータmu（km³/s²）、または対応する古典軌道要素（ラジアン・km）。" },
+      "returns": { "en": "A Cartesian { r, v } state or a classical-element object using the documented singular-case conventions.", "ja": "直交座標の{ r, v }状態、または文書化した特異点規約に従う古典軌道要素object。" },
       "units": { "en": "km, km/s, seconds, radians, km³/s².", "ja": "km、km/s、秒、ラジアン、km³/s²。" },
       "model": { "en": "Unperturbed two-body dynamics covering elliptic, parabolic, and hyperbolic motion.", "ja": "楕円・放物線・双曲線を扱う摂動なし二体力学です。" },
       "errors": { "en": "Invalid physical states/options and non-convergence throw. Singular circular/equatorial conventions are explicit.", "ja": "物理的に不正な状態・option・非収束は例外で、円・赤道特異点の規約を明示します。" },
@@ -324,6 +368,8 @@
       "selectors": ["models.earth-epv00.AU_KM", "models.earth-epv00.EPV00_PROVENANCE"], "resultSelectors": ["models.Provenance"],
       "signature": ["AU_KM", "EPV00_PROVENANCE"],
       "summary": { "en": "Astronomical-unit conversion and frozen source/model/validity/accuracy metadata.", "ja": "天文単位変換値と、出典・モデル・有効範囲・精度の不変metadataです。" },
+      "inputs": { "en": "No function call. Read the astronomical-unit conversion constant or provenance object.", "ja": "関数呼び出しはありません。天文単位換算定数またはprovenance objectを読み取ります。" },
+      "returns": { "en": "Kilometers per astronomical unit, or frozen metadata identifying the EPV00 source, model, validity, and accuracy statement.", "ja": "1天文単位のkm値、またはEPV00の出典・モデル・有効範囲・精度記述を示すfreeze済みmetadata。" },
       "validity": { "en": "1900–2100; approximate source accuracy is about one arcsecond. Extrapolation has no added guarantee.", "ja": "1900〜2100年、出典精度は約1秒角。外挿に追加保証はありません。" },
       "mutability": { "en": "Provenance metadata is frozen.", "ja": "provenance metadataは不変です。" }
     },
@@ -333,6 +379,7 @@
       "selectors": ["models.earth-epv00.earth", "models.earth-epv00.earthEpv00", "models.earth-epv00.sun", "models.earth-epv00.sunEpv00"], "resultSelectors": ["models.EpvBody"],
       "signature": ["earthEpv00.state(instant) -> StateVector", "sunEpv00.state(instant) -> StateVector"],
       "summary": { "en": "Structured Earth/Sun body objects based on the ERFA EPV00 harmonic series fitted to JPL DE405.", "ja": "JPL DE405に適合したERFA EPV00調和級数による構造化Earth／Sun bodyです。" },
+      "inputs": { "en": "An AstroInstant within the model's intended date range.", "ja": "モデルの想定年代内のAstroInstant。" },
       "returns": { "en": "Earth is heliocentric and Sun is geocentric; both are equatorial J2000 states in km and km/s.", "ja": "Earthは太陽中心、Sunは地球中心で、どちらも赤道J2000状態をkm・km/sで返します。" },
       "time": { "en": "AstroInstant; series evaluated on TT.", "ja": "AstroInstant。系列はTTで評価します。" },
       "aliases": "earth -> earthEpv00; sun -> sunEpv00",
@@ -344,7 +391,9 @@
       "title": { "en": "Observer constants and defaults", "ja": "observer定数と既定値" },
       "selectors": ["observer.C_KM_PER_SECOND", "observer.OBSERVER_DEFAULTS"],
       "signature": ["C_KM_PER_SECOND", "OBSERVER_DEFAULTS"],
-      "summary": { "en": "Speed of light and the frozen structured-observation default switches.", "ja": "光速度と構造化観測の不変な既定switchです。" },
+      "summary": { "en": "Publishes the speed of light and the frozen option values used when structured observation settings are omitted.", "ja": "光速度と、構造化観測でoptionを省略したときに使うfreeze済み既定値を公開します。" },
+      "inputs": { "en": "No function call; read the named constant or default-options object.", "ja": "関数呼び出しはありません。名前付き定数または既定option objectを読み取ります。" },
+      "returns": { "en": "The speed of light in km/s or a frozen object of observation defaults.", "ja": "km/s単位の光速度、または観測既定値のfreeze済みobject。" },
       "defaults": { "en": "IAU 2006/2000B frame model; light time, annual aberration, refraction, and metadata output disabled.", "ja": "IAU 2006/2000B。光行時間・年周光行差・大気差・metadata出力は無効です。" }
     },
     {
@@ -352,7 +401,9 @@
       "title": { "en": "Observer site and observations", "ja": "観測地点と観測結果" },
       "selectors": ["observer.createObserver", "observer.observer"], "resultSelectors": ["observer.ObserverSite", "observer.ObservationResult"],
       "signature": ["createObserver({ latitude, longitude, height }, configuration = {})", "site.observe(body, instant, options = {})"],
-      "summary": { "en": "Creates a frozen WGS-84 site interface with ECEF position and a structured topocentric observation method.", "ja": "ECEF位置と構造化測心観測methodを持つfreeze済みWGS-84地点interfaceを作ります。" },
+      "summary": { "en": "Creates a frozen WGS-84 site object and calculates a body's topocentric horizontal direction from that site.", "ja": "freeze済みWGS-84観測地点objectを作り、その地点から見た天体の測心地平方向を計算します。" },
+      "inputs": { "en": "Site latitude/longitude in radians and height in km; observe also takes a structured body, AstroInstant, and optional correction switches.", "ja": "地点の緯度・経度（ラジアン）と高さ（km）。observeには構造化天体、AstroInstant、任意の補正設定も渡します。" },
+      "returns": { "en": "A frozen ObserverSite, or an ObservationResult containing azimuth, elevation, range, and optional correction/provenance metadata.", "ja": "freeze済みObserverSite、または方位角・仰角・距離と任意の補正・来歴metadataを含むObservationResult。" },
       "units": { "en": "Site and result angles radians; height/ranges km.", "ja": "地点・結果角はラジアン、高さ・距離はkmです。" },
       "corrections": { "en": "Light time, annual aberration, and refraction are independently opt-in; metadata reports applied and ignored effects.", "ja": "光行時間・年周光行差・大気差は個別opt-inで、metadataは適用・省略効果を示します。" },
       "mutability": { "en": "The site interface is frozen. Its ecef typed array is exposed; treat its elements as read-only.", "ja": "site interfaceはfreeze済みです。公開されるecef typed arrayの要素は読み取り専用として扱います。" },
@@ -365,6 +416,8 @@
       "selectors": ["observer.geocentricState", "observer.apparentGeocentric"],
       "signature": ["geocentricState(body, instant, options) -> StateVector"],
       "summary": { "en": "Evaluates a structured body and optionally applies light time and annual aberration before topocentric subtraction.", "ja": "構造化bodyを評価し、測心差の前に任意で光行時間と年周光行差を適用します。" },
+      "inputs": { "en": "A structured body model, AstroInstant, and optional light-time/annual-aberration settings.", "ja": "構造化天体モデル、AstroInstant、任意の光行時間・年周光行差設定。" },
+      "returns": { "en": "An Earth-centered structured StateVector prepared for later observer-site subtraction.", "ja": "後続の観測地点ベクトル差に使う、地球中心の構造化StateVector。" },
       "corrections": { "en": "No diurnal aberration, gravitational light deflection, or polar motion.", "ja": "日周光行差、重力光偏向、極運動は含みません。" },
       "aliases": "observer.apparentGeocentric -> observer.geocentricState"
     },
@@ -374,6 +427,8 @@
       "selectors": ["observer.atmosphericRefraction", "observer.refraction"],
       "signature": ["atmosphericRefraction(elevation, { pressure, temperature }) -> radians"],
       "summary": { "en": "Computes the documented near-horizon refraction correction under supplied conditions.", "ja": "指定した気象条件で文書化された地平線付近の大気差補正を計算します。" },
+      "inputs": { "en": "Geometric elevation in radians, atmospheric pressure in hPa, and temperature in °C.", "ja": "幾何学的仰角（ラジアン）、気圧（hPa）、気温（°C）。" },
+      "returns": { "en": "The atmospheric-refraction correction in radians; add it only where the caller's contract requires apparent elevation.", "ja": "大気差補正をラジアンで返します。視仰角が必要な契約でのみ、呼び出し側が加算します。" },
       "units": { "en": "Elevation/correction radians; pressure hPa; temperature °C.", "ja": "仰角・補正はラジアン、気圧はhPa、気温は°Cです。" },
       "errors": { "en": "Non-finite or out-of-contract conditions throw.", "ja": "非有限または契約範囲外の条件は例外です。" },
       "aliases": "observer.refraction -> observer.atmosphericRefraction"
@@ -384,7 +439,9 @@
       "title": { "en": "Search limits and option parsing", "ja": "探索上限とoption解析" },
       "selectors": ["events.SEARCH_LIMITS", "events.parseSearchOptions"],
       "signature": ["parseSearchOptions(options = {}, defaults = {})", "SEARCH_LIMITS"],
-      "summary": { "en": "Validates coarse step, tolerance, iteration, and evaluation bounds shared by event searches.", "ja": "イベント探索で共有する粗いstep、tolerance、iteration、evaluation上限を検証します。" },
+      "summary": { "en": "Validates the sampling step, time tolerance, iteration bound, and evaluation bound shared by event searches.", "ja": "イベント探索で共有する標本化step、時刻許容誤差、反復回数上限、評価回数上限を検証します。" },
+      "inputs": { "en": "An optional plain object of search limits and an optional defaults object.", "ja": "探索上限を指定する任意のplain objectと、任意の既定値object。" },
+      "returns": { "en": "A normalized validated search-options object, or the published hard-limit constants.", "ja": "正規化・検証済み探索option object、または公開された上限定数。" },
       "errors": { "en": "Unknown options and invalid/non-finite bounds throw.", "ja": "未知optionと不正・非有限の上限は例外です。" }
     },
     {
@@ -392,7 +449,9 @@
       "title": { "en": "Crossing search", "ja": "交差探索" },
       "selectors": ["events.findCrossings"], "resultSelectors": ["events.Crossing"],
       "signature": ["findCrossings(fn, from, to, options = {}) -> Crossing[]"],
-      "summary": { "en": "Finds sign-changing threshold crossings on (from, to] with bounded refinement.", "ja": "(from, to]で符号が変わるthreshold交差を上限付きで絞り込みます。" },
+      "summary": { "en": "Finds times at which a sampled numeric function crosses zero by changing sign, then refines each crossing within fixed limits.", "ja": "標本化した数値関数が符号を変えて0を横切る時刻を見つけ、固定上限内で各交差時刻を絞り込みます。" },
+      "inputs": { "en": "A synchronous numeric function of AstroInstant, start and end AstroInstant values, and optional step/tolerance limits.", "ja": "AstroInstantを受け取る同期数値関数、開始・終了AstroInstant、任意のstep・許容誤差上限。" },
+      "returns": { "en": "An array of Crossing objects containing the refined instant, direction, value, and evaluation accounting.", "ja": "絞り込んだ時刻、交差方向、値、評価回数を含むCrossing objectの配列。" },
       "time": { "en": "Inputs/results are AstroInstant; tolerance is seconds.", "ja": "入出力時刻はAstroInstant、toleranceは秒です。" },
       "validity": { "en": "Sample-based: multiple crossings inside one coarse step can remain unresolved.", "ja": "標本化に基づくため、1 step内の複数交差は分離できない場合があります。" }
     },
@@ -402,6 +461,8 @@
       "selectors": ["events.findMaximum", "events.findLocalMaxima"], "resultSelectors": ["events.Maximum"],
       "signature": ["findMaximum(fn, from, to, options = {})", "findLocalMaxima(fn, from, to, options = {})"],
       "summary": { "en": "Refines a bounded maximum or discovers sampled interior local maxima, including first/last sample intervals.", "ja": "上限付き最大値を絞り込むか、最初・最後のsample区間を含む内部局所極大を探索します。" },
+      "inputs": { "en": "A synchronous numeric function of AstroInstant, a finite time interval, and optional sampling/refinement limits.", "ja": "AstroInstantを受け取る同期数値関数、有限の時間区間、任意の標本化・絞り込み上限。" },
+      "returns": { "en": "One Maximum result or an array of interior local-maximum results, with time, value, and evaluation accounting.", "ja": "時刻・値・評価回数を含む単一Maximum、または区間内部の局所極大配列。" },
       "validity": { "en": "Monotonic endpoints are not local maxima; hidden multiple peaks require a smaller step.", "ja": "単調区間端は局所極大とせず、隠れた複数peakには小さいstepが必要です。" }
     },
     {
@@ -409,7 +470,9 @@
       "title": { "en": "Rise, set, and transit", "ja": "出・没・南中" },
       "selectors": ["events.HORIZON_CONSTANTS", "events.riseSet", "events.riseSetTransit"], "resultSelectors": ["events.RiseSetTransitEvent"],
       "signature": ["riseSetTransit(site, body, from, to, options = {}) -> Event[]"],
-      "summary": { "en": "Chronological geometric horizon crossings and upper-meridian transit with explicit limb/refraction choices.", "ja": "limb・大気差を明示する幾何学的地平線交差と上方子午線通過を時系列で返します。" },
+      "summary": { "en": "Finds chronological geometric rise, set, and upper-meridian-transit events with explicit body-limb and refraction choices.", "ja": "天体の縁と大気差の扱いを明示し、幾何学的な出・没・上方子午線通過を時系列で求めます。" },
+      "inputs": { "en": "An ObserverSite, structured body, start/end AstroInstant values, and optional horizon, semidiameter, refraction, and search settings.", "ja": "ObserverSite、構造化天体、開始・終了AstroInstant、任意の地平高度・視半径・大気差・探索設定。" },
+      "returns": { "en": "A chronological array of rise, set, and transit event objects with event times and evaluated horizontal values.", "ja": "イベント時刻と評価済み地平座標値を含む、出・没・南中event objectの時系列配列。" },
       "defaults": { "en": "Body center, zero-radian horizon, no refraction or semidiameter.", "ja": "天体中心、0ラジアン地平線、大気差・視半径なし。" },
       "corrections": { "en": "Published conventional horizons are never selected silently or combined twice.", "ja": "公開済み慣用地平線を暗黙選択せず、同じ補正を二重適用しません。" },
       "aliases": "events.riseSet -> events.riseSetTransit",
@@ -421,6 +484,8 @@
       "selectors": ["events.elongation", "events.lunarAge", "events.lunarElongation", "events.moonAge", "events.moonPhases", "events.principalPhases"], "resultSelectors": ["events.PrincipalPhase"],
       "signature": ["lunarElongation(moon, sun, instant, options = {})", "principalPhases(moon, sun, from, to, options = {})", "lunarAge(moon, sun, instant, options = {})"],
       "summary": { "en": "Geocentric angular elongation, bounded principal-phase events, and age since the preceding new moon.", "ja": "地心角距離、上限付き主要位相event、直前の新月からの月齢です。" },
+      "inputs": { "en": "Structured Moon and Sun body models, one AstroInstant or a start/end interval, and optional search/correction settings.", "ja": "構造化された月・太陽の天体モデル、単一AstroInstantまたは開始・終了区間、任意の探索・補正設定。" },
+      "returns": { "en": "Geocentric elongation in radians, age since the preceding new moon in days, or principal-phase event objects.", "ja": "地心離角（ラジアン）、直前の新月からの月齢（日）、または主要月相event object。" },
       "units": { "en": "Angles radians; age days; times AstroInstant.", "ja": "角度はラジアン、月齢は日、時刻はAstroInstantです。" },
       "aliases": "elongation -> lunarElongation; moonPhases -> principalPhases; moonAge/lunarAge are the documented age names."
     },
@@ -429,7 +494,8 @@
       "title": { "en": "Satellite passes", "ja": "衛星パス" },
       "selectors": ["events.passes", "events.satellitePasses"], "resultSelectors": ["events.SatellitePass"],
       "signature": ["satellitePasses(site, satellite, from, to, options = {}) -> SatellitePass[]"],
-      "summary": { "en": "Finds positive-duration above-threshold pass intervals and their maximum elevation.", "ja": "thresholdより上の正の継続時間を持つpass区間と最大仰角を求めます。" },
+      "summary": { "en": "Finds positive-duration intervals during which a satellite is above the selected elevation threshold, plus each interval's maximum elevation.", "ja": "衛星が指定仰角しきい値より上にある正の長さの区間と、各区間の最大仰角を求めます。" },
+      "inputs": { "en": "An ObserverSite, structured satellite body, start/end AstroInstant values, and optional minimum elevation, refraction, and search settings.", "ja": "ObserverSite、構造化衛星、開始・終了AstroInstant、任意の最小仰角・大気差・探索設定。" },
       "defaults": { "en": "Minimum elevation zero; geometric elevation unless refraction is requested.", "ja": "最小仰角0。大気差指定がなければ幾何学的仰角です。" },
       "returns": { "en": "Visibility and sunlight remain not-computed; a geometric pass is not an optical-visibility claim.", "ja": "可視性と日照はnot-computedで、幾何学的passは目視可能性を意味しません。" },
       "aliases": "events.passes -> events.satellitePasses"
@@ -440,7 +506,9 @@
       "title": { "en": "Input detection and normalization", "ja": "入力判定と正規化" },
       "selectors": ["sgp4.isOmmLike", "sgp4.normalizeOmm", "sgp4.normalizeTleInput", "sgp4.parseCatalogNumber", "sgp4.parseImpliedDecimal"],
       "signature": ["normalizeTleInput(input)", "normalizeOmm(input)", "parseCatalogNumber(value)"],
-      "summary": { "en": "Normalizes supported TLE forms, CCSDS OMM, and CelesTrak GP JSON before model initialization.", "ja": "対応TLE形式、CCSDS OMM、CelesTrak GP JSONをmodel初期化前に正規化します。" },
+      "summary": { "en": "Recognizes and normalizes supported TLE forms, CCSDS OMM, and CelesTrak GP JSON before SGP4 model initialization.", "ja": "SGP4モデルを初期化する前に、対応TLE形式、CCSDS OMM、CelesTrak GP JSONを判定・正規化します。" },
+      "inputs": { "en": "TLE text, line arrays/objects, OMM or GP JSON-like objects, or individual catalog/implied-decimal fields, depending on the function.", "ja": "関数に応じて、TLE文字列・行配列・object、OMM／GP JSON形式object、個別の物体番号・暗黙小数field。" },
+      "returns": { "en": "A normalized TLE/OMM representation, parsed catalog number, parsed implied-decimal number, or a boolean format test.", "ja": "正規化したTLE／OMM表現、解析した物体番号・暗黙小数値、または形式判定boolean。" },
       "errors": { "en": "Malformed fixed-width fields, mismatched catalogue numbers, unsupported metadata, and incomplete OMM-like objects throw.", "ja": "不正な固定幅field、物体番号不一致、未対応metadata、不完全OMM風objectは例外です。" }
     },
     {
@@ -449,6 +517,8 @@
       "selectors": ["sgp4.computeTleChecksum", "sgp4.tleChecksumStatus", "sgp4.validateTleChecksum"],
       "signature": ["computeTleChecksum(line) -> number", "tleChecksumStatus(input)", "validateTleChecksum(input)"],
       "summary": { "en": "Computes, reports, or enforces the standard TLE line checksum.", "ja": "標準TLE行checksumを計算・報告・強制します。" },
+      "inputs": { "en": "One fixed-width TLE line for computation, or a supported one-line/two-line TLE input for reporting and validation.", "ja": "計算では固定幅TLE 1行、報告・検証では対応する1行または2行TLE入力。" },
+      "returns": { "en": "A checksum digit, a status report for the supplied lines, or the validated input; validation throws on mismatch.", "ja": "checksum桁、各行の状態レポート、または検証済み入力。validateは不一致時に例外を投げます。" },
       "defaults": { "en": "Checksum enforcement is opt-in during normal TLE parsing.", "ja": "通常のTLE解析ではchecksum強制はopt-inです。" }
     },
     {
@@ -456,7 +526,9 @@
       "title": { "en": "TLE/OMM parsing and conversion", "ja": "TLE／OMM解析と変換" },
       "selectors": ["sgp4.parseTle", "sgp4.parseOmm", "sgp4.tleToOmm"], "resultSelectors": ["sgp4.MeanElements"],
       "signature": ["parseTle(input, options?) -> MeanElements", "parseOmm(input) -> MeanElements", "tleToOmm(input, options?) -> OMM"],
-      "summary": { "en": "Pure parsers producing the normalized SGP4 mean-element contract.", "ja": "正規化したSGP4平均軌道要素契約を返す純粋parserです。" },
+      "summary": { "en": "Parses TLE or OMM data without external state and produces the normalized mean elements required by SGP4.", "ja": "外部状態を変更せずTLEまたはOMMを解析し、SGP4が必要とする正規化済み平均軌道要素を作ります。" },
+      "inputs": { "en": "A supported TLE representation or OMM/GP JSON object, plus optional checksum enforcement for TLE.", "ja": "対応するTLE表現またはOMM／GP JSON objectと、TLEでは任意のchecksum強制設定。" },
+      "returns": { "en": "A normalized MeanElements object, or a CCSDS-style OMM object converted from TLE.", "ja": "正規化したMeanElements object、またはTLEから変換したCCSDS形式OMM object。" },
       "units": { "en": "Normalized angles radians, mean motion in SGP4-compatible form, epoch as AstroInstant/Unix metadata as documented.", "ja": "正規化角はラジアン、平均運動はSGP4互換形式、元期は文書化したAstroInstant／Unix metadataです。" },
       "model": { "en": "TLE/OMM values are model-specific mean elements; B* is not a physical ballistic coefficient.", "ja": "TLE／OMMはmodel固有の平均要素で、B*は物理的弾道係数ではありません。" }
     },
@@ -465,7 +537,8 @@
       "title": { "en": "Structured satellite body", "ja": "構造化satellite body" },
       "selectors": ["sgp4.createSatellite", "sgp4.satellite"], "resultSelectors": ["sgp4.SatelliteBody", "sgp4.GeodeticState"],
       "signature": ["createSatellite(tleOrOmm, options = {})", "satellite.state(instant)", "satellite.geodetic(instant)"],
-      "summary": { "en": "Creates a frozen high-level interface around Vallado SGP4/SDP4 propagation.", "ja": "Vallado SGP4／SDP4伝播を包むfreeze済みhigh-level interfaceを作ります。" },
+      "summary": { "en": "Creates a frozen satellite object that propagates normalized mean elements with the Vallado SGP4/SDP4 model.", "ja": "正規化した平均軌道要素をVallado SGP4／SDP4モデルで伝播する、freeze済み衛星objectを作ります。" },
+      "inputs": { "en": "Supported TLE/OMM data and optional parsing settings; state/geodetic methods take an AstroInstant.", "ja": "対応するTLE／OMM dataと任意の解析設定。state／geodetic methodはAstroInstantを受け取ります。" },
       "returns": { "en": "Earth-centered TEME state km/km/s; WGS-84 geodetic radians/radians/km.", "ja": "地球中心TEME状態はkm・km/s、WGS-84測地はラジアン・ラジアン・kmです。" },
       "time": { "en": "Elapsed minutes follow the reference UTC-like Julian-date convention, equivalent to Unix-like differenceSeconds.", "ja": "経過分は参照実装のUTC的ユリウス日規約で、Unix的differenceSecondsに対応します。" },
       "validity": { "en": "Accuracy depends on element quality, orbit, and age; no universal validity interval is assigned.", "ja": "精度は要素品質・軌道・経過時間に依存し、一律有効期間は設定しません。" },
@@ -479,7 +552,9 @@
       "title": { "en": "Controlled token sets", "ja": "統制token集合" },
       "selectors": ["vocab.CENTERS", "vocab.CORRECTIONS", "vocab.EFFECTS", "vocab.FRAMES", "vocab.QUANTITIES", "vocab.SOURCES", "vocab.UNITS", "vocab.UNIT_DIMENSION"],
       "signature": ["FRAMES; CENTERS; UNITS; UNIT_DIMENSION"],
-      "summary": { "en": "Frozen canonical strings for interoperable structured metadata.", "ja": "構造化metadataを相互運用するための不変な標準文字列です。" },
+      "summary": { "en": "Publishes frozen canonical strings for constructing structured metadata that interoperates with orb.js.", "ja": "orb.jsと相互運用できる構造化metadataを組み立てるため、freezeされた正式文字列を公開します。" },
+      "inputs": { "en": "No function call; read or test membership in the exported token arrays and unit-dimension mapping.", "ja": "関数呼び出しはありません。公開token配列と単位・次元対応表を読み取るか、含有を調べます。" },
+      "returns": { "en": "Frozen arrays of canonical strings and a frozen mapping from unit token to quantity dimension.", "ja": "正式文字列のfreeze済み配列と、単位tokenから物理量次元へのfreeze済み対応表。" },
       "mutability": { "en": "Token lists and dimension mapping are frozen.", "ja": "token listとdimension mappingは不変です。" },
       "example": "examples/3.1.1/vocab/tokens.mjs"
     },
@@ -488,7 +563,9 @@
       "title": { "en": "Token validation", "ja": "token検証" },
       "selectors": ["vocab.isCenter", "vocab.isCorrection", "vocab.isEffect", "vocab.isFrame", "vocab.isQuantity", "vocab.isSource", "vocab.isUnit", "vocab.requireToken"],
       "signature": ["isFrame(token) -> boolean", "requireToken(dimension, token) -> token"],
-      "summary": { "en": "Boolean predicates and a throwing boundary validator for controlled vocabulary.", "ja": "統制語彙のboolean predicateと例外を投げる境界validatorです。" },
+      "summary": { "en": "Tests whether a string belongs to a controlled token set, or enforces that membership at an API boundary.", "ja": "文字列が統制token集合に含まれるかを判定し、API境界では含有を必須条件として検証します。" },
+      "inputs": { "en": "A candidate string token; requireToken also takes the vocabulary dimension to validate against.", "ja": "候補文字列token。requireTokenには検証対象の語彙次元も渡します。" },
+      "returns": { "en": "is* functions return a boolean. requireToken returns the accepted token unchanged or throws.", "ja": "is*関数はbooleanを返します。requireTokenは受理したtokenをそのまま返すか、例外を投げます。" },
       "errors": { "en": "requireToken throws for an unknown dimension or token; is* predicates return false.", "ja": "requireTokenは未知dimension／tokenで例外、is* predicateはfalseを返します。" }
     },
 
@@ -497,7 +574,9 @@
       "title": { "en": "Per-planet full coefficient modules", "ja": "惑星別完全版係数module" },
       "selectors": ["vsop87a.*"],
       "signature": ["import { MARS_FULL_COEF } from '@lizard-isana/orb/vsop87a/mars'", "import MARS_FULL_COEF from '@lizard-isana/orb/vsop87a/mars'"],
-      "summary": { "en": "Named and default exports for the same full VSOP87A coefficient object for each of eight planets.", "ja": "8惑星それぞれについて、同じ完全版VSOP87A係数objectをnamed exportとdefault exportで提供します。" },
+      "summary": { "en": "Exports the same full VSOP87A coefficient object by named and default export for each of eight planets.", "ja": "8惑星それぞれの完全版VSOP87A係数objectを、named exportとdefault exportの両方で公開します。" },
+      "inputs": { "en": "No function call. Import the coefficient object from the specific planet subpath.", "ja": "関数呼び出しはありません。対象惑星のsubpathから係数objectをimportします。" },
+      "returns": { "en": "A full coefficient-data object for registration with registerVSOP87A; named and default exports reference the same object.", "ja": "registerVSOP87Aへ登録する完全版係数data object。named exportとdefault exportは同じobjectを参照します。" },
       "mutability": { "en": "Treat coefficient objects as immutable data and register them through the package-root registry.", "ja": "係数objectは不変dataとして扱い、package-root registryへ登録します。" },
       "corrections": { "en": "Improves series truncation only; does not add light time, aberration, or other observational corrections.", "ja": "級数打ち切りのみ改善し、光行時間・光行差などの観測補正は追加しません。" },
       "example": "examples/3.1.1/vsop87a/mars-full.mjs"

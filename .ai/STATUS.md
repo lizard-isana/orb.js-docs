@@ -1,10 +1,10 @@
 # Status
 
-Updated: 2026-09-25
+Updated: 2026-09-26
 
 ## Current milestone
 
-D3 — Semantic API reference (complete)
+D4a — Content and link review (complete)
 
 ## Established
 
@@ -149,8 +149,43 @@ before treating either warning as a project defect.
 - Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
   unchanged.
 
+## D4a checklist
+
+- [x] Accept an audience and terminology guide that separates astronomical
+      meaning from the JavaScript contract.
+- [x] Re-review all stable page families under the content guide.
+- [x] Repair base-path and locale link failures and strengthen link checks.
+- [x] Run a clean full verification and record the review outcome.
+
+## D4a verification
+
+- `.ai/CONTENT_GUIDE.md` defines the two intended reader profiles,
+  searchable terminology, separate astronomical and JavaScript contracts,
+  bilingual-content rules, example requirements, and internal-link rules.
+- Start Here, Core Concepts, Guides, API Reference, Migration, and Development
+  and Models were reviewed as page families in both locales. The pages that
+  introduce calculations now state what the calculation represents, its
+  principal inputs and results, and the code-level contract readers must
+  preserve.
+- All 49 semantic reference groups now require and render input/result,
+  astronomical-context, and JavaScript-contract sections. All 20 result shapes
+  retain bilingual descriptions and stable anchors.
+- The English and Japanese home pages and Frames reference pages were inspected
+  in the local production build at desktop width. Home-page actions resolve
+  below `/orb.js-docs/`, Japanese actions stay below `/orb.js-docs/ja/`, and
+  the expanded reference contracts render correctly.
+- A clean `npm ci` followed by `npm run check` passes locally. It verifies 89
+  generated HTML files, 6,589 internal links, 1,760 fragments, equal 44-page
+  Pagefind indexes for both locales, 12 runnable examples, and production draft
+  exclusion.
+- The link check now resolves links from each generated page URL, rejects
+  root-absolute paths outside the configured base, validates fragments, and
+  rejects relative Japanese content links that escape the Japanese locale.
+- Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
+  unchanged.
+
 ## Next
 
-D4 remains unstarted. Audit the repository, history, workflows, and `.ai/`
-records for public release; then make the repository public, enable GitHub
-Pages, verify the deployed site, and only afterward add the orb.js link.
+Proceed to the remaining D4 public-release audit: audit the repository,
+history, workflows, and `.ai/` records; make the repository public, enable
+GitHub Pages, verify the deployed site, and only afterward add the orb.js link.

@@ -19,12 +19,23 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.1.1/sgp4/iss.mjs?raw';
 
+This guide starts with general-perturbations orbit data for an Earth satellite
+and calculates its state at a requested time. A two-line element set (TLE) and
+an Orbit Mean-Elements Message (OMM) are exchange formats for the mean elements
+used by the SGP4 model; neither format contains an instantaneous Cartesian
+position.
+
 `createSatellite()` accepts TLE, CCSDS OMM, and normalized CelesTrak GP JSON.
 `state()` returns an Earth-centered TEME state in km and km/s. `geodetic()`
 uses the required TEME-to-ECEF path and returns WGS-84 latitude, longitude,
 and height in radians/radians/km.
 
 <Code code={example} lang="js" title="examples/3.1.1/sgp4/iss.mjs" />
+
+The logged `state` contains TEME position `r` and velocity `v`. The logged
+`subpoint` contains the WGS-84 latitude, longitude, and height of the point on
+or above Earth directly below the satellite. Latitude and longitude are
+radians; height is kilometers.
 
 TLE values are SGP4 **mean elements**, not instantaneous osculating elements.
 Propagation uses WGS-72 gravity constants because the elements are fitted to

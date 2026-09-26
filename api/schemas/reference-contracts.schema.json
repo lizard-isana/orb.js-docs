@@ -44,7 +44,7 @@
     "group": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["page", "anchor", "title", "selectors", "signature", "summary"],
+      "required": ["page", "anchor", "title", "selectors", "signature", "summary", "inputs", "returns"],
       "properties": {
         "page": { "type": "string", "pattern": "^reference/" },
         "anchor": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },

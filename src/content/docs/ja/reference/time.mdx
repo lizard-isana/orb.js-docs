@@ -15,9 +15,12 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/time` から import します。`AstroInstant` は TT の2部分
-ユリウス日を保持し、対応する UTC 時刻と明示的な UT1−UTC 差も保持します。
-UTC・UT1・TT を同一の時刻系として扱ってはいけません。
+`@lizard-isana/orb/time`からimportします。市民時の表記、地球回転、天体暦計算で
+使う複数の時刻系について、同じ物理的な瞬間を表します。`AstroInstant`はISO文字列、
+JavaScriptの`Date`、Unix millisecond、時刻系を明示したユリウス日を受け取ります。
+内部では地球時（TT）の2部分ユリウス日を保持し、協定世界時（UTC）との相互運用と、
+地球回転に使うUT1−UTC差も保持します。各メソッドは同じ瞬間を指定時刻系で返します。
+UTC・UT1・TTを交換可能な数値ラベルとして扱ってはいけません。
 
 <ApiContracts page="reference/time" />
 

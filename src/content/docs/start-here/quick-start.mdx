@@ -20,7 +20,19 @@ Install the exact version documented here:
 npm install @lizard-isana/orb@3.1.1
 ```
 
-Create an immutable instant from a fixed UTC timestamp. The `dut1` option is
-the UT1−UTC offset in seconds; pass the value required by your data source.
+This first example creates an `AstroInstant`: orb.js's immutable representation
+of one astronomical instant on several time scales. The input is a fixed UTC
+timestamp. The optional `dut1` value is the observed difference UT1−UTC in
+seconds, used when a calculation depends on Earth rotation; pass the value
+required by your data source.
 
 <Code code={example} lang="js" title="examples/3.1.1/time/astro-instant.mjs" />
+
+The example prints the same instant as an ISO UTC string, a UTC Julian date,
+and a Terrestrial Time (TT) Julian date. A Julian date is a continuous day
+count used in astronomy. The UTC and TT numbers differ because they are
+coordinates on different time scales, not different physical instants.
+
+Creating an instant does not yet calculate a celestial position. Continue with
+the [position](../../guides/positions/), [observer](../../guides/observers/),
+or [satellite](../../guides/sgp4/) guide for a complete task.

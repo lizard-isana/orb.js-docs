@@ -15,9 +15,13 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/frames`. State transformations preserve explicit
-time, frame, and center metadata. Mathematical helpers and their short aliases
-are indexed together; aliases do not receive duplicate reference prose.
+Import from `@lizard-isana/orb/frames`. A coordinate frame defines the
+orientation of the axes; a center defines the origin from which position is
+measured. This module creates state vectors and expresses the same physical
+position and velocity in another supported frame. Inputs include time, frame,
+center, position, and optional velocity; transformed results preserve the
+stated center unless a separate operation explicitly changes it. Mathematical
+helpers and short aliases are indexed together.
 
 <ApiContracts page="reference/frames" />
 

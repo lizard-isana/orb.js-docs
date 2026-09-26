@@ -55,25 +55,32 @@ const exampleModules = import.meta.glob('../../examples/3.1.1/**/*.mjs', {
 }) as Record<string, string>;
 
 const labels = locale === 'ja' ? {
-  ids: '対象API', results: '結果shape', signature: 'Signature', inputs: '入力',
+  ids: '対象API ID', results: '結果オブジェクト', signature: 'シグネチャ', inputs: '入力',
   returns: '戻り値', defaults: '既定値', units: '単位', frame: '座標系・中心',
   time: '時刻', model: 'モデル', corrections: '補正・省略効果', validity: '有効範囲',
   errors: 'エラー', mutability: '可変性', aliases: '別名', relationships: '関連',
-  since: '対象version', nonPublic: '公開APIではありません', fields: 'Field',
-  entries: 'リファレンス項目'
+  since: '対象バージョン', nonPublic: '公開APIではありません', fields: 'プロパティ',
+  entries: 'リファレンス項目', inputsResults: '入力と結果',
+  astronomical: '天文学上の前提', javascript: 'JavaScript上の契約', example: '使用例'
 } : {
-  ids: 'API IDs', results: 'Result shapes', signature: 'Signature', inputs: 'Inputs',
+  ids: 'API IDs', results: 'Result object shapes', signature: 'Signature', inputs: 'Inputs',
   returns: 'Returns', defaults: 'Defaults', units: 'Units', frame: 'Frame and center',
   time: 'Time', model: 'Model', corrections: 'Corrections and omitted effects', validity: 'Validity',
   errors: 'Errors', mutability: 'Mutability', aliases: 'Aliases', relationships: 'Relationships',
-  since: 'Version', nonPublic: 'Not public API', fields: 'Fields',
-  entries: 'Reference entries'
+  since: 'Version', nonPublic: 'Not public API', fields: 'Properties',
+  entries: 'Reference entries', inputsResults: 'Inputs and results',
+  astronomical: 'Astronomical context', javascript: 'JavaScript contract', example: 'Example'
 };
 
-const fields = [
-  ['inputs', labels.inputs], ['returns', labels.returns], ['defaults', labels.defaults],
+const inputResultFields = [
+  ['inputs', labels.inputs], ['returns', labels.returns]
+] as const;
+const astronomicalFields = [
   ['units', labels.units], ['frame', labels.frame], ['time', labels.time],
-  ['model', labels.model], ['corrections', labels.corrections], ['validity', labels.validity],
+  ['model', labels.model], ['corrections', labels.corrections], ['validity', labels.validity]
+] as const;
+const javascriptFields = [
+  ['defaults', labels.defaults],
   ['errors', labels.errors], ['mutability', labels.mutability], ['aliases', labels.aliases],
   ['relationships', labels.relationships], ['since', labels.since]
 ] as const;
@@ -90,6 +97,10 @@ function exampleSource(path: string | undefined) {
   if (!path) return null;
   return exampleModules[`../../${path}`] ?? null;
 }
+
+function hasFields(group: ContractGroup, fields: readonly (readonly [string, string])[]) {
+  return fields.some(([key]) => Boolean(localized(group[key])));
+}
 ---
 
 <nav class="api-contract-index" aria-label={labels.entries}>
@@ -103,12 +114,67 @@ function exampleSource(path: string | undefined) {
   <section class="api-contract" aria-labelledby={group.anchor}>
     <h2 id={group.anchor}>{localized(group.title)}</h2>
     {group.visibility === 'non-public' && <p class="api-visibility"><strong>{labels.nonPublic}</strong></p>}
-    <p>{localized(group.summary)}</p>
+    <p class="api-summary">{localized(group.summary)}</p>
 
-    <h3>{labels.signature}</h3>
+    {(hasFields(group, inputResultFields) || group.results.length > 0) && (
+      <>
+        <h3>{labels.inputsResults}</h3>
+        {hasFields(group, inputResultFields) && (
+          <dl class="api-contract-fields">
+            {inputResultFields.map(([key, label]) => {
+              const value = localized(group[key]);
+              return value ? <><dt>{label}</dt><dd>{value}</dd></> : null;
+            })}
+          </dl>
+        )}
+        {group.results.length > 0 && (
+          <details class="api-id-details" open>
+            <summary>{labels.results} ({group.results.length})</summary>
+            {group.results.map((result) => (
+              <div class="result-shape" id={result.id}>
+                <a href={`#${encodeURIComponent(result.id)}`} aria-label={`${result.id} anchor`}>#</a>
+                <code>{result.id}</code>
+                <p>{localized(resultDescriptions[result.id])}</p>
+                <p><strong>{labels.fields}:</strong> <code>{result.fields.join(', ')}</code></p>
+              </div>
+            ))}
+          </details>
+        )}
+      </>
+    )}
+
+    {hasFields(group, astronomicalFields) && (
+      <>
+        <h3>{labels.astronomical}</h3>
+        <dl class="api-contract-fields">
+          {astronomicalFields.map(([key, label]) => {
+            const value = localized(group[key]);
+            return value ? <><dt>{label}</dt><dd>{value}</dd></> : null;
+          })}
+        </dl>
+      </>
+    )}
+
+    <h3>{labels.javascript}</h3>
+    <p><strong>{labels.signature}</strong></p>
     <pre class="api-signature"><code>{group.signature.join('\n')}</code></pre>
+    {hasFields(group, javascriptFields) && (
+      <dl class="api-contract-fields">
+        {javascriptFields.map(([key, label]) => {
+          const value = localized(group[key]);
+          return value ? <><dt>{label}</dt><dd>{value}</dd></> : null;
+        })}
+      </dl>
+    )}
 
-    <details class="api-id-details" open>
+    {group.example && exampleSource(group.example) && (
+      <>
+        <h3>{labels.example}</h3>
+        <Code code={exampleSource(group.example)!} lang="js" title={group.example} />
+      </>
+    )}
+
+    <details class="api-id-details">
       <summary>{labels.ids} ({group.api.length})</summary>
       <ul class="api-id-list">
         {group.api.map((entry) => (
@@ -123,30 +189,5 @@ function exampleSource(path: string | undefined) {
         ))}
       </ul>
     </details>
-
-    {group.results.length > 0 && (
-      <details class="api-id-details" open>
-        <summary>{labels.results} ({group.results.length})</summary>
-        {group.results.map((result) => (
-          <div class="result-shape" id={result.id}>
-            <a href={`#${encodeURIComponent(result.id)}`} aria-label={`${result.id} anchor`}>#</a>
-            <code>{result.id}</code>
-            <p>{localized(resultDescriptions[result.id])}</p>
-            <p><strong>{labels.fields}:</strong> <code>{result.fields.join(', ')}</code></p>
-          </div>
-        ))}
-      </details>
-    )}
-
-    <dl class="api-contract-fields">
-      {fields.map(([key, label]) => {
-        const value = localized(group[key]);
-        return value ? <><dt>{label}</dt><dd>{value}</dd></> : null;
-      })}
-    </dl>
-
-    {group.example && exampleSource(group.example) && (
-      <Code code={exampleSource(group.example)!} lang="js" title={group.example} />
-    )}
   </section>
 ))}

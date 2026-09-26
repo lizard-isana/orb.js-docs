@@ -10,8 +10,11 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/geodesy`からimportします。角度はradian、距離はkmで、
-測地座標変換には公開されたWGS-84定数を使います。
+`@lizard-isana/orb/geodesy`からimportします。WGS-84測地緯度・経度・高さ、
+地球中心地球固定座標（ECEF）、観測地点を原点とする東・北・上方向（ENU）の
+局所ベクトル、方位角・仰角・距離からなる地平座標を相互変換します。測地座標は
+WGS-84基準楕円体に対する地点を表し、ECEFは自転する地球に固定した直交座標です。
+角度はラジアン、距離はkmです。
 
 <ApiContracts page="reference/geodesy" />
 

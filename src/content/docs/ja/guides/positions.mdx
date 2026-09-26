@@ -17,10 +17,20 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../../examples/3.1.1/compatible/positions.mjs?raw';
 
+## このガイドで計算するもの
+
+一つの固定時刻における太陽・月・火星の方向と距離を計算します。入力はJavaScriptの
+`Date`です。主な出力は赤道座標で、赤経（right ascension）は天の赤道に沿って東向きに
+測る角度を時で、赤緯（declination）は天の赤道から南北へ測る角度を度で表します。
+距離は太陽・惑星がau、月がkmです。
+
 互換パッケージルートは太陽・月・惑星の位置を得る最短経路です。JavaScript `Date` を
 受け付け、メソッドごとに定めた天文単位を使います。
 
 <Code code={example} lang="js" title="examples/3.1.1/compatible/positions.mjs" />
+
+出力される`sun`、`moon`、`mars`には、それぞれ`ra`、`dec`、`distance`が
+含まれます。距離の単位が異なるため、変換せずに互いを比較・合成しないでください。
 
 `radec()` は赤経を時、赤緯を度、距離を返します。太陽・惑星の距離は au、月は km です。
 惑星 `radec()` は地心・当日分点、`xyz()` は太陽中心黄道 J2000・au です。

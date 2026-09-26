@@ -10,8 +10,12 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/models/earth-epv00`からimportします。既定のUMD bundleとは
-分離されたオプションモデルで、出典・有効範囲・精度メタデータを明示します。
+`@lizard-isana/orb/models/earth-epv00`からimportします。この任意の天体暦
+（ephemeris）モデルは、`AstroInstant`で指定した時刻について、太陽に対する
+地球、または地球に対する太陽の位置と速度を計算します。天体暦は、時刻に応じた
+天体位置を得るためのモデルや表です。結果はJ2000赤道座標の状態ベクトルで、
+位置はkm、速度はkm/sです。既定UMDとは分離され、出典・有効範囲・精度情報を
+明示します。
 
 <ApiContracts page="reference/earth-epv00" />
 

@@ -19,11 +19,19 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../../examples/3.1.1/sgp4/iss.mjs?raw';
 
+地球衛星のGP（general perturbations）軌道データから、指定時刻の状態を計算します。
+二行軌道要素（TLE）とOrbit Mean-Elements Message（OMM）は、SGP4モデルが使う
+平均軌道要素の交換形式です。どちらも瞬時の直交座標位置そのものではありません。
+
 `createSatellite()` は TLE、CCSDS OMM、正規化可能な CelesTrak GP JSON を受け付けます。
 `state()` は地球中心 TEME を km・km/s、`geodetic()` は必要な TEME→ECEF 経路を使い、
 WGS-84 の緯度・経度・高さをラジアン・ラジアン・km で返します。
 
 <Code code={example} lang="js" title="examples/3.1.1/sgp4/iss.mjs" />
+
+出力される`state`にはTEME位置`r`と速度`v`が含まれます。`subpoint`は衛星の
+直下にある地球上または上空の点をWGS-84緯度・経度・高さで表します。緯度・経度は
+ラジアン、高さはkmです。
 
 TLE は SGP4 **平均軌道要素**で、瞬時の接触軌道要素ではありません。伝播は要素が適合された
 WGS-72、測地変換は WGS-84 を使います。`B*` は SGP4 の抗力項で、物理的弾道係数ではありません。

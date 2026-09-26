@@ -9,6 +9,12 @@ sourceSections:
   - usage.errors
 ---
 
+This guide is about two programming responsibilities around a numerical
+calculation: handling a rejected input and retaining enough context to obtain
+and interpret the same result later. “Reproducible” here means that another run
+can reconstruct the same software, inputs, astronomical conventions, and
+comparison tolerance; it does not mean that every model is exact.
+
 Structured APIs validate finite values, controlled vocabulary, physical
 ranges, unknown options, transform paths, and bounded-search limits. A thrown
 error normally means invalid input, non-convergence, or an unsupported model

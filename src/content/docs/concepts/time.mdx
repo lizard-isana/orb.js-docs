@@ -13,14 +13,16 @@ sourceSections:
   - usage.structured-time
 ---
 
-Astronomical models use several time scales for different jobs. orb.js keeps
-their roles explicit in the structured API:
+A time scale is a convention for assigning a numeric time coordinate to an
+instant. Astronomical models use several scales because civil timestamps,
+Earth rotation, and uniform dynamical calculations have different needs.
+orb.js keeps their roles explicit in the structured API:
 
 | Scale | Role in orb.js |
 |---|---|
-| UTC | civil timestamp input and JavaScript `Date` interoperability |
-| UT1 | Earth rotation; derived from UTC plus `dut1` |
-| TT | ephemeris and dynamical model evaluation |
+| UTC — Coordinated Universal Time | civil timestamp input and JavaScript `Date` interoperability |
+| UT1 — Universal Time 1 | angle of Earth rotation; derived from UTC plus `dut1` |
+| TT — Terrestrial Time | ephemeris and dynamical model evaluation |
 
 `AstroInstant` stores an immutable two-part TT Julian date while retaining the
 UTC/Unix representation needed for civil-time interoperability. Create one

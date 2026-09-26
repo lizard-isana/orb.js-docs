@@ -13,9 +13,12 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-完全版係数は、オプションの wildcard サブパスです。たとえば
-`@lizard-isana/orb/vsop87a/saturn` のように必要な天体だけを import し、
-互換 VSOP レジストリに登録します。既定の UMD バンドルには含まれません。
+VSOP87Aは、太陽中心の惑星位置を計算するための係数表として表現された惑星理論です。
+このモジュールが公開するのは呼び出し可能な位置関数ではなく、係数データです。
+たとえば`@lizard-isana/orb/vsop87a/saturn`のように必要な惑星だけをimportし、
+そのオブジェクトを互換VSOPレジストリへ登録してから、対応する惑星constructorで
+完全版を指定します。完全版は級数打ち切りを減らしますが、観測補正は追加しません。
+既定のUMDバンドルには含まれません。
 
 <ApiContracts page="reference/vsop87a" />
 

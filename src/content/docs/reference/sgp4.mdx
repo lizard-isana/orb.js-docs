@@ -10,8 +10,13 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/sgp4`. TLE and OMM values are mean elements;
-propagated states use TEME and the SGP4 WGS-72 gravity constants.
+Import from `@lizard-isana/orb/sgp4`. This module parses general-perturbations
+orbit data in TLE or OMM form and propagates an Earth satellite with the
+Vallado SGP4/SDP4 model. TLE and OMM values are model-specific mean orbital
+elements, not an instantaneous position or osculating orbit. The main output
+is an Earth-centered TEME position and velocity in kilometers and kilometers
+per second; a separate conversion returns a WGS-84 geodetic subpoint.
+Propagation uses the SGP4 WGS-72 gravity constants.
 
 <ApiContracts page="reference/sgp4" />
 

@@ -92,6 +92,14 @@ Orientation pages help users choose. Concepts explain shared semantics. Guides
 complete tasks. Reference pages own signatures and behavior. Migration pages
 stay release-specific.
 
+The site serves readers who may know JavaScript without knowing astronomical
+calculation, or astronomy without knowing JavaScript well. Content therefore
+separates the astronomical meaning of a calculation from its JavaScript
+calling contract. It uses precise specialist terms, but introduces each term
+with enough context for a reader to identify what kind of thing it is, what it
+does here, and what formal name to search for. The detailed editorial contract
+is `.ai/CONTENT_GUIDE.md`.
+
 ## API inventory contract
 
 D0 records the released artifact before finalizing page granularity. Observable

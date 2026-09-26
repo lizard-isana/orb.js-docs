@@ -10,12 +10,17 @@ apiEntries:
 translationStatus: complete
 ---
 
-A model supplies a geometric state; corrections describe additional physical
-or observational effects. Naming both is more useful than calling a result
-simply “apparent” or “accurate.”
+A numerical model is the mathematical approximation used to calculate a
+geometric position or state. A correction represents an additional physical
+or observational effect applied to that base result. Naming both is more
+useful than calling a result simply “apparent” or “accurate,” because those
+words do not identify which effects are present.
 
 Structured observation defaults to modern frame transforms and topocentric
-vector subtraction, but remains geometric and airless. Omitting options is
+vector subtraction. Topocentric means that the direction is measured from the
+observer rather than Earth's center. The result remains geometric and airless:
+it does not yet model how light propagation or the atmosphere changes the
+direction. Omitting options is
 equivalent to:
 
 ```js
@@ -28,9 +33,11 @@ equivalent to:
 }
 ```
 
-Light time, annual aberration, and atmospheric refraction are independently
-opt-in. Refraction input uses pressure in hPa and temperature in degrees
-Celsius. Compatible calls do not inherit these structured switches.
+Light time accounts for the time taken by light to travel from the target;
+annual aberration accounts for the observer's velocity with Earth around the
+Sun; atmospheric refraction estimates bending by the atmosphere. They are
+independently opt-in. Refraction input uses pressure in hPa and temperature in
+degrees Celsius. Compatible calls do not inherit these structured switches.
 
 The observer pipeline does not implement diurnal aberration, gravitational
 light deflection, or polar motion. Other absent environmental effects include

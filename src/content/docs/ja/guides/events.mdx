@@ -17,10 +17,18 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../../examples/3.1.1/events/rise-set.mjs?raw';
 
+時間とともに変化する天文量が条件を満たす時刻を、有限の区間から探索します。入力は
+開始・終了`AstroInstant`、必要に応じて観測地点と天体、探索オプションです。出力は
+連続した天体暦ではなく、時系列に並んだイベントオブジェクトです。
+
 イベント時刻は `AstroInstant`、公開角度はラジアンです。次の例は太陽の視半径を明示して、
 上縁の地平線通過を求めます。
 
 <Code code={example} lang="js" title="examples/3.1.1/events/rise-set.mjs" />
+
+例は`type`が`rise`、`transit`、`set`のイベントを出力します。それぞれに
+`AstroInstant`と、そのイベント時に評価した値が含まれます。太陽中心から縁までの
+見かけの角半径である視半径（semidiameter）を指定し、太陽上縁の通過を求めます。
 
 既定の出没は天体中心が0ラジアンの幾何学的地平線を通過する時刻です。衛星パスも最小仰角0が
 既定です。`HORIZON_CONSTANTS` は標準大気差、視半径、慣用地平線を公開しますが、暗黙には

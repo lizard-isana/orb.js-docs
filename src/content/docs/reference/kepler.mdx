@@ -10,8 +10,12 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/kepler`. This structured API works with vector
-states, radians, seconds, and an explicit gravitational parameter.
+Import from `@lizard-isana/orb/kepler`. This module propagates a position and
+velocity through time under an ideal two-body gravitational model, and converts
+between Cartesian state vectors and classical orbital elements. Inputs use
+kilometers, kilometers per second, seconds, radians, and an explicit
+gravitational parameter. The result is an ideal Keplerian orbit: perturbations,
+drag, and an Earth-satellite model such as SGP4 are not included.
 
 <ApiContracts page="reference/kepler" />
 

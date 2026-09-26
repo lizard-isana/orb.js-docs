@@ -15,9 +15,14 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/time`. `AstroInstant` keeps a two-part TT Julian
-date while retaining the corresponding UTC instant and an explicit UT1−UTC
-offset. Callers must not treat UTC, UT1, and TT as interchangeable.
+Import from `@lizard-isana/orb/time`. This module represents one physical
+instant on the time scales used for civil timestamps, Earth rotation, and
+ephemeris calculations. `AstroInstant` accepts ISO text, JavaScript `Date`,
+Unix milliseconds, or an explicitly scaled Julian date. It keeps a two-part
+Terrestrial Time (TT) Julian date while retaining Coordinated Universal Time
+(UTC) interoperability and an explicit UT1−UTC offset for Earth rotation.
+Methods return the same instant expressed on a requested scale; UTC, UT1, and
+TT must not be treated as interchangeable numeric labels.
 
 <ApiContracts page="reference/time" />
 

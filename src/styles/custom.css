@@ -44,6 +44,14 @@
   border: 1px solid var(--sl-color-gray-5);
 }
 
+.api-summary {
+  font-size: var(--sl-text-lg);
+}
+
+.api-contract h3 {
+  margin-top: 1.5rem;
+}
+
 .api-id-details {
   margin-block: 1rem;
 }

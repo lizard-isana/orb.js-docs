@@ -7,10 +7,15 @@ contentType: reference
 translationStatus: complete
 ---
 
+Use the reference when you know the calculation or module you need and want
+its exact contract. Each entry first states what the API does and what its
+inputs and results mean, then separates astronomical context from JavaScript
+behavior. Shared background is explained in [Core Concepts](../concepts/),
+and complete workflows are shown in the [Guides](../guides/).
+
 The reference follows the package boundary observed in the exact published
-3.1.1 artifact. D0 index tables enumerate names and aliases; D3 will add the
-full semantic contract for signatures, units, frames, centers, models,
-corrections, errors, and results.
+3.1.1 artifact. It records signatures, units, frames, centers, time scales,
+models, corrections, errors, aliases, and result-object shapes:
 
 - [Package root](./package-root/) and [`/compatibility`](./compatibility/)
 - [`/time`](./time/), [`/frames`](./frames/), and [`/geodesy`](./geodesy/)

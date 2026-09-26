@@ -15,9 +15,11 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/frames` から import します。状態変換では、時刻・座標系・
-中心天体のメタデータを明示的に保ちます。数学補助関数と短縮 alias は同じ
-項目として扱い、alias 用に説明文を複製しません。
+`@lizard-isana/orb/frames`からimportします。座標系（coordinate frame）は軸の
+向きを、中心（center）は位置を測る原点を定めます。このモジュールは状態ベクトルを
+作成し、同じ物理的な位置・速度を別の対応座標系で表します。入力は時刻、座標系、
+中心、位置、任意の速度です。変換結果は、別の操作で明示的に変更しない限り中心を
+維持します。数学補助関数と短縮形の別名は同じ項目にまとめています。
 
 <ApiContracts page="reference/frames" />
 

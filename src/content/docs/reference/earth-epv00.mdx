@@ -10,9 +10,13 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/models/earth-epv00`. This optional model is
-separate from the default UMD bundle and carries explicit provenance,
-validity, and accuracy metadata.
+Import from `@lizard-isana/orb/models/earth-epv00`. This optional ephemeris
+model calculates the position and velocity of Earth relative to the Sun, or
+the Sun relative to Earth, at an `AstroInstant`. An ephemeris is a model or
+table used to obtain a celestial body's position as a function of time.
+Results are J2000 equatorial state vectors in kilometers and kilometers per
+second. The model is separate from the default UMD bundle and carries explicit
+source, validity-range, and accuracy metadata.
 
 <ApiContracts page="reference/earth-epv00" />
 

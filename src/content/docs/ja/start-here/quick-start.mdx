@@ -20,7 +20,17 @@ import example from '../../../../../examples/3.1.1/time/astro-instant.mjs?raw';
 npm install @lizard-isana/orb@3.1.1
 ```
 
-固定した UTC 日時から不変の時刻オブジェクトを作ります。`dut1` は秒単位の
-UT1−UTC 差です。利用するデータソースに対応する値を渡してください。
+最初の例では、複数の時刻系で同じ一瞬を表す、orb.jsの不変時刻オブジェクト
+`AstroInstant`を作ります。入力は固定したUTC日時です。任意の`dut1`は、地球回転を
+使う計算で必要になるUT1−UTCの観測差を秒で表します。利用するデータソースに対応する
+値を渡してください。
 
 <Code code={example} lang="js" title="examples/3.1.1/time/astro-instant.mjs" />
+
+この例は、同じ瞬間をISO形式のUTC文字列、UTCのユリウス日、地球時（TT）の
+ユリウス日として表示します。ユリウス日は天文学で使う連続した日数です。UTCとTTの
+数値が異なるのは、別の物理的瞬間だからではなく、異なる時刻系の座標だからです。
+
+時刻を作っただけでは天体位置はまだ計算しません。完全な作業例は
+[天体位置](../../guides/positions/)、[観測地点](../../guides/observers/)、
+[人工衛星](../../guides/sgp4/)の各ガイドへ進んでください。

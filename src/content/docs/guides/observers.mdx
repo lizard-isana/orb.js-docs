@@ -18,6 +18,12 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.1.1/observer/observe-sun.mjs?raw';
 
+This guide calculates where a target appears from a specified place on Earth.
+The astronomical result is a topocentric horizontal direction: azimuth around
+the local horizon, elevation above or below it, and the observer-to-target
+range. “Topocentric” means that the observing site, rather than Earth's
+center, is the origin.
+
 ## Structured observation
 
 Use radians for latitude/longitude, km for WGS-84 height, and an
@@ -26,7 +32,9 @@ and refraction, then requests provenance metadata.
 
 <Code code={example} lang="js" title="examples/3.1.1/observer/observe-sun.mjs" />
 
-Angles are radians. `range` is observer-to-target distance in km;
+The input is a WGS-84 latitude, longitude, and height; a structured body model;
+and an `AstroInstant`. The result's angles are radians. `range` is
+observer-to-target distance in km;
 `geocentricDistance` is Earth-center-to-target distance. Without the options
 object, the result uses IAU 2006/2000B frame transforms and topocentric vector
 subtraction but remains geometric and airless.

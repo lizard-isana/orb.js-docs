@@ -10,8 +10,12 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/geodesy`. Angles are radians, distances are
-kilometers, and geodetic conversions use the exported WGS-84 constants.
+Import from `@lizard-isana/orb/geodesy`. This module converts a location or
+vector among WGS-84 geodetic latitude/longitude/height, Earth-centered
+Earth-fixed (ECEF) Cartesian coordinates, local east-north-up (ENU) vectors,
+and horizontal azimuth/elevation/range. Geodetic coordinates describe a point
+relative to the WGS-84 reference ellipsoid; ECEF uses axes fixed to the rotating
+Earth. Angles are radians and distances are kilometers.
 
 <ApiContracts page="reference/geodesy" />
 

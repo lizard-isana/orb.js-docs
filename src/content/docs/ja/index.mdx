@@ -7,24 +7,37 @@ contentType: orientation
 translationStatus: complete
 template: splash
 hero:
-  tagline: 時刻・座標系・モデルの契約を明示する天文計算ライブラリ。
+  tagline: JavaScriptで天体位置・観測方向・イベント・軌道を計算するライブラリ。
   actions:
     - text: クイックスタート
-      link: /ja/start-here/quick-start/
+      link: ./start-here/quick-start/
       icon: right-arrow
     - text: APIリファレンス
-      link: /ja/reference/package-root/
+      link: ./reference/package-root/
       variant: minimal
 ---
 
-このサイトは **`@lizard-isana/orb@3.1.1`** を対象にしています。
+orb.jsは、JavaScriptから天文計算を行うためのライブラリです。太陽・月・惑星・
+人工衛星の位置、座標変換、観測地点から見た方向、出・没・南中、月相、衛星パス
+などを計算できます。
 
-従来の `Orb.*` コードを維持する場合は互換パッケージルートを使います。
-時刻系・座標系・中心天体・単位・モデル・補正を明示したい計算では、
-構造化サブパスを使います。
+このサイトが対象とするのは、正確に **`@lizard-isana/orb@3.1.1`** です。
+それぞれの計算が天文学的に何を意味するかと、JavaScriptからどう呼び出すかの
+両方を説明します。
 
-npm で公開された成果物のインベントリを人が確認しながら、リファレンスを
-構築しています。まず[インストール](./start-here/installation/)を行い、
-[互換 API と構造化 API](./start-here/api-surfaces/)を選んでから、目的別の
-[ガイド](./guides/)へ進んでください。未公開ページはローカルの draft とし、
-本番ビルドから除外します。
+## orb.jsの二つの使い方
+
+- **互換API**は`@lizard-isana/orb`から読み込み、従来の同期的な`Orb.*`を
+  維持します。主にJavaScriptの`Date`を受け取り、赤経・赤緯、方位角・仰角
+  など、天文分野で一般的な量を返します。
+- **構造化API**は`/time`、`/frames`、`/observer`、`/sgp4`などのサブパスを
+  使います。時刻系、座標系、原点、単位、数値モデル、任意の補正をコード上で
+  明示できます。
+
+まず[インストール](./start-here/installation/)を行い、
+[互換APIと構造化API](./start-here/api-surfaces/)を比較してから、目的別の
+[ガイド](./guides/)へ進んでください。[基本概念](./concepts/)では、結果を
+解釈するために必要な時刻・座標・単位・モデルの用語を説明しますが、天文学の
+教科書そのものを目指すものではありません。
+
+未公開ページはローカルのdraftとし、本番ビルドから除外します。

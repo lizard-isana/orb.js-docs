@@ -5,6 +5,8 @@ site. `AGENT.md` is the short entrypoint; details live here.
 
 - `ARCHITECTURE.md` — accepted product, content, API-contract, and deployment
   architecture.
+- `CONTENT_GUIDE.md` — audience, terminology, page structure, translation,
+  and link rules for public prose.
 - `STATUS.md` — current milestone, completed work, verification, and next
   actions.
 - `plans/` — milestone implementation plans.

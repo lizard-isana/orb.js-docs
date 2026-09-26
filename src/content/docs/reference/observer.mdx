@@ -10,9 +10,13 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/observer`. The factory returns an immutable site
-interface. Observation options make light-time, annual aberration, refraction,
-and metadata output explicit.
+Import from `@lizard-isana/orb/observer`. This module calculates the direction
+and distance of a body as seen from a site on the WGS-84 Earth. The site is
+given by geodetic latitude, longitude, and height; the target is a structured
+body model; and the time is an `AstroInstant`. The main result contains local
+horizontal azimuth, elevation, and range. The factory returns a frozen site
+object, while light time, annual aberration, atmospheric refraction, and
+metadata output are explicit options.
 
 <ApiContracts page="reference/observer" />
 

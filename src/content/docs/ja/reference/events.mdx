@@ -10,8 +10,11 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/events`からimportします。探索は、明示的な時間区間、許容誤差、
-反復回数上限、評価回数上限によって有界に保たれます。
+`@lizard-isana/orb/events`からimportします。有限の時間区間から、量がしきい値を
+横切る時刻、極大、天体の出・没、上方子午線通過（南中）、主要な月相、衛星パスを
+探索します。入力は区間を示す`AstroInstant`と、天体・観測地点・数値関数です。
+結果はイベント時刻と値を示しますが、それだけで光学的に見えることを保証する
+ものではありません。探索範囲はstep、許容誤差、反復回数、評価回数で制限します。
 
 <ApiContracts page="reference/events" />
 

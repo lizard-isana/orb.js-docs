@@ -10,8 +10,12 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/sgp4`からimportします。TLEとOMMの値は平均軌道要素です。
-伝播後の状態はTEME座標系とSGP4のWGS-72重力定数を使います。
+`@lizard-isana/orb/sgp4`からimportします。TLEまたはOMM形式のGP
+（general perturbations）軌道データを解析し、ValladoのSGP4/SDP4モデルで
+地球衛星を伝播します。TLEとOMMの値はモデル固有の平均軌道要素であり、瞬時の
+位置や接触軌道ではありません。主な結果は地球中心TEME座標の位置・速度で、
+単位はkm・km/sです。別の変換でWGS-84測地直下点も返せます。伝播には
+SGP4のWGS-72重力定数を使います。
 
 <ApiContracts page="reference/sgp4" />
 

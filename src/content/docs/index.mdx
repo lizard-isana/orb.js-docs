@@ -7,26 +7,39 @@ contentType: orientation
 translationStatus: complete
 template: splash
 hero:
-  tagline: Astronomical calculations with explicit time, frame, and model contracts.
+  tagline: Calculate positions, observations, events, and orbits in JavaScript.
   actions:
     - text: Quick Start
-      link: /start-here/quick-start/
+      link: ./start-here/quick-start/
       icon: right-arrow
     - text: API Reference
-      link: /reference/package-root/
+      link: ./reference/package-root/
       variant: minimal
 ---
 
-This site documents **`@lizard-isana/orb@3.1.1`**.
+orb.js is a JavaScript library for astronomical calculations. It can calculate
+Sun, Moon, planet, and satellite positions; transform coordinates; evaluate a
+direction from an observing site; and search for events such as rise, set,
+transit, lunar phases, and satellite passes.
 
-Use the compatible package root when maintaining established `Orb.*` code.
-Use structured subpaths when a calculation should state its time scale, frame,
-center, units, model, and corrections explicitly.
+This site documents exactly **`@lizard-isana/orb@3.1.1`**. It explains both
+what each calculation means astronomically and how to call it from JavaScript.
 
-The reference is being assembled from a reviewed inventory of the published
-npm artifact. Start with [installation](./start-here/installation/), then
-choose the [compatible or structured API](./start-here/api-surfaces/) before
-following a task-oriented [guide](./guides/).
+## Two ways to use orb.js
+
+- The **compatible API** at `@lizard-isana/orb` preserves the established
+  synchronous `Orb.*` interface. It commonly accepts JavaScript `Date` values
+  and returns familiar astronomy quantities such as right ascension,
+  declination, azimuth, and elevation.
+- The **structured API** uses subpaths such as `/time`, `/frames`, `/observer`,
+  and `/sgp4`. It makes the time scale, coordinate frame, origin, units,
+  numerical model, and optional corrections explicit in code.
+
+Start with [installation](./start-here/installation/), compare the
+[compatible and structured APIs](./start-here/api-surfaces/), and then follow
+a task-oriented [guide](./guides/). The [Core Concepts](./concepts/) section
+introduces the time, coordinate, unit, and model terms needed to interpret a
+result; it is not intended to replace an astronomy textbook.
 
 Unreleased pages remain local drafts and are excluded from the production
 build.

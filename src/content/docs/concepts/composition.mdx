@@ -16,12 +16,14 @@ sourceSections:
   - usage.compatible-helpers
 ---
 
-An application does not need an all-at-once rewrite. Keep compatible calls at
-existing boundaries and adopt structured modules where explicit state metadata
-or corrections are valuable.
+Composition means connecting outputs and inputs from different API surfaces
+without losing their astronomical meaning. An application does not need an
+all-at-once rewrite. Keep compatible calls at existing boundaries and adopt
+structured modules where explicit state metadata or corrections are valuable.
 
-The `/frames` adapters wrap supported package-root bodies as structured body
-models. Choose the adapter matching the source object, then pass an
+An adapter is a small JavaScript wrapper that presents an existing object
+through another interface. The `/frames` adapters wrap supported package-root
+bodies as structured body models. Choose the adapter matching the source object, then pass an
 `AstroInstant` through the structured pipeline. Adapters do not make ambiguous
 units or origins safe: compatible objects should carry their documented
 `coordinate_keywords`, `unit_keywords`, and center markers.

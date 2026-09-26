@@ -17,11 +17,24 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.1.1/compatible/positions.mjs?raw';
 
+## What this guide calculates
+
+This guide calculates the direction and distance of the Sun, Moon, and Mars at
+one fixed time. The input is a JavaScript `Date`. The main output uses
+equatorial coordinates: right ascension measures angle eastward along the
+celestial equator and is returned in hours; declination measures angle north
+or south of that equator and is returned in degrees. Distance is au for the
+Sun and planets and kilometers for the Moon.
+
 The compatible package root is the shortest path to Sun, Moon, and planet
 positions. It accepts JavaScript `Date` and uses method-specific astronomy
 units.
 
 <Code code={example} lang="js" title="examples/3.1.1/compatible/positions.mjs" />
+
+The logged `sun`, `moon`, and `mars` objects each contain `ra`, `dec`, and
+`distance`. Do not combine the distances until their different units have
+been converted.
 
 `radec()` returns right ascension in hours, declination in degrees, and a
 distance. Sun and planets use au; Moon distance is km. Planet `radec()` is

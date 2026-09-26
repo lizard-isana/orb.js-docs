@@ -18,6 +18,11 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../../examples/3.1.1/observer/observe-sun.mjs?raw';
 
+地球上の指定地点から、対象天体がどの方向に見えるかを計算します。天文学上の結果は
+測心地平座標で、局所地平線に沿った方位角、その上下の仰角、観測者から対象までの
+距離を含みます。測心（topocentric）とは、地球中心ではなく観測地点を原点とする
+ことです。
+
 ## 構造化観測
 
 緯度・経度はラジアン、WGS-84 高さは km、時刻は `AstroInstant` です。次の例は
@@ -25,7 +30,8 @@ import example from '../../../../../examples/3.1.1/observer/observe-sun.mjs?raw'
 
 <Code code={example} lang="js" title="examples/3.1.1/observer/observe-sun.mjs" />
 
-角度はラジアン、`range` は観測者から対象まで、`geocentricDistance` は地心から対象
+入力はWGS-84緯度・経度・高さ、構造化天体モデル、`AstroInstant`です。結果の角度は
+ラジアン、`range`は観測者から対象まで、`geocentricDistance`は地心から対象
 までの km です。オプションを省略すると IAU 2006/2000B と測心ベクトル差を使いますが、
 幾何学的で大気差なしです。
 

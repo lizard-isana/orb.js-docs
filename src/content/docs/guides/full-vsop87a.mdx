@@ -16,6 +16,13 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.1.1/vsop87a/mars-full.mjs?raw';
 
+VSOP87A is a planetary theory encoded as coefficient series for calculating
+heliocentric planet positions. This guide changes the coefficient data used by
+the compatible planet classes; it does not call a separate position algorithm.
+The input is a full coefficient object for one planet. After registration, the
+planet's ordinary `xyz()` method returns a heliocentric ecliptic J2000 position
+in au using that full table.
+
 Full coefficient modules are published separately so the default package-root
 and UMD bundle remain small. Import and register only the required planets.
 

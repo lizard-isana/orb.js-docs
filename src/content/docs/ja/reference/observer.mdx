@@ -10,8 +10,11 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/observer`からimportします。factoryは不変の観測地点interfaceを
-返します。光行時、年周光行差、大気差、メタデータ出力はoptionで明示します。
+`@lizard-isana/orb/observer`からimportします。WGS-84地球上の地点から見た天体の
+方向と距離を計算します。観測地点は測地緯度・経度・高さ、対象は構造化天体モデル、
+時刻は`AstroInstant`で指定します。主な結果は局所地平座標の方位角・仰角・距離です。
+factoryはfreezeされた地点オブジェクトを返し、光行時間、年周光行差、大気差、
+メタデータ出力はオプションで明示します。
 
 <ApiContracts page="reference/observer" />
 

@@ -9,9 +9,14 @@ sourceSections:
   - readme.development
 ---
 
-変更前に `AGENT.md`、`.ai/ARCHITECTURE.md`、`.ai/STATUS.md`、active plan を読みます。
-stable page は正確な npm version を対象にします。`draft` は公開状態であり、API version metadata の
-代わりではありません。
+変更前に`AGENT.md`、`.ai/ARCHITECTURE.md`、`.ai/CONTENT_GUIDE.md`、
+`.ai/STATUS.md`、active planを読みます。stable pageは正確なnpm versionを対象にします。
+`draft`は公開状態であり、API version metadataの代わりではありません。
+
+天文計算に詳しくないJavaScript開発者と、JavaScriptに詳しくない天文分野の利用者の
+両方を想定します。専門用語は、それが何であり、何を調べればよいか分かる文脈とともに
+導入します。計算の天文学上の意味・入力・結果と、JavaScriptのシグネチャ・値の形・
+既定値・例外・可変性は分けて説明します。
 
 英日 slug を一致させます。実行例は `examples/<version>/` に一度だけ置き、同じ source を MDX へ import
 し、固定・offline 入力を使います。単位、座標系、中心、時刻系、既定値、補正、省略効果、有効範囲を明記します。

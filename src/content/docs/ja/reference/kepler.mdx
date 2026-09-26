@@ -10,8 +10,11 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/kepler`からimportします。この構造化APIでは、ベクトル状態、
-radian、秒、明示的な重力パラメータを使います。
+`@lizard-isana/orb/kepler`からimportします。理想的な二体重力モデルのもとで、
+位置と速度を指定時間だけ伝播し、直交座標の状態ベクトルと古典軌道要素を相互変換
+します。入力単位はkm、km/s、秒、ラジアンで、中心天体の重力パラメータを明示します。
+結果は理想的なKepler軌道であり、摂動、抗力、SGP4のような地球衛星用モデルは
+含みません。
 
 <ApiContracts page="reference/kepler" />
 

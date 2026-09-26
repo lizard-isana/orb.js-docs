@@ -10,8 +10,12 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Import from `@lizard-isana/orb/compatibility`. This entry reports the browser
-baseline assumed by the compatible distribution and provides a feature check.
+Import from `@lizard-isana/orb/compatibility`. This module does not perform an
+astronomical calculation. It checks whether the current JavaScript runtime
+provides the built-in features required by the compatible orb.js distribution.
+`checkCompatibility()` takes no input and returns a report that an application
+can use to decide whether to load orb.js or display its own unsupported-browser
+message. It does not modify the runtime or install polyfills.
 
 <ApiContracts page="reference/compatibility" />
 

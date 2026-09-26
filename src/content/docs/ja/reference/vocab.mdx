@@ -10,8 +10,11 @@ translationStatus: complete
 import ApiContracts from '../../../../components/ApiContracts.astro';
 import ApiInventory from '../../../../components/ApiInventory.astro';
 
-`@lizard-isana/orb/vocab`からimportします。固定されたtoken集合により、
-構造化メタデータの相互運用性を保ち、契約境界で未知の値を拒否します。
+`@lizard-isana/orb/vocab`からimportします。構造化結果の物理量、単位、座標系、
+中心、補正、省略効果、出典を表す正式な文字列tokenを公開します。このモジュール
+自体は天文値を計算しません。アプリケーションがメタデータを組み立てるときや、
+API境界でtokenを受け取るときに、freezeされた集合とvalidatorを使うことで、
+orb.jsと綴り・意味を一致させられます。
 
 <ApiContracts page="reference/vocab" />
 

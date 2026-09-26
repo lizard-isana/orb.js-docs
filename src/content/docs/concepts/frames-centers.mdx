@@ -12,20 +12,24 @@ sourceSections:
   - usage.structured-frames
 ---
 
-A frame describes axis orientation; a center describes the origin. They are
-independent parts of a state contract. For example, `equatorial-j2000` can be
-used with an Earth or Sun center, and `teme` satellite states are Earth
-centered.
+A coordinate frame describes how coordinate axes are oriented. A center
+describes the physical origin from which position is measured. They are
+independent parts of a state contract: changing the frame rotates or otherwise
+re-expresses a vector, while changing the center translates its origin. For
+example, `equatorial-j2000` can be used with an Earth or Sun center, and `teme`
+satellite states are Earth centered.
 
 Structured states carry `t`, `frame`, `center`, position `r`, and optionally
 velocity `v`. `makeState()` validates this contract; `transform()` changes a
 supported frame while preserving the stated center. Unknown vocabulary and
 unsupported transform paths throw.
 
-The supported vocabulary covers equatorial and ecliptic J2000, mean and true
-equatorial of date, ecliptic of date, TEME, ECEF, ENU, horizontal, and WGS-84
-geodetic contexts. The implementation includes IAU 2006 precession, IAU 2000B
-nutation, and IAU 1982 Earth rotation where the documented path requires them.
+The supported vocabulary covers equatorial axes based on Earth's equator,
+ecliptic axes based on the plane of Earth's orbit, J2000 reference orientation,
+mean and true equatorial axes of date, and Earth/local frames such as TEME,
+ECEF, ENU, horizontal, and WGS-84 geodetic coordinates. The implementation
+includes IAU 2006 precession, IAU 2000B nutation, and IAU 1982 Earth rotation
+where the documented path requires them.
 
 Compatible coordinate objects instead use fields such as
 `coordinate_keywords`, `center_keywords`, or `origin`. Preserve those markers:

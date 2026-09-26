@@ -19,10 +19,19 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.1.1/kepler/propagate.mjs?raw';
 
+This guide takes a Cartesian position and velocity at one epoch and calculates
+the state after a specified elapsed time. A Cartesian state expresses position
+and velocity along three perpendicular axes. The output is another `r` and `v`
+pair in the same axes and about the same central body.
+
 The structured universal-variable solver uses km, km/s, seconds, radians, and
 km³/s². One bounded path covers elliptic, parabolic, and hyperbolic motion.
 
 <Code code={example} lang="js" title="examples/3.1.1/kepler/propagate.mjs" />
+
+The example starts with a position in kilometers and velocity in kilometers
+per second, propagates it by 600 seconds using Earth's gravitational parameter,
+and logs the resulting position `state.r` and velocity `state.v`.
 
 This is unperturbed two-body propagation, not an Earth-satellite force model.
 Invalid physical input or failure to converge throws.
