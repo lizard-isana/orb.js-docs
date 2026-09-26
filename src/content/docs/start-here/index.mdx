@@ -16,19 +16,19 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 orb.js calculates astronomical positions, coordinate transformations,
 observer directions, events, and orbits from JavaScript. It provides two
 complementary API surfaces—two public ways to import and call the library.
-Existing applications can retain the compatible `Orb.*` API. New calculations
-can use structured subpaths to make time scales, coordinate frames, origins,
-units, numerical models, and optional corrections explicit.
+The integrated `Orb.*` API coordinates supported conventions and reaches a
+task-specific result. The module API exposes subpaths that callers combine
+when they need explicit states, models, corrections, and intermediate values.
 
 <CardGrid>
   <LinkCard title="Installation" href="./installation/" description="Install the exact package and choose a loading form." />
   <LinkCard title="Quick Start" href="./quick-start/" description="Install 3.2.0 and create an explicit AstroInstant." />
-  <LinkCard title="Choose an API" href="./api-surfaces/" description="Compare compatible Orb.* calls with structured subpaths." />
-  <LinkCard title="Browser usage" href="./browser/" description="Load the UMD build or bundle structured subpaths." />
+  <LinkCard title="Choose an API" href="./api-surfaces/" description="Compare the integrated Orb.* route with module subpaths." />
+  <LinkCard title="Browser usage" href="./browser/" description="Load the integrated UMD build or bundle module subpaths." />
 </CardGrid>
 
-The two surfaces are complementary. An application can keep established
-package-root calls and adopt structured modules only where their explicit
+The two surfaces are complementary. An application can keep integrated
+package-root calls and adopt module functions only where their explicit
 contracts are useful. If astronomy terminology is unfamiliar, begin with the
 task you want to complete in the Guides; each guide points back to the shared
 concepts needed to interpret its result.

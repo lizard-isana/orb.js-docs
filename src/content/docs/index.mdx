@@ -1,6 +1,6 @@
 ---
 title: orb.js documentation
-description: Documentation for the compatible and structured orb.js APIs.
+description: Documentation for the integrated and module orb.js APIs.
 apiVersion: "3.2"
 target: manual
 contentType: orientation
@@ -30,16 +30,15 @@ current executable evidence baseline is 3.1.1.
 
 ## Two ways to use orb.js
 
-- The **compatible API** at `@lizard-isana/orb` preserves the established
-  synchronous `Orb.*` interface. It commonly accepts JavaScript `Date` values
-  and returns familiar astronomy quantities such as right ascension,
-  declination, azimuth, and elevation.
-- The **structured API** uses subpaths such as `/time`, `/frames`, `/observer`,
-  and `/sgp4`. It makes the time scale, coordinate frame, origin, units,
-  numerical model, and optional corrections explicit in code.
+- The **integrated API** at `@lizard-isana/orb` uses the established synchronous
+  `Orb.*` interface. It coordinates supported models, time handling,
+  coordinate conventions, and units to reach a task-specific result.
+- The **module API** uses subpaths such as `/time`, `/frames`, `/observer`, and
+  `/sgp4`. The caller combines the stages and makes their time scale,
+  coordinate frame, origin, units, model, and corrections explicit.
 
 Start with [installation](./start-here/installation/), compare the
-[compatible and structured APIs](./start-here/api-surfaces/), and then follow
+[integrated and module APIs](./start-here/api-surfaces/), and then follow
 a task-oriented [guide](./guides/). The [Core Concepts](./concepts/) section
 introduces the time, coordinate, unit, and model terms needed to interpret a
 result; it is not intended to replace an astronomy textbook.

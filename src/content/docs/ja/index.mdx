@@ -1,6 +1,6 @@
 ---
 title: orb.js ドキュメント
-description: orb.js の互換 API と構造化 API のドキュメント。
+description: orb.jsの統合APIとモジュールAPIのドキュメント。
 apiVersion: "3.2"
 target: manual
 contentType: orientation
@@ -28,15 +28,14 @@ orb.jsは、JavaScriptから天文計算を行うためのライブラリです�
 
 ## orb.jsの二つの使い方
 
-- **互換API**は`@lizard-isana/orb`から読み込み、従来の同期的な`Orb.*`を
-  維持します。主にJavaScriptの`Date`を受け取り、赤経・赤緯、方位角・仰角
-  など、天文分野で一般的な量を返します。
-- **構造化API**は`/time`、`/frames`、`/observer`、`/sgp4`などのサブパスを
-  使います。時刻系、座標系、原点、単位、数値モデル、任意の補正をコード上で
-  明示できます。
+- **統合API**は`@lizard-isana/orb`から従来の同期的な`Orb.*`を読み込み、
+  対応するモデル、時刻処理、座標規約、単位を調整して目的別の結果まで計算します。
+- **モジュールAPI**は`/time`、`/frames`、`/observer`、`/sgp4`などのsubpathを
+  使います。利用者が計算段階を組み合わせ、時刻系、座標系、原点、単位、数値モデル、
+  補正を明示します。
 
 まず[インストール](./start-here/installation/)を行い、
-[互換APIと構造化API](./start-here/api-surfaces/)を比較してから、目的別の
+[統合APIとモジュールAPI](./start-here/api-surfaces/)を比較してから、目的別の
 [ガイド](./guides/)へ進んでください。[基本概念](./concepts/)では、結果を
 解釈するために必要な時刻・座標・単位・モデルの用語を説明しますが、天文学の
 教科書そのものを目指すものではありません。

@@ -1,6 +1,6 @@
 ---
 title: Choosing an API Surface
-description: Decide when to use the compatible package root or structured subpaths.
+description: Choose between the integrated Orb.* API and composable module API.
 target: manual
 apiVersion: "3.2"
 contentType: orientation
@@ -11,32 +11,112 @@ sourceSections:
 ---
 
 An API surface is the set of imports, functions, classes, and value shapes an
-application uses. orb.js has two complementary public surfaces. Choosing one
-is mainly a choice about how explicit the astronomical meaning of a
-calculation needs to be in the code.
+application uses. orb.js provides two necessary, complementary routes. The
+important difference is who controls the calculation path: the library or the
+caller.
 
-| | Compatible package root | Structured subpaths |
+## Integrated API (`Orb.*`)
+
+The integrated API combines the model, time handling, coordinate conventions,
+and units needed for a body or task. It is available from the package root and
+the browser UMD build, and is designed to reach a final result with few calls.
+
+Within supported paths, it inspects recognized coordinate, center, and unit
+metadata and performs required internal conversions. For example,
+`Orb.Observation` accepts Moon, planet, and SGP4 targets, converts known
+distances to kilometers for topocentric subtraction, and returns a
+kilometer-range result. Unsupported or ambiguous combinations throw instead
+of being guessed.
+
+### What it directly provides
+
+- Sun, Moon, and planet positions and directions;
+- Keplerian-orbit calculations and SGP4 satellite propagation;
+- observer azimuth/elevation and astronomy-specific time/coordinate helpers;
+- CommonJS, ES-module package-root, and browser UMD loading; and
+- task-specific final results with method-defined conventions.
+
+### What it does not directly provide
+
+- one state shape shared by every method;
+- a caller-selected output unit, frame, or center for every result;
+- independent switches and machine-readable provenance for every intermediate
+  model and correction;
+- the general bounded event searches exposed by `/events`; or
+- a guarantee that values from different methods can be combined without
+  checking their documented units, centers, and coordinate systems.
+
+The integrated API remains backward compatible with established synchronous
+`Orb.*` call shapes. “Compatible” describes that lifecycle promise; it is not
+the name of this calculation route.
+
+## Module API (subpaths)
+
+The module API imports time, frames, geodesy, body models, observation, event
+searches, and other calculations from individual subpaths. The caller connects
+the stages and makes their contracts explicit.
+
+### What it directly provides
+
+- `AstroInstant` with explicit UTC, UT1, and TT projections;
+- state vectors with named frame and center, using km, km/s, seconds, and
+  radians at calculation boundaries;
+- coordinate-frame and WGS-84 geodetic transformations;
+- individual two-body, SGP4, and Earth/Sun EPV00 models;
+- independently selected observation corrections and optional provenance
+  metadata;
+- bounded rise/set, lunar-phase, satellite-pass, crossing, and maximum
+  searches; and
+- strict validation of values, vocabulary, options, and supported paths.
+
+### What it does not directly provide
+
+- one high-level class equivalent for every `Orb.*` task or body;
+- independent module-native models for all planets and the Moon;
+- browser UMD access to the subpaths; or
+- automatic selection of the model, frame, center, correction set, or
+  scientific tolerance appropriate to the caller's purpose.
+
+Module functions expose more control, but the caller is responsible for
+keeping each stage's time, frame, center, units, model, and validity
+consistent.
+
+## Comparison
+
+| | Integrated API (`Orb.*`) | Module API (subpaths) |
 |---|---|---|
 | Typical import | `@lizard-isana/orb` | `@lizard-isana/orb/time`, `/frames`, `/observer`, etc. |
+| Calculation path | assembled by orb.js for the task | assembled explicitly by the caller |
 | Time input | JavaScript `Date` | `AstroInstant` |
-| Angles | degrees or hours, per result | radians |
-| State units | API-specific astronomy units | km, km/s, seconds |
-| Metadata | legacy keyword fields | explicit frame, center, units, models, corrections |
+| Angles | degrees or hours, per method | radians |
+| State units | method-specific astronomy units | km, km/s, seconds |
+| Metadata | recognized method-specific keywords | explicit frame, center, model, corrections, provenance |
 | Loading | CommonJS, ESM, browser UMD | ESM through Node.js or a package-aware bundler |
-| Best fit | established applications and short synchronous calculations | new pipelines needing auditable semantics |
+| Best fit | direct results with safe supported conventions | controlled, composable, auditable pipelines |
 
-The compatible API preserves established synchronous `Orb.*` call shapes and
-does not silently enable structured correction options. Structured APIs add
-strict validation and explicit semantics; they do not replace the package
-root.
+## Choose by task
 
-Choose the compatible root for existing code or a short calculation where the
-method-specific units and coordinate conventions are already understood.
-Choose structured subpaths when results will be combined, stored, audited, or
-transformed and therefore need machine-readable time, frame, center, unit,
-model, and correction metadata.
+| Goal | Recommended route |
+|---|---|
+| Calculate a Sun, Moon, or planet position with short code | Integrated API |
+| Maintain an existing `Orb.*` application | Integrated API |
+| Load orb.js directly as a browser UMD script | Integrated API |
+| Combine states while preserving frame, center, and units | Module API |
+| Distinguish UTC, UT1, and TT explicitly | Module API |
+| Select and record observation corrections | Module API |
+| Search lunar phases or satellite passes | Module API |
+| Use an integrated Moon or planet inside a module pipeline | Both, through an adapter |
+| Improve numerical accuracy | Choose the model, data, corrections, and tolerance—not the API name |
 
-You can mix both surfaces through the adapters exported by `/frames`. Keep the
-boundary visible: inspect compatible `coordinate_keywords`, `unit_keywords`,
-and center markers before converting a result into a structured state. See
-[Compatible and structured composition](../../concepts/composition/).
+## Combine both routes
+
+An application does not need an all-at-once rewrite. Adapters exported by
+`/frames` can present supported integrated bodies through the module API's
+`state(instant)` contract. Keep the boundary visible: an adapter can attach
+documented frame, center, and unit meaning, but it cannot repair genuinely
+ambiguous input.
+
+The two routes are not a simple/accurate pair. Numerical accuracy depends on
+the selected model, coefficient data, corrections, input quality, date range,
+and comparison tolerance. See [Integrated and module API composition](../../concepts/composition/)
+for the shared representation boundary.

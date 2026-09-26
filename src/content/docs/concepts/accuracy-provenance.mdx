@@ -18,11 +18,11 @@ Accuracy belongs to the complete pipeline—not just a coefficient table. Date,
 input data, frame transformations, corrections, observer geometry, and output
 interpretation all contribute.
 
-- Compatible Sun and Moon use established orb.js/Meeus-style models; the Moon
-  series and compatible nutation are truncated approximations.
-- Compatible planets use compact VSOP87A by default. Full tables improve series
+- Integrated Sun and Moon use established orb.js/Meeus-style models; the Moon
+  series and integrated-path nutation are truncated approximations.
+- Integrated planets use compact VSOP87A by default. Full tables improve series
   truncation but do not add omitted observational corrections.
-- Structured observation uses IAU 2006 precession, IAU 2000B nutation, required
+- Module-API observation uses IAU 2006 precession, IAU 2000B nutation, required
   IAU 1982 Earth rotation, and WGS-84 observer geometry.
 - EPV00 declares a 1900–2100 validity range and approximately one-arcsecond
   source accuracy. Extrapolation does not create a new guarantee.

@@ -1,6 +1,6 @@
 ---
 title: Time Scale Conversion
-description: Pass one instant correctly between Date-based compatible APIs and AstroInstant-based structured APIs.
+description: Pass one instant correctly between the Date-based integrated API and AstroInstant-based module APIs.
 target: manual
 apiVersion: "3.2"
 contentType: guide
@@ -27,11 +27,11 @@ orb.js has two time-input contracts:
 
 | API surface | Time input | What the library does |
 |---|---|---|
-| compatible package root, such as `Orb.Sun` and `Orb.Observation` | JavaScript `Date` | accepts a UTC-compatible instant and performs each legacy model's required time handling internally |
-| structured subpaths, such as `/observer`, `/frames`, and `/events` | `AstroInstant` | carries explicit UTC, UT1, and TT projections and an optional UT1−UTC value |
+| integrated package root, such as `Orb.Sun` and `Orb.Observation` | JavaScript `Date` | accepts a UTC-compatible instant and performs each established model's required time handling internally |
+| module subpaths, such as `/observer`, `/frames`, and `/events` | `AstroInstant` | carries explicit UTC, UT1, and TT projections and an optional UT1−UTC value |
 
-Use a `Date` when staying within the compatible `Orb.*` surface. Create an
-`AstroInstant` before calling structured subpaths. Both can start from the same
+Use a `Date` when staying within the integrated `Orb.*` surface. Create an
+`AstroInstant` before calling module subpaths. Both can start from the same
 ISO timestamp.
 
 <Code code={example} lang="js" title="examples/3.2.0/time/convert-time-scales.mjs" />
@@ -64,7 +64,7 @@ orb.js does not download current Earth-orientation data.
 - `AstroInstant.fromISO(text, { dut1 })` starts from a civil timestamp.
 - `AstroInstant.fromJD(value, scale, { dut1 })` starts from a Julian date;
   always state whether that number is `utc`, `ut1`, or `tt`.
-- `instant.toDate()` returns a `Date` for a compatible API. That `Date` carries
+- `instant.toDate()` returns a `Date` for the integrated API. That `Date` carries
   the UTC/Unix instant, not the structured value's `dut1` metadata.
 
 JavaScript `Date` cannot represent the leap-second label `23:59:60`. For

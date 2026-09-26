@@ -1,6 +1,6 @@
 ---
 title: 時刻系の変換
-description: Dateベースの互換APIとAstroInstantベースの構造化APIの間で、同じ時刻を正しく渡します。
+description: Dateベースの統合APIとAstroInstantベースのモジュールAPIの間で、同じ時刻を正しく渡します。
 target: manual
 apiVersion: "3.2"
 contentType: guide
@@ -25,10 +25,10 @@ orb.jsには2つの時刻入力契約があります。
 
 | API surface | 時刻入力 | ライブラリが行うこと |
 |---|---|---|
-| `Orb.Sun`や`Orb.Observation`などの互換パッケージルート | JavaScriptの`Date` | UTCと相互運用できる瞬間を受け取り、従来モデルごとに必要な時刻処理を内部で行う |
-| `/observer`・`/frames`・`/events`などの構造化サブパス | `AstroInstant` | UTC・UT1・TTの表現と、任意のUT1−UTC値を保持する |
+| `Orb.Sun`や`Orb.Observation`などの統合パッケージルート | JavaScriptの`Date` | UTCと相互運用できる瞬間を受け取り、既定モデルごとに必要な時刻処理を内部で行う |
+| `/observer`・`/frames`・`/events`などのモジュールサブパス | `AstroInstant` | UTC・UT1・TTの表現と、任意のUT1−UTC値を保持する |
 
-互換`Orb.*` surface内だけで完結するなら`Date`を使います。構造化サブパスを呼び出す前には
+統合APIの`Orb.*`内だけで完結するなら`Date`を使います。モジュールサブパスを呼び出す前には
 `AstroInstant`を作ります。どちらも同じISO timestampから始められます。
 
 <Code code={example} lang="js" title="examples/3.2.0/time/convert-time-scales.mjs" />
@@ -56,7 +56,7 @@ orb.jsは最新の地球姿勢データをdownloadしません。
 - `AstroInstant.fromDate(date, { dut1 })`または`AstroInstant.from(date, { dut1 })`で、`Date`を構造化値へ変換します。
 - `AstroInstant.fromISO(text, { dut1 })`は市民時timestampから生成します。
 - `AstroInstant.fromJD(value, scale, { dut1 })`はユリウス日から生成します。数値が`utc`・`ut1`・`tt`のどれかを必ず指定します。
-- `instant.toDate()`は互換APIに渡せる`Date`を返します。この`Date`が保持するのはUTC／Unix上の瞬間であり、
+- `instant.toDate()`は統合APIに渡せる`Date`を返します。この`Date`が保持するのはUTC／Unix上の瞬間であり、
   構造化値の`dut1` metadataではありません。
 
 JavaScriptの`Date`はうるう秒のラベル`23:59:60`を表現できません。継続時間の演算とこの制限は

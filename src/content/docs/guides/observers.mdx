@@ -36,14 +36,14 @@ corrections. Record those choices whenever the distinction matters.
 |---|---|
 | observing site | WGS-84 geodetic latitude, longitude, and height |
 | target body | a body model that can provide a position at the requested instant |
-| time | `AstroInstant` for the structured API, or `Date` for the compatible API |
+| time | `AstroInstant` for the module API, or `Date` for the integrated API |
 | correction options | the observational effects to include rather than assume |
 
 The result uses azimuth measured from north toward east and elevation measured
 from the local horizon. A positive elevation is above the horizon. Angles are
-radians in the structured API and degrees in the compatible API.
+radians in the module API and degrees in the integrated API.
 
-## Structured observation
+## Module-API observation
 
 Use radians for latitude/longitude, km for WGS-84 height, and an
 `AstroInstant`. This example explicitly enables light time, annual aberration,
@@ -71,11 +71,11 @@ apparent position was produced.
 
 `sunEpv00` is an optional Earth/Sun model based on the ERFA EPV00 series fitted
 to JPL DE405. It declares a 1900–2100 validity range and approximately
-one-arcsecond source accuracy. It does not replace the compatible root model.
+one-arcsecond source accuracy. It does not replace the integrated root model.
 See [Earth and Sun ephemeris states](../earth-sun-epv00/) for its state-vector
 contract and model boundary.
 
-## Compatible observation
+## Integrated-API observation
 
 `new Orb.Observation({ observer, target }).azel(date)` accepts observer
 latitude/longitude in degrees and altitude in km. Azimuth is north = 0° and
@@ -85,16 +85,16 @@ away. The returned `atmospheric_refraction` is not added to `elevation`.
 
 Ambiguous coordinate or unit combinations throw instead of being guessed.
 
-The compatible result follows the established package-root contract. It does
+The integrated result follows the established package-root contract. It does
 not expose the same correction switches or provenance metadata as the
-structured observer. Use the structured API when correction choices and their
+module observer. Use the module API when correction choices and their
 record are part of the calculation contract.
 
 ## Interpreting the result
 
 - `azimuth` identifies the compass direction around the local horizon.
 - `elevation` identifies angular height; it is geometric unless refraction was
-  requested in the structured API.
+  requested in the module API.
 - `range` is the distance from the observing site, while
   `geocentricDistance` is measured from Earth's center.
 - Right ascension and declination in the structured result describe the

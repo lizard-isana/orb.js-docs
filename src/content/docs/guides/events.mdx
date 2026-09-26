@@ -28,7 +28,7 @@ astronomical quantity meets a condition. Inputs are the start and end
 Outputs are chronologically ordered event objects rather than a continuously
 sampled ephemeris.
 
-All structured event times are `AstroInstant` and public angles are radians.
+All module-API event times are `AstroInstant` and public angles are radians.
 
 ## Rise, transit, and set
 
@@ -58,9 +58,9 @@ from the geocentric ecliptic-longitude difference between the Moon and Sun.
 That is a phase-angle convention; it does not calculate the Moon's illuminated
 fraction or whether the Moon is visible from a particular site.
 
-orb.js currently supplies the compatible `Orb.Luna` lunar model. The example
+orb.js currently supplies the integrated `Orb.Luna` lunar model. The example
 uses `adaptLegacyMoon()` to give that model the explicit frame, center, unit,
-and `state(instant)` contract required by the structured event API.
+and `state(instant)` contract required by the module event API.
 
 <Code code={phaseExample} lang="js" title="examples/3.2.0/events/principal-phases.mjs" />
 

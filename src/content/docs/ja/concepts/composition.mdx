@@ -1,6 +1,6 @@
 ---
-title: API surfaceと合成
-description: 互換パッケージルート、構造化サブパス、その間のadapterを理解します。
+title: 統合APIとモジュールAPIの合成
+description: 統合Orb.* API、module subpath、その間のadapterを理解します。
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -16,25 +16,40 @@ sourceSections:
   - usage.compatible-helpers
 ---
 
-orb.jsは2つの相補的なlibrary surfaceを公開します。互換パッケージルートは、従来の`Orb.*`
-class、JavaScriptの`Date`入力、methodごとの天文単位を維持します。構造化サブパスは、明示的なimport、
-`AstroInstant`、標準化した単位、統制語彙、状態metadataを使います。両者は、同じAPIの短い書き方と
-長い書き方ではありません。
+orb.jsは二つの相補的なlibrary surfaceを公開します。統合APIはpackage rootの`Orb.*`
+classとhelperを使い、対応する目的の入力から最終結果までを一つの経路として扱います。
+モジュールAPIは、時刻、状態、座標変換、モデル、観測、イベント探索を個別のsubpathから
+公開し、利用者が計算経路を組み立てて確認できるようにします。
 
-ここでいう合成（composition）は、天文学的な意味を失わずに、これらのsurfaceの値を接続することです。
-全面的な書き換えは不要です。既存境界では互換呼び出しを保ち、状態metadataや補正を明示したい部分だけ
-構造化モジュールへ移行できます。
+これは簡易版と高精度版、または旧APIと新APIの区別ではなく、責任分担の違いです。
+統合APIは多くの規約を内部で調整する代わりに、制御できる箇所が限定されます。モジュールAPIは
+選択肢と中間値を公開する代わりに、その計算契約を整合させる責任が利用者にあります。数値精度は
+どちらの場合も、選択したモデル、data、補正、入力、有効範囲によって決まります。
 
-アダプター（adapter）は、既存オブジェクトを別のinterfaceとして見せる小さな
-JavaScript wrapperです。`/frames`のアダプターは、対応するパッケージルート天体を
-構造化body modelとして包みます。
-元オブジェクトに合うアダプターを選び、`AstroInstant` を渡します。曖昧な単位・原点は
-自動的に安全にならないため、互換オブジェクトの keyword と中心情報を保ってください。
+統合APIは従来の`Orb.*`との互換性を維持しますが、「互換」は役割ではなくライフサイクルを
+表します。同様に「構造化」は、frameとcenterを明示した状態などの値を説明する言葉であり、
+モジュールAPI全体の分類名には使いません。
 
-座標面回転は認識した地球中心マーカーを維持します。マーカーのない互換黄道入力は歴史的な
-太陽中心規約を保ち、回転前に地心化します。この互換規則があるため、中心を数値から推測
-してはいけません。
+## 合成の境界
 
-このページは2つのsurfaceの境界を定義し、個々の計算手順は扱いません。実際の接続方法は
+ここでいう合成（composition）は、天文学的な意味を失わずに二つのsurfaceの値を接続する
+ことです。アプリケーション全体を一度に書き換える必要はありません。目的別の規約が有用な
+場所では統合APIを保ち、明示的な状態や補正選択が必要な場所だけモジュール関数を採用できます。
+
+adapterは、統合APIの天体をモジュールAPIの`state(instant)` interfaceとして見せる
+小さなJavaScript wrapperです。`/frames`のadapterは、対応する惑星、月、太陽、
+Kepler天体、衛星、一般の文書化済みbody contractを扱います。境界で`Date`と天文固有の
+単位を変換し、既知のframe、center、単位、provenanceを付与します。
+
+adapterは曖昧な値を安全にはしません。元objectに合うadapterを選び、文書化された
+`coordinate_keywords`、`unit_keywords`、center markerを保ってください。labelのない
+3数値の配列だけでは、原点、座標軸、単位を特定できません。
+
+統合API内の座標面回転は、認識した地球中心markerを維持します。markerのない統合APIの
+黄道入力は歴史的な太陽中心規約を保ち、回転前に地心化します。この互換規則があるため、
+centerを数値から推測してはいけません。
+
+このページは表現の境界を定義し、個々の計算手順は扱いません。まず
+[APIサーフェスを選ぶ](../../start-here/api-surfaces/)を確認し、実際の接続方法は
 [時刻系の変換](../../guides/time/)、[座標系の変換](../../guides/frames/)、
-[ケプラー軌道要素](../../guides/kepler/)の各ガイドで示します。
+[ケプラー軌道要素](../../guides/kepler/)の各ガイドを参照してください。

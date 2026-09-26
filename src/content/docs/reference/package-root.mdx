@@ -1,6 +1,6 @@
 ---
 title: Package Root API
-description: Indexed exports from the compatible @lizard-isana/orb package root.
+description: Indexed exports from the integrated @lizard-isana/orb package root.
 apiVersion: "3.2"
 target: manual
 contentType: reference
@@ -13,7 +13,7 @@ translationStatus: complete
 import ApiContracts from '../../../components/ApiContracts.astro';
 import ApiInventory from '../../../components/ApiInventory.astro';
 
-Importing `@lizard-isana/orb` provides the compatible API: the established
+Importing `@lizard-isana/orb` provides the integrated API: the established
 object-oriented surface for calculating Sun, Moon, planet, Kepler-orbit,
 satellite, time, coordinate, and observer results. The same names are exposed
 as the `Orb` global by `dist/orb.js`. Most calls are synchronous and use
@@ -24,7 +24,7 @@ assuming one package-wide result format.
 The entries below separate supported APIs from observable implementation state
 and make legacy units, models, aliases, and result shapes explicit.
 
-`legacy` and `deprecated` are different states. Compatible APIs remain
+`legacy` and `deprecated` are different states. Backward-compatible APIs remain
 supported unless an entry is explicitly marked deprecated.
 
 <ApiContracts page="reference/package-root" />

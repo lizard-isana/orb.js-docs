@@ -39,7 +39,7 @@ Position alone is not the complete result. The elements and the central
 body's gravitational parameter determine a position **and velocity** relative
 to the chosen center and axes.
 
-The compatible `Orb.Kepler` API accepts angles in degrees, distances in au,
+The integrated `Orb.Kepler` API accepts angles in degrees, distances in au,
 and epochs as TT Julian dates. Supply either `semi_major_axis` or
 `periapsis_distance`, and describe the phase with either `mean_anomaly` plus
 `epoch`, or `time_of_periapsis`.
@@ -59,7 +59,7 @@ For an elliptic orbit (`0 <= e < 1`), the classical calculation is:
    of periapsis, inclination, and longitude of the ascending node into the
    requested three-dimensional axes.
 
-Compatible `Orb.Kepler` solves the elliptic Kepler equation when
+Integrated `Orb.Kepler` solves the elliptic Kepler equation when
 `mean_anomaly` and `epoch` are supplied, using it to establish the true
 anomaly at the epoch. It then converts the elements to a Cartesian state and
 uses the universal-variable two-body solver to reach the requested date. With
@@ -68,8 +68,8 @@ state-based path also covers parabolic and hyperbolic trajectories without a
 separate target-date equation for each conic.
 
 There is no standalone public `solveKeplerEquation()` function. The
-elliptic equation solving described here is an internal step of compatible
-`Orb.Kepler`; the structured `elementsToState()` function expects a true
+elliptic equation solving described here is an internal step of integrated
+`Orb.Kepler`; the module-API `elementsToState()` function expects a true
 anomaly that has already been determined.
 
 <Code code={elementsExample} lang="js" title="examples/3.2.0/kepler/elements.mjs" />
@@ -79,7 +79,7 @@ including its shape, orientation, and mean anomaly at an epoch. `xyz()`
 returns ecliptic J2000 position in au and velocity in au/day at the requested
 date.
 
-## Structured state/element conversion
+## Module-API state/element conversion
 
 `elementsToState()` converts elements at a specified `trueAnomaly` to a
 Cartesian state. It does not accept a date or solve the mean-anomaly form of
@@ -93,9 +93,9 @@ an exactly circular, equatorial orbit. Such an orbit has no unique ascending
 node or periapsis direction, so `raan` and `argumentOfPeriapsis` are set to
 zero and `trueAnomaly` carries the physical longitude around the orbit.
 
-These structured functions use km, km/s, radians, and km³/s². For circular
+These module functions use km, km/s, radians, and km³/s². For circular
 and equatorial singularities, `raan` and/or `argumentOfPeriapsis` become zero
-and the remaining angle carries the physical longitude. The older compatible
+and the remaining angle carries the physical longitude. The legacy
 `Orb.Cartesian` angular fields can instead be `NaN` for exactly circular or
 equatorial states.
 

@@ -1,6 +1,6 @@
 ---
-title: API Surfaces and Composition
-description: Understand the compatible package root, structured subpaths, and the adapters between them.
+title: Integrated and Module API Composition
+description: Understand the integrated Orb.* API, module subpaths, and adapters between them.
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -16,31 +16,51 @@ sourceSections:
   - usage.compatible-helpers
 ---
 
-orb.js exposes two complementary library surfaces. The compatible package root
-retains the established `Orb.*` classes, JavaScript `Date` inputs, and
-method-specific astronomy units. Structured subpaths use explicit imports,
-`AstroInstant`, standardized units, controlled vocabulary, and state metadata.
-Neither surface is merely a shorter spelling of the other.
+orb.js exposes two complementary library surfaces. The integrated API uses the
+package-root `Orb.*` classes and helpers to carry a supported task from input to
+final result. The module API exposes time, states, transformations, models,
+observation, and event search through individual subpaths so the caller can
+assemble and inspect the calculation path.
 
-Composition means connecting values from these surfaces without losing their
+This is a division of responsibility, not a simple/accurate or old/new split.
+The integrated API coordinates more conventions internally and offers fewer
+control points. The module API exposes more choices and intermediate values,
+so the caller must keep their contracts consistent. Numerical accuracy still
+depends on the selected model, data, corrections, inputs, and validity range.
+
+The integrated API preserves established `Orb.*` compatibility, but
+“compatible” describes its lifecycle rather than its role. Likewise,
+“structured” describes values such as a state with explicit frame and center;
+it is not the name of the entire module surface.
+
+## Composition boundary
+
+Composition means connecting values from both surfaces without losing their
 astronomical meaning. An application does not need an all-at-once rewrite.
-Compatible calls can remain at established boundaries while structured
-modules are adopted where explicit state metadata or correction choices are
-valuable.
+Integrated calls can remain where their task-level conventions are useful,
+while module functions are adopted where explicit states or correction
+choices are valuable.
 
-An adapter is a small JavaScript wrapper that presents an existing object
-through another interface. The `/frames` adapters wrap supported package-root
-bodies as structured body models. Choose the adapter matching the source object, then pass an
-`AstroInstant` through the structured pipeline. Adapters do not make ambiguous
-units or origins safe: compatible objects should carry their documented
-`coordinate_keywords`, `unit_keywords`, and center markers.
+An adapter is a small JavaScript wrapper that presents an integrated body
+through the module API's `state(instant)` interface. The `/frames` adapters
+cover supported planets, the Moon, Sun, Kepler bodies, satellites, and the
+general documented-body contract. They attach the known frame, center, units,
+and provenance while converting `Date` and astronomy-specific units at the
+boundary.
 
-Coordinate-plane rotations preserve recognized Earth-center markers.
-Unmarked compatible ecliptic inputs retain historical heliocentric behavior
-and are translated to Earth before rotation. This compatibility rule is why a
-center must be recorded rather than inferred from three numbers.
+Adapters do not make ambiguous values safe. Choose the adapter matching the
+source object, and preserve its documented `coordinate_keywords`,
+`unit_keywords`, and center markers. An unlabelled array of three numbers does
+not identify its origin, axes, or unit.
 
-This page defines the boundary between the two surfaces; it does not prescribe
-one calculation. The [time conversion](../../guides/time/),
+Coordinate-plane rotations inside the integrated API preserve recognized
+Earth-center markers. Unmarked integrated ecliptic inputs retain the
+historical heliocentric convention and are translated to Earth before
+rotation. This compatibility rule is why a center must be recorded rather
+than inferred from the numbers.
+
+This page defines the representation boundary; it does not prescribe one
+calculation. Start with [Choosing an API Surface](../../start-here/api-surfaces/),
+then use the [time conversion](../../guides/time/),
 [frame transformation](../../guides/frames/), and
-[Keplerian elements](../../guides/kepler/) guides show concrete workflows.
+[Keplerian elements](../../guides/kepler/) guides for concrete workflows.

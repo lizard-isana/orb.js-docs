@@ -1,6 +1,6 @@
 ---
 title: v2.4.1 から v3.1 へ移行する
-description: 配布を変更し、意図的な数値変更を確認し、構造化 API を段階的に採用します。
+description: 配布を変更し、意図的な数値変更を確認し、モジュールAPIを段階的に採用します。
 target: manual
 apiVersion: "3.2"
 contentType: migration
@@ -19,13 +19,13 @@ sourceSections:
 と凍結済み [`v2` ブランチ](https://github.com/lizard-isana/orb.js/tree/v2)を使ってください。
 
 v3.1 は同期的な `Orb.*` を保ちながら数値・意味上の問題を修正します。アップグレードに
-構造化 API への全面書き換えは不要です。
+モジュールAPIへの全面書き換えは不要です。
 
 ## 推奨手順
 
 1. 読み込み方法だけ変更し、既存の `Orb.*` 呼び出しを保つ。
 2. アプリケーションの数値テストを行い、下記の変更を確認する。
-3. 明示的 metadata、現代的変換、イベント探索、厳密検証が必要な部分だけ構造化サブパスを使う。
+3. 明示的metadata、現代的変換、イベント探索、厳密検証が必要な部分だけモジュールサブパスを使う。
 
 この順序で、配布の問題と天文計算の変更を分けられます。
 
@@ -50,7 +50,7 @@ v2 と v3.1 のファイルを混在させないでください。
 | v2 ファイル | v3.1 の置き換え先 |
 |---|---|
 | `orb.v2.js` | package root または `dist/orb.js` |
-| `orb-core.v2.js` | package root。構造化 helper は `/time`、`/frames`、`/geodesy`、`/vocab` |
+| `orb-core.v2.js` | package root。モジュールhelperは`/time`、`/frames`、`/geodesy`、`/vocab` |
 | `orb-planetary.v2.js` | package root。完全版 VSOP は任意の subpath |
 | `orb-satellite.v2.js` | package root または `/sgp4` |
 | `orb-data-loader.v2.js` | `fetch`、dynamic `import()`、platform loader |
@@ -75,13 +75,13 @@ package root に残ります。次は意図的な変更です。
 2026-07-18T12:00:00Z の火星 RA/Dec は歳差により v2.4.1 から約0.40°、東京の月の仰角は
 日周視差により約1°変わる場合があります。変更規模の例で、誤差範囲ではありません。
 
-曖昧な互換観測入力は推測せず例外になります。`Orb.NutationAndObliquity`、metadata global、
+曖昧な従来形式の観測入力は推測せず例外になります。`Orb.NutationAndObliquity`、metadata global、
 内部 `Orb.Terms` は公開しません。個別関数と package metadata を使います。
 
-## 必要な部分だけ構造化 API へ
+## 必要な部分だけモジュールAPIへ
 
-構造化 ESM は `AstroInstant`、ラジアン、km、km/s、明示状態を使います。補正は opt-in で、
-互換呼び出しを暗黙に変えません。[API サーフェスの選択](../../start-here/api-surfaces/)から始め、
+モジュールAPIのESMサブパスは`AstroInstant`、ラジアン、km、km/s、明示状態を使います。補正はopt-inで、
+統合APIの呼び出しを暗黙に変えません。[APIサーフェスの選択](../../start-here/api-surfaces/)から始め、
 境界ごとに移行してください。
 
 ## テスト checklist
@@ -92,4 +92,4 @@ package root に残ります。次は意図的な変更です。
 - 太陽距離、惑星／Kepler RA/Dec、月の地平座標、`doy()`、`gmst()` を確認する。
 - snapshot 置換だけでなく threshold と出没前提を再検証する。
 - 衛星では同じ TLE／OMM と時刻を使い、元期からの経過を残す。
-- 構造化観測の光行時間・光行差・大気差を製品ごとに決める。
+- モジュールAPIによる観測の光行時間・光行差・大気差を製品ごとに決める。

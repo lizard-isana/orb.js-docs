@@ -16,7 +16,7 @@ or observational effect applied to that base result. Naming both is more
 useful than calling a result simply “apparent” or “accurate,” because those
 words do not identify which effects are present.
 
-Structured observation defaults to IAU 2006/2000B frame transforms and
+Module-API observation defaults to IAU 2006/2000B frame transforms and
 topocentric vector subtraction. Topocentric means that the direction is
 measured from the observer rather than Earth's center. The default result is
 geometric and airless: light time, aberration, refraction, and provenance
@@ -26,7 +26,7 @@ Light time accounts for the time taken by light to travel from the target;
 annual aberration accounts for the observer's velocity with Earth around the
 Sun; atmospheric refraction estimates bending by the atmosphere. They are
 independently opt-in. Refraction input uses pressure in hPa and temperature in
-degrees Celsius. Compatible calls do not inherit these structured switches.
+degrees Celsius. Integrated-API calls do not inherit these module switches.
 
 The observer pipeline does not implement diurnal aberration, gravitational
 light deflection, or polar motion. Other absent environmental effects include

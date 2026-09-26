@@ -91,6 +91,19 @@ terms that are not ordinary JavaScript vocabulary.
 
 ## Examples and terminology
 
+- Name the two public calculation routes by responsibility: **Integrated API
+  (`Orb.*`)** and **Module API (subpaths)**; in Japanese, **統合API
+  （`Orb.*`）** and **モジュールAPI（サブパス）**.
+- The integrated API assembles a supported task path and handles its documented
+  models, time processing, coordinate conventions, units, and recognized
+  conversions. The module API exposes stages for the caller to combine and
+  makes the caller responsible for their consistency.
+- Do not present these routes as simple versus accurate, old versus new, or
+  beginner versus expert. Accuracy depends on the selected model, data,
+  corrections, input quality, validity range, and tolerance.
+- Reserve **compatible** for lifecycle and backward-compatibility statements,
+  and **structured** for the shape of a value or result. Do not use either as
+  the public name of an API route.
 - Introduce code examples with the task and input meaning, not just the API
   name.
 - Explain important output fields and units after the example.

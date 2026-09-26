@@ -13,7 +13,7 @@ translationStatus: complete
 
 時刻系（time scale）は、一つの瞬間に数値としての時刻座標を与える規約です。市民時の
 表記、地球回転、一様な力学計算では必要な性質が異なるため、天文モデルは複数の時刻系を
-使います。構造化APIではその役割を明示します。
+使います。モジュールAPIではその役割を明示します。
 
 | 時刻系 | orb.js での役割 |
 |---|---|
@@ -21,7 +21,7 @@ translationStatus: complete
 | UT1（世界時UT1） | 地球の回転角。UTCと`dut1`から導出 |
 | TT（地球時） | 天体暦・力学モデルの評価 |
 
-互換パッケージルートは、入力時刻をJavaScriptの`Date`で表します。構造化サブパスは、不変の
+統合package rootは、入力時刻をJavaScriptの`Date`で表します。モジュールsubpathは、不変の
 2分割TTユリウス日と市民時との相互運用に必要なUTC／Unix表現を持つ`AstroInstant`で表します。
 
 `dut1` は UT1−UTC（秒）で、既定値は0、指定範囲は −0.9〜+0.9秒です。orb.js は

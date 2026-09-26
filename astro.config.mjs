@@ -51,7 +51,7 @@ export default defineConfig({
           translations: { ja: 'orb.jsの基本構造' },
           items: [
             { label: 'Model Map', translations: { ja: '構造マップ' }, slug: 'concepts' },
-            { label: 'API Surfaces', translations: { ja: 'API surface' }, slug: 'concepts/composition' },
+            { label: 'Integrated and Module APIs', translations: { ja: '統合APIとモジュールAPI' }, slug: 'concepts/composition' },
             { label: 'Time Representation', translations: { ja: '時刻の表現' }, slug: 'concepts/time' },
             { label: 'Frames and Centers', translations: { ja: '座標系と中心' }, slug: 'concepts/frames-centers' },
             { label: 'Units and State', translations: { ja: '単位と状態' }, slug: 'concepts/units-state' },

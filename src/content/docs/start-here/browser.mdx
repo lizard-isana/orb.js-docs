@@ -1,6 +1,6 @@
 ---
 title: Browser Usage
-description: Load the compatible UMD build and check the supported browser baseline.
+description: Load the integrated UMD build and check the supported browser baseline.
 target: manual
 apiVersion: "3.2"
 contentType: orientation
@@ -12,7 +12,7 @@ sourceSections:
   - readme.browser
 ---
 
-The complete classic browser build is `dist/orb.js`. It exposes the compatible
+The complete classic browser build is `dist/orb.js`. It exposes the integrated
 API as `window.Orb`:
 
 ```html
@@ -22,8 +22,8 @@ API as `window.Orb`:
 </script>
 ```
 
-Pin the package version in production. The UMD build includes the compatible
-`Orb.*` surface and compatibility diagnostic, but not the structured ESM
+Pin the package version in production. The UMD build includes the integrated
+`Orb.*` surface and compatibility diagnostic, but not the module-API ESM
 subpaths or optional full VSOP87A tables.
 
 ## Preflight
@@ -57,6 +57,6 @@ Safari 15.4+, Chrome for Android 92+, and Firefox for Android 90+. IE 11,
 EdgeHTML, Opera Mini, KaiOS 2.5, and older browsers are unsupported. Embedded
 web views are not guaranteed separately.
 
-Use a package-aware bundler for structured subpaths. Native bare imports need
+Use a package-aware bundler for module subpaths. Native bare imports need
 an import map or URL mapping; direct CDN ESM subpath loading is not a supported
 entry path in 3.2.0.

@@ -15,18 +15,19 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 orb.jsは、JavaScriptから天体位置、座標変換、観測地点からの方向、イベント、
 軌道を計算します。公開APIには、ライブラリを読み込んで呼び出すための相互補完的な
-二つの入口があります。既存アプリケーションでは互換`Orb.*` APIを維持できます。
-新しい計算では構造化サブパスを使い、時刻系・座標系・原点・単位・数値モデル・
-任意の補正を明示できます。
+二つの入口があります。統合APIの`Orb.*`は対応する規約を内部で調整し、目的別の
+結果まで計算します。既存アプリケーションも、この経路をそのまま維持できます。
+モジュールAPIは、明示的な状態、モデル、補正、中間値が必要な場合に、利用者が
+subpathを組み合わせます。
 
 <CardGrid>
   <LinkCard title="インストール" href="./installation/" description="対象バージョンを固定し、読み込み方法を選びます。" />
   <LinkCard title="クイックスタート" href="./quick-start/" description="3.2.0を導入し、明示的なAstroInstantを作ります。" />
-  <LinkCard title="APIを選ぶ" href="./api-surfaces/" description="互換Orb.*と構造化サブパスを比較します。" />
-  <LinkCard title="ブラウザで使う" href="./browser/" description="UMDの読み込みと構造化APIのバンドルを確認します。" />
+  <LinkCard title="APIを選ぶ" href="./api-surfaces/" description="統合Orb.*とモジュールsubpathを比較します。" />
+  <LinkCard title="ブラウザで使う" href="./browser/" description="統合UMDの読み込みとモジュールAPIのbundleを確認します。" />
 </CardGrid>
 
-二つのAPIは併用できます。既存のパッケージルート呼び出しを保ち、明示的な契約が
-必要な部分だけ構造化モジュールへ移行できます。天文用語に不慣れな場合は、まず
+二つのAPIは併用できます。統合package rootの呼び出しを保ち、明示的な契約が
+必要な部分だけモジュール関数へ移行できます。天文用語に不慣れな場合は、まず
 目的に合うガイドを選んでください。各ガイドから、結果の解釈に必要な基本概念へ
 移動できます。

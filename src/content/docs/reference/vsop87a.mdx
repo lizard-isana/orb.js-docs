@@ -17,7 +17,7 @@ VSOP87A is a planetary theory represented here by coefficient tables used to
 calculate heliocentric planet positions. These modules contain data rather
 than callable position functions. Import only the planet needed by an
 application, for example `@lizard-isana/orb/vsop87a/saturn`, register that
-object with the compatible VSOP registry, and then request the full table from
+object with the integrated VSOP registry, and then request the full table from
 the corresponding planet constructor. Full tables reduce series truncation;
 they do not add observational corrections. They are intentionally absent from
 the default UMD bundle.

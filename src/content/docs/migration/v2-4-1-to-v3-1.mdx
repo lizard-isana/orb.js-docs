@@ -1,6 +1,6 @@
 ---
 title: v2.4.1 to v3.1 Migration
-description: Change distribution, review intentional numerical changes, and adopt structured APIs incrementally.
+description: Change distribution, review intentional numerical changes, and adopt module APIs incrementally.
 target: manual
 apiVersion: "3.2"
 contentType: migration
@@ -20,13 +20,13 @@ have additional differences. If migration is postponed, pin the immutable
 frozen [`v2` branch](https://github.com/lizard-isana/orb.js/tree/v2).
 
 v3.1 keeps familiar synchronous `Orb.*` calls while correcting numerical and
-semantic issues. A rewrite to structured APIs is not required to upgrade.
+semantic issues. A rewrite to module APIs is not required to upgrade.
 
 ## Recommended sequence
 
 1. Change only how the library is loaded; keep existing `Orb.*` calls.
 2. Run application-level numerical tests and review the changes below.
-3. Adopt structured subpaths only where explicit metadata, modern transforms,
+3. Adopt module subpaths only where explicit metadata, modern transforms,
    event searches, or stricter validation are useful.
 
 This order separates packaging failures from astronomical changes.
@@ -55,7 +55,7 @@ with v3.1.
 | v2 file | v3.1 replacement |
 |---|---|
 | `orb.v2.js` | package root or `dist/orb.js` |
-| `orb-core.v2.js` | package root; structured helpers under `/time`, `/frames`, `/geodesy`, `/vocab` |
+| `orb-core.v2.js` | package root; module helpers under `/time`, `/frames`, `/geodesy`, `/vocab` |
 | `orb-planetary.v2.js` | package root; optional full VSOP modules are subpaths |
 | `orb-satellite.v2.js` | package root or `/sgp4` |
 | `orb-data-loader.v2.js` | host `fetch`, dynamic `import()`, or another platform loader |
@@ -78,7 +78,7 @@ are intentional:
 | `Time.doy()` | sometimes string/local-time affected | UTC number |
 | `Time.gmst()` | apparent sidereal time under a misleading name | deprecated alias of `gast()`; use `gmst82()` for IAU 1982 mean sidereal time |
 
-At 2026-07-18T12:00:00Z, accumulated precession changes the compatible Mars
+At 2026-07-18T12:00:00Z, accumulated precession changes integrated-API Mars
 RA/Dec by about 0.40° relative to v2.4.1. Tokyo Moon elevation can change by
 about 1° because v3.1 applies diurnal parallax. These illustrate scale, not an
 error bound or compatibility guarantee.
@@ -88,11 +88,11 @@ guessed. `Orb.NutationAndObliquity`, metadata globals `VERSION`, `AUTHOR`, and
 `LICENSE`, and internal `Orb.Terms` are not public v3.1 exports. Use separate
 nutation/obliquity functions and package metadata.
 
-## Adopt structured APIs where useful
+## Adopt module APIs where useful
 
-Structured ESM subpaths use `AstroInstant`, radians, km, km/s, and explicit
+Module ESM subpaths use `AstroInstant`, radians, km, km/s, and explicit
 state metadata. Their observation corrections are opt-in and never silently
-change compatible calls. Start with [Choosing an API Surface](../../start-here/api-surfaces/)
+change integrated calls. Start with [Choosing an API Surface](../../start-here/api-surfaces/)
 and migrate one boundary at a time.
 
 ## Test checklist
@@ -104,5 +104,5 @@ and migrate one boundary at a time.
   `Time.doy()`, and `Time.gmst()`.
 - Revalidate thresholds and rise/set assumptions instead of only replacing snapshots.
 - For satellites, reuse the same TLE/OMM and instant and retain epoch age.
-- If adopting structured observation, decide light time, aberration, and
+- If adopting module-API observation, decide light time, aberration, and
   refraction for each product.
