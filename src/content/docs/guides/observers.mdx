@@ -1,6 +1,6 @@
 ---
-title: Observer Calculations
-description: Compute compatible or structured topocentric directions from a WGS-84 site.
+title: Calculating Apparent Positions
+description: Compute geometric or corrected apparent directions from a WGS-84 observing site.
 target: manual
 apiVersion: "3.2"
 contentType: guide
@@ -18,11 +18,30 @@ sourceSections:
 import { Code } from '@astrojs/starlight/components';
 import example from '../../../../examples/3.2.0/observer/observe-sun.mjs?raw';
 
-This guide calculates where a target appears from a specified place on Earth.
-The astronomical result is a topocentric horizontal direction: azimuth around
-the local horizon, elevation above or below it, and the observer-to-target
-range. “Topocentric” means that the observing site, rather than Earth's
-center, is the origin.
+## What this guide calculates
+
+This guide calculates where a celestial body appears from a specified place
+on Earth at a specified time. The astronomical result is a topocentric
+horizontal direction: azimuth around the local horizon, elevation above or
+below it, and the observer-to-target range. “Topocentric” means that the
+observing site, rather than Earth's center, is the origin.
+
+In astronomy, an *apparent position* is a direction after the observational
+effects required for a particular use have been applied. It is not one
+universal correction level. orb.js can return a geometric, airless direction
+or apply selected light-time, annual-aberration, and atmospheric-refraction
+corrections. Record those choices whenever the distinction matters.
+
+| Input | Meaning |
+|---|---|
+| observing site | WGS-84 geodetic latitude, longitude, and height |
+| target body | a body model that can provide a position at the requested instant |
+| time | `AstroInstant` for the structured API, or `Date` for the compatible API |
+| correction options | the observational effects to include rather than assume |
+
+The result uses azimuth measured from north toward east and elevation measured
+from the local horizon. A positive elevation is above the horizon. Angles are
+radians in the structured API and degrees in the compatible API.
 
 ## Structured observation
 
@@ -34,10 +53,21 @@ and refraction, then requests provenance metadata.
 
 The input is a WGS-84 latitude, longitude, and height; a structured body model;
 and an `AstroInstant`. The result's angles are radians. `range` is
-observer-to-target distance in km;
-`geocentricDistance` is Earth-center-to-target distance. Without the options
-object, the result uses IAU 2006/2000B frame transforms and topocentric vector
-subtraction but remains geometric and airless.
+observer-to-target distance in km; `geocentricDistance` is Earth-center-to-target
+distance. Without the options object, the result uses IAU 2006/2000B frame
+transforms and topocentric vector subtraction but remains geometric and
+airless.
+
+The example enables three effects explicitly:
+
+- `lightTime` evaluates where the body was when the observed light left it;
+- `aberration` applies annual aberration caused by Earth's orbital velocity;
+- `refraction` raises the modeled elevation according to the supplied pressure
+  and temperature.
+
+With `meta: true`, the result also describes applied corrections, omitted
+effects, models, and sources. This is the preferred way to preserve how an
+apparent position was produced.
 
 `sunEpv00` is an optional Earth/Sun model based on the ERFA EPV00 series fitted
 to JPL DE405. It declares a 1900–2100 validity range and approximately
@@ -52,3 +82,23 @@ plain `{ ra, dec }` direction in hours/degrees is treated as infinitely far
 away. The returned `atmospheric_refraction` is not added to `elevation`.
 
 Ambiguous coordinate or unit combinations throw instead of being guessed.
+
+The compatible result follows the established package-root contract. It does
+not expose the same correction switches or provenance metadata as the
+structured observer. Use the structured API when correction choices and their
+record are part of the calculation contract.
+
+## Interpreting the result
+
+- `azimuth` identifies the compass direction around the local horizon.
+- `elevation` identifies angular height; it is geometric unless refraction was
+  requested in the structured API.
+- `range` is the distance from the observing site, while
+  `geocentricDistance` is measured from Earth's center.
+- Right ascension and declination in the structured result describe the
+  calculated line of sight; they are not a replacement for recording the
+  correction settings.
+
+For the geocentric or heliocentric body position used before this observing
+step, see [Sun, Moon, and planets](../positions/). For the two time input
+models, see [Time scale conversion](../time/).

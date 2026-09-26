@@ -1,5 +1,5 @@
 ---
-title: Sun, Moon, and Planet Positions
+title: Sun, Moon, and Planets
 description: Compute compatible equatorial and ecliptic positions with explicit units.
 target: manual
 apiVersion: "3.2"
@@ -20,11 +20,19 @@ import example from '../../../../examples/3.2.0/compatible/positions.mjs?raw';
 ## What this guide calculates
 
 This guide calculates the direction and distance of the Sun, Moon, and Mars at
-one fixed time. The input is a JavaScript `Date`. The main output uses
-equatorial coordinates: right ascension measures angle eastward along the
-celestial equator and is returned in hours; declination measures angle north
-or south of that equator and is returned in degrees. Distance is au for the
-Sun and planets and kilometers for the Moon.
+one fixed time. It answers a geocentric or heliocentric position question; it
+does not yet answer where the body appears from a particular observing site.
+For that second step, continue to [Calculating apparent positions](../observers/).
+
+The input is a JavaScript `Date`. Use a timestamp with `Z` or an explicit UTC
+offset so the intended instant is unambiguous. The compatible API performs the
+time-scale handling required by each model internally. See
+[Time scale conversion](../time/) when combining it with structured subpaths.
+
+The principal output uses equatorial coordinates. Right ascension measures
+angle eastward along the celestial equator and is returned in hours;
+declination measures angle north or south of that equator and is returned in
+degrees. Distance is au for the Sun and planets and kilometers for the Moon.
 
 The compatible package root is the shortest path to Sun, Moon, and planet
 positions. It accepts JavaScript `Date` and uses method-specific astronomy
@@ -36,15 +44,22 @@ The logged `sun`, `moon`, and `mars` objects each contain `ra`, `dec`, and
 `distance`. Do not combine the distances until their different units have
 been converted.
 
-`radec()` returns right ascension in hours, declination in degrees, and a
-distance. Sun and planets use au; Moon distance is km. Planet `radec()` is
-geocentric and referred to the equinox of date. Planet `xyz()` is heliocentric
-ecliptic J2000 in au.
+## Choose the coordinate result
 
-`Orb.Luna` and `Orb.Moon` are aliases. `Luna.latlng()` returns ecliptic
-longitude/latitude of date in degrees and distance in km; `Luna.xyz()` returns
-an Earth-centered ecliptic vector of date in km. `parallax()` is degrees and
-`phase()` is days since the computed new moon at or before the input.
+| Method | Center and coordinate system | Units | Typical use |
+|---|---|---|---|
+| `radec()` | geocentric equatorial coordinates of date | right ascension hours, declination degrees | a sky direction before applying a specific observing site |
+| planet `xyz()` | heliocentric ecliptic J2000 rectangular coordinates | au | a planet's position relative to the Sun |
+| `Luna.latlng()` | geocentric ecliptic coordinates of date | longitude/latitude degrees, distance km | lunar ecliptic longitude, latitude, and distance |
+| `Luna.xyz()` | geocentric ecliptic rectangular coordinates of date | km | a Moon position vector relative to Earth |
+
+“Geocentric” means Earth center is the origin; “heliocentric” means Sun center
+is the origin. “Of date” means the coordinate axes follow the equinox for the
+requested date, whereas J2000 uses the fixed standard epoch. These results
+must not be combined as vectors until center, axes, epoch, and units agree.
+
+`Orb.Luna` and `Orb.Moon` are aliases. `parallax()` is degrees and `phase()` is
+days since the computed new moon at or before the input.
 
 Compatible planets use the compact VSOP87A data in the default bundle. For
 separately loaded coefficient tables, see [Full VSOP87A](../full-vsop87a/).

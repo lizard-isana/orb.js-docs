@@ -1,0 +1,64 @@
+---
+title: 時刻系の変換
+description: Dateベースの互換APIとAstroInstantベースの構造化APIの間で、同じ時刻を正しく渡します。
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - root.Time
+  - time.AstroInstant
+translationStatus: complete
+sourceSections:
+  - usage.structured-time
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.2.0/time/convert-time-scales.mjs?raw';
+
+## このガイドで変換するもの
+
+一つの物理的な瞬間をorb.jsが使う時刻系で表し、対象APIに合う形で渡します。ここでいう時刻系の
+変換は、表示上のtimezone変換ではありません。UTC・UT1・TTは、市民時、地球回転、力学モデルで
+必要な性質が異なるため、同じ瞬間に異なる数値座標を与えます。
+
+orb.jsには2つの時刻入力契約があります。
+
+| API surface | 時刻入力 | ライブラリが行うこと |
+|---|---|---|
+| `Orb.Sun`や`Orb.Observation`などの互換パッケージルート | JavaScriptの`Date` | UTCと相互運用できる瞬間を受け取り、従来モデルごとに必要な時刻処理を内部で行う |
+| `/observer`・`/frames`・`/events`などの構造化サブパス | `AstroInstant` | UTC・UT1・TTの表現と、任意のUT1−UTC値を保持する |
+
+互換`Orb.*` surface内だけで完結するなら`Date`を使います。構造化サブパスを呼び出す前には
+`AstroInstant`を作ります。どちらも同じISO timestampから始められます。
+
+<Code code={example} lang="js" title="examples/3.2.0/time/convert-time-scales.mjs" />
+
+例では、2つのsurfaceで同じ瞬間を使っています。`Orb.Time.jd()`と`instant.jd('utc')`は
+UTC基準のユリウス日、`Orb.Time.jd_tt()`と`instant.jd('tt')`は天体暦・力学モデルで使う
+TTユリウス日を返します。構造化値はさらに`dut1`を保持するため、`instant.jd('ut1')`で
+地球回転をより正確に表せます。
+
+## 3つの時刻系
+
+| 時刻系 | この計算での意味 | orb.jsが値を得る方法 |
+|---|---|---|
+| UTC（協定世界時） | 市民時timestampと`Date`との相互運用 | ISO文字列、`Date`、Unix millisecondから取得 |
+| UT1（世界時UT1） | 地球の回転角 | UTCと指定された`dut1`から導出 |
+| TT（地球時） | 天体暦・力学モデルの一様な時間引数 | 同梱されたTT−UTCの履歴から導出 |
+
+`dut1`はUT1−UTCを秒で表した値です。固定の定数ではなく、観測によって求められる地球姿勢の
+データです。既定値は0です。地球回転の精度が必要な場合は、対象日に対応する値を渡してください。
+orb.jsは最新の地球姿勢データをdownloadしません。
+
+## 曖昧でない入力を作る
+
+- ISO入力には`Z`または明示的なoffsetを含めます。parserが受理しても、timezoneのない日時は誤読されやすいためです。
+- `AstroInstant.fromDate(date, { dut1 })`または`AstroInstant.from(date, { dut1 })`で、`Date`を構造化値へ変換します。
+- `AstroInstant.fromISO(text, { dut1 })`は市民時timestampから生成します。
+- `AstroInstant.fromJD(value, scale, { dut1 })`はユリウス日から生成します。数値が`utc`・`ut1`・`tt`のどれかを必ず指定します。
+- `instant.toDate()`は互換APIに渡せる`Date`を返します。この`Date`が保持するのはUTC／Unix上の瞬間であり、
+  構造化値の`dut1` metadataではありません。
+
+JavaScriptの`Date`はうるう秒のラベル`23:59:60`を表現できません。継続時間の演算とこの制限は
+[時刻系とAstroInstant](../../concepts/time/)、signatureとerror条件は
+[`/time` APIリファレンス](../../reference/time/)を参照してください。

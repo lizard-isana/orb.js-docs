@@ -1,0 +1,73 @@
+---
+title: Time Scale Conversion
+description: Pass one instant correctly between Date-based compatible APIs and AstroInstant-based structured APIs.
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - root.Time
+  - time.AstroInstant
+translationStatus: complete
+sourceSections:
+  - usage.structured-time
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.2.0/time/convert-time-scales.mjs?raw';
+
+## What this guide converts
+
+This guide represents one physical instant on the time scales used by orb.js
+and passes it to the correct API shape. It is not a conversion between display
+time zones. UTC, UT1, and TT assign different numeric coordinates to the same
+instant because civil time, Earth rotation, and dynamical models have different
+requirements.
+
+orb.js has two time-input contracts:
+
+| API surface | Time input | What the library does |
+|---|---|---|
+| compatible package root, such as `Orb.Sun` and `Orb.Observation` | JavaScript `Date` | accepts a UTC-compatible instant and performs each legacy model's required time handling internally |
+| structured subpaths, such as `/observer`, `/frames`, and `/events` | `AstroInstant` | carries explicit UTC, UT1, and TT projections and an optional UT1−UTC value |
+
+Use a `Date` when staying within the compatible `Orb.*` surface. Create an
+`AstroInstant` before calling structured subpaths. Both can start from the same
+ISO timestamp.
+
+<Code code={example} lang="js" title="examples/3.2.0/time/convert-time-scales.mjs" />
+
+The example uses the same instant in both surfaces. `Orb.Time.jd()` and
+`instant.jd('utc')` produce the UTC-based Julian date. `Orb.Time.jd_tt()` and
+`instant.jd('tt')` produce the TT Julian date used by ephemeris and dynamical
+models. The structured value additionally retains `dut1`, so
+`instant.jd('ut1')` can represent Earth rotation more accurately.
+
+## The three time scales
+
+| Scale | Meaning in this calculation | How orb.js obtains it |
+|---|---|---|
+| UTC (Coordinated Universal Time) | civil timestamp and `Date` interoperability | read from the ISO string, `Date`, or Unix milliseconds |
+| UT1 (Universal Time 1) | Earth-rotation angle | UTC plus the supplied `dut1` value |
+| TT (Terrestrial Time) | uniform argument for ephemerides and dynamics | derived using the packaged TT−UTC history |
+
+`dut1` is UT1−UTC in seconds. It is an observed Earth-orientation value,
+not a constant predicted by the library. The default is zero; supply a value
+appropriate to the requested date when Earth-rotation accuracy requires it.
+orb.js does not download current Earth-orientation data.
+
+## Constructing an unambiguous input
+
+- Include `Z` or an explicit offset in ISO input. A date-time string without a
+  clear zone is easy to misread even where a parser accepts it.
+- `AstroInstant.fromDate(date, { dut1 })` and `AstroInstant.from(date,
+  { dut1 })` convert a `Date` into the structured value.
+- `AstroInstant.fromISO(text, { dut1 })` starts from a civil timestamp.
+- `AstroInstant.fromJD(value, scale, { dut1 })` starts from a Julian date;
+  always state whether that number is `utc`, `ut1`, or `tt`.
+- `instant.toDate()` returns a `Date` for a compatible API. That `Date` carries
+  the UTC/Unix instant, not the structured value's `dut1` metadata.
+
+JavaScript `Date` cannot represent the leap-second label `23:59:60`. For
+duration arithmetic and this limitation, see
+[Time scales and AstroInstant](../../concepts/time/). For signatures and error
+conditions, see the [`/time` API reference](../../reference/time/).

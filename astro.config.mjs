@@ -64,8 +64,9 @@ export default defineConfig({
           translations: { ja: 'ガイド' },
           items: [
             { label: 'Guide Map', translations: { ja: 'ガイド一覧' }, slug: 'guides' },
-            { label: 'Positions', translations: { ja: '天体の位置' }, slug: 'guides/positions' },
-            { label: 'Observers', translations: { ja: '観測地点' }, slug: 'guides/observers' },
+            { label: 'Time Scale Conversion', translations: { ja: '時刻系の変換' }, slug: 'guides/time' },
+            { label: 'Sun, Moon, and Planets', translations: { ja: '太陽・月・惑星' }, slug: 'guides/positions' },
+            { label: 'Apparent Positions', translations: { ja: '天体の視位置' }, slug: 'guides/observers' },
             { label: 'Keplerian Elements', translations: { ja: 'ケプラー軌道要素' }, slug: 'guides/kepler' },
             { label: 'Two-Body Propagation', translations: { ja: '二体問題の状態伝播' }, slug: 'guides/two-body' },
             { label: 'SGP4', slug: 'guides/sgp4' },

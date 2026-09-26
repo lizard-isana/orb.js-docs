@@ -53,7 +53,7 @@ const requiredSlugs = [
   'start-here/api-surfaces', 'start-here/browser', 'concepts', 'concepts/time',
   'concepts/frames-centers', 'concepts/units-state', 'concepts/models-corrections',
   'concepts/accuracy-provenance', 'concepts/composition', 'guides',
-  'guides/positions', 'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sgp4',
+  'guides/time', 'guides/positions', 'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sgp4',
   'guides/events', 'guides/full-vsop87a', 'guides/errors-reproducibility', 'reference',
   'reference/package-root', 'reference/compatibility', 'reference/time',
   'reference/frames', 'reference/geodesy', 'reference/vocab', 'reference/kepler',
