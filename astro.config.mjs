@@ -47,16 +47,16 @@ export default defineConfig({
           ]
         },
         {
-          label: 'Core Concepts',
-          translations: { ja: '基本概念' },
+          label: 'orb.js Model',
+          translations: { ja: 'orb.jsの基本構造' },
           items: [
-            { label: 'Concept Map', translations: { ja: '概念マップ' }, slug: 'concepts' },
-            { label: 'Time Scales', translations: { ja: '時刻系' }, slug: 'concepts/time' },
+            { label: 'Model Map', translations: { ja: '構造マップ' }, slug: 'concepts' },
+            { label: 'API Surfaces', translations: { ja: 'API surface' }, slug: 'concepts/composition' },
+            { label: 'Time Representation', translations: { ja: '時刻の表現' }, slug: 'concepts/time' },
             { label: 'Frames and Centers', translations: { ja: '座標系と中心' }, slug: 'concepts/frames-centers' },
             { label: 'Units and State', translations: { ja: '単位と状態' }, slug: 'concepts/units-state' },
             { label: 'Models and Corrections', translations: { ja: 'モデルと補正' }, slug: 'concepts/models-corrections' },
-            { label: 'Accuracy and Provenance', translations: { ja: '精度とprovenance' }, slug: 'concepts/accuracy-provenance' },
-            { label: 'API Composition', translations: { ja: 'APIの合成' }, slug: 'concepts/composition' }
+            { label: 'Accuracy and Provenance', translations: { ja: '精度とprovenance' }, slug: 'concepts/accuracy-provenance' }
           ]
         },
         {
@@ -65,6 +65,8 @@ export default defineConfig({
           items: [
             { label: 'Guide Map', translations: { ja: 'ガイド一覧' }, slug: 'guides' },
             { label: 'Time Scale Conversion', translations: { ja: '時刻系の変換' }, slug: 'guides/time' },
+            { label: 'Frame Transformation', translations: { ja: '座標系の変換' }, slug: 'guides/frames' },
+            { label: 'Geodetic Conversion', translations: { ja: '測地座標の変換' }, slug: 'guides/geodesy' },
             { label: 'Sun, Moon, and Planets', translations: { ja: '太陽・月・惑星' }, slug: 'guides/positions' },
             { label: 'Apparent Positions', translations: { ja: '天体の視位置' }, slug: 'guides/observers' },
             { label: 'Keplerian Elements', translations: { ja: 'ケプラー軌道要素' }, slug: 'guides/kepler' },

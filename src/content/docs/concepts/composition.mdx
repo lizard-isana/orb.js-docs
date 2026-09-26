@@ -1,6 +1,6 @@
 ---
-title: Compatible and Structured Composition
-description: Move deliberately between legacy-shaped objects and explicit structured states.
+title: API Surfaces and Composition
+description: Understand the compatible package root, structured subpaths, and the adapters between them.
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -16,10 +16,17 @@ sourceSections:
   - usage.compatible-helpers
 ---
 
-Composition means connecting outputs and inputs from different API surfaces
-without losing their astronomical meaning. An application does not need an
-all-at-once rewrite. Keep compatible calls at existing boundaries and adopt
-structured modules where explicit state metadata or corrections are valuable.
+orb.js exposes two complementary library surfaces. The compatible package root
+retains the established `Orb.*` classes, JavaScript `Date` inputs, and
+method-specific astronomy units. Structured subpaths use explicit imports,
+`AstroInstant`, standardized units, controlled vocabulary, and state metadata.
+Neither surface is merely a shorter spelling of the other.
+
+Composition means connecting values from these surfaces without losing their
+astronomical meaning. An application does not need an all-at-once rewrite.
+Compatible calls can remain at established boundaries while structured
+modules are adopted where explicit state metadata or correction choices are
+valuable.
 
 An adapter is a small JavaScript wrapper that presents an existing object
 through another interface. The `/frames` adapters wrap supported package-root
@@ -33,7 +40,7 @@ Unmarked compatible ecliptic inputs retain historical heliocentric behavior
 and are translated to Earth before rotation. This compatibility rule is why a
 center must be recorded rather than inferred from three numbers.
 
-Prefer structured state conversion for new code, especially around circular or
-equatorial Keplerian singularities. The older `Orb.Cartesian` convention can
-produce `NaN` angular fields there; structured `stateToElements()` defines how
-the remaining longitude is carried.
+This page defines the boundary between the two surfaces; it does not prescribe
+one calculation. The [time conversion](../../guides/time/),
+[frame transformation](../../guides/frames/), and
+[Keplerian elements](../../guides/kepler/) guides show concrete workflows.

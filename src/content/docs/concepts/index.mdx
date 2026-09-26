@@ -1,22 +1,24 @@
 ---
-title: Core Concepts
-description: Shared astronomical contracts used across orb.js APIs.
+title: How orb.js Represents Astronomy
+description: The library-wide data model and contracts shared by orb.js APIs.
 target: manual
 apiVersion: "3.2"
 contentType: concept
 translationStatus: complete
 ---
 
-These pages introduce the astronomy and data-model terms reused across many
-APIs. They explain how orb.js represents each concept and why it affects a
-result; they do not attempt to derive the underlying astronomy:
+These pages describe the library-wide model: how orb.js represents an instant,
+a coordinate state, a numerical model, and the provenance of a result. They
+define shared nouns and invariants, rather than teaching a calculation or
+deriving the underlying astronomy.
 
-- [UTC, UT1, TT, and `AstroInstant`](./time/);
+- [compatible and structured API surfaces](./composition/);
+- [time representation with UTC, UT1, TT, `Date`, and `AstroInstant`](./time/);
 - [frames, centers, and origins](./frames-centers/);
 - [units, state vectors, and geodesy](./units-state/);
 - [numerical models and optional corrections](./models-corrections/);
-- [accuracy, validity, and provenance](./accuracy-provenance/); and
-- [composing compatible objects with structured functions](./composition/).
+- [accuracy, validity, and provenance](./accuracy-provenance/).
 
-Use these concepts to interpret a result before choosing a function from the
+For an input-to-output procedure with executable code, use the
+[Guides](../guides/). For exact signatures and fields, use the
 [API Reference](../reference/).

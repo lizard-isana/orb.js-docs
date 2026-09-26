@@ -1,6 +1,6 @@
 ---
-title: 座標系・中心・原点
-description: 軸の向きと座標の原点を分けて明示します。
+title: 座標系・中心・原点の表現
+description: orb.jsが座標軸の向きと物理的な原点をどう記録するかを理解します。
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -8,8 +8,6 @@ apiEntries:
   - frames.makeState
   - frames.transform
 translationStatus: complete
-sourceSections:
-  - usage.structured-frames
 ---
 
 座標系（coordinate frame）は座標軸の向きを、centerは位置を測る物理的な原点を
@@ -28,3 +26,6 @@ IAU 1982地球回転を使います。
 
 互換座標は `coordinate_keywords`、`center_keywords`、`origin` などを使います。
 これらを維持し、地心黄道ベクトルを太陽中心と誤認して二重に平行移動しないでください。
+
+実行可能なコードで状態を変換する手順は
+[座標系の変換](../../guides/frames/)を参照してください。

@@ -46,6 +46,10 @@ for (const entry of entries) {
   for (const id of entry.data.sourceSections ?? []) {
     assert.ok(validSourceSections.has(id), `${entry.file}: unknown source section ${id}`);
   }
+  if (entry.data.contentType === 'concept') {
+    assert.ok(!entry.source.includes('<Code'), `${entry.file}: executable examples belong in guides, not concepts`);
+    assert.ok(!entry.source.includes('examples/'), `${entry.file}: example source belongs in guides, not concepts`);
+  }
 }
 
 const requiredSlugs = [
@@ -53,7 +57,8 @@ const requiredSlugs = [
   'start-here/api-surfaces', 'start-here/browser', 'concepts', 'concepts/time',
   'concepts/frames-centers', 'concepts/units-state', 'concepts/models-corrections',
   'concepts/accuracy-provenance', 'concepts/composition', 'guides',
-  'guides/time', 'guides/positions', 'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sgp4',
+  'guides/time', 'guides/frames', 'guides/geodesy', 'guides/positions',
+  'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sgp4',
   'guides/events', 'guides/full-vsop87a', 'guides/errors-reproducibility', 'reference',
   'reference/package-root', 'reference/compatibility', 'reference/time',
   'reference/frames', 'reference/geodesy', 'reference/vocab', 'reference/kepler',

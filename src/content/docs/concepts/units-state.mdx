@@ -1,6 +1,6 @@
 ---
-title: Units, State Vectors, and Geodesy
-description: Interpret angles, distances, velocities, locations, and state vectors.
+title: Unit and State Representation
+description: Understand how orb.js labels angles, distances, velocities, locations, and state vectors.
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -9,8 +9,6 @@ apiEntries:
   - geodesy.geodeticToEcef
   - geodesy.ecefToGeodetic
 translationStatus: complete
-sourceSections:
-  - usage.structured-geodesy
 ---
 
 The package root retains traditional astronomy units: right ascension is often
@@ -35,8 +33,11 @@ structured state uses `r: [x, y, z]` and, when available,
 `v: [vx, vy, vz]`, plus time, frame, and center. Units alone do not make a
 state interchangeable: check all four parts of that contract.
 
-The `/geodesy` subpath provides pure WGS-84 conversions between geodetic
-coordinates, Earth-centered Earth-fixed (ECEF) coordinates, local
+The `/geodesy` subpath represents WGS-84 geodetic coordinates,
+Earth-centered Earth-fixed (ECEF) coordinates, local
 east-north-up (ENU) vectors, and horizontal coordinates. Geodetic latitude and longitude are radians,
 `height` is km, ECEF/ENU vectors are km, and horizontal azimuth/elevation are
 radians. Azimuth is measured from north toward east.
+
+For the input-to-output conversion procedure, see
+[Geodetic and Earth-fixed coordinate conversion](../../guides/geodesy/).

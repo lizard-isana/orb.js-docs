@@ -1,6 +1,6 @@
 ---
-title: Frames, Centers, and Origins
-description: Keep coordinate orientation and coordinate origin explicit.
+title: Frame, Center, and Origin Representation
+description: Understand how orb.js records coordinate orientation and physical origin.
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -8,8 +8,6 @@ apiEntries:
   - frames.makeState
   - frames.transform
 translationStatus: complete
-sourceSections:
-  - usage.structured-frames
 ---
 
 A coordinate frame describes how coordinate axes are oriented. A center
@@ -35,3 +33,6 @@ Compatible coordinate objects instead use fields such as
 `coordinate_keywords`, `center_keywords`, or `origin`. Preserve those markers:
 an Earth-centered ecliptic vector must not be mistaken for a heliocentric one
 and translated a second time.
+
+For a complete state transformation with executable code, see
+[Coordinate frame transformation](../../guides/frames/).

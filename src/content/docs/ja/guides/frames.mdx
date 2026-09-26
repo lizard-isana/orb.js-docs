@@ -1,0 +1,53 @@
+---
+title: 座標系の変換
+description: 構造化した位置と速度を、別の対応座標系で表し直します。
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - frames.makeState
+  - frames.transform
+  - frames.transformationMatrix
+translationStatus: complete
+sourceSections:
+  - usage.structured-frames
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../../examples/3.2.0/frames/transform.mjs?raw';
+
+## このガイドで変換するもの
+
+ある座標軸で表された直交座標の位置と速度を、別の対応座標軸で表し直します。入力と出力は、
+同じ天体、時刻、中心を表します。座標系の変換は基底を変える処理であり、原点を地球から太陽へ移したり、
+時間を進めたりする処理ではありません。
+
+構造化入力は次のfieldを持ちます。
+
+| field | 意味と単位 |
+|---|---|
+| `t` | 日付によって変わる軸を評価する`AstroInstant` |
+| `frame` | 入力座標軸を示す統制語彙 |
+| `center` | 位置ベクトルの物理的な原点 |
+| `r` | km単位の直交位置`[x, y, z]` |
+| `v` | 任意のkm/s単位の直交速度`[vx, vy, vz]` |
+
+## 状態を変換する
+
+例では、地心・J2000赤道座標の状態を作り、当日赤道座標へ変換します。
+
+<Code code={example} lang="js" title="examples/3.2.0/frames/transform.mjs" />
+
+返り値は同じ`AstroInstant`と`center`を維持し、`frame`を`equatorial-of-date`に変更し、
+回転後の`r`と`v`を持ちます。日付依存の回転は状態契約の位置と速度の両方に影響するため、
+速度も位置と一緒に変換します。
+
+`makeState()`は座標系ラベルと有限なベクトル値を検証します。`transform()`は対応経路を選び、
+その経路に必要な歳差、章動、地球回転、局所座標変換を適用します。未知の座標系名や未対応経路は、
+推測した座標を返さずerrorになります。
+
+matrix自体が必要なときだけ`transformationMatrix()`を使います。通常の状態変換では、
+`transform()`が状態metadata全体を維持・検証します。
+
+frame・center・originの意味は[座標系・中心・原点の表現](../../concepts/frames-centers/)、
+対応tokenと変換経路は[`/frames` APIリファレンス](../../reference/frames/)を参照してください。

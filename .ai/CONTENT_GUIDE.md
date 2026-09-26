@@ -67,13 +67,16 @@ being answered.
 Orientation pages answer what orb.js does, which API surface to choose, what
 must be installed, and where to begin.
 
-Concept pages explain shared ideas only as far as required to use orb.js
-correctly. They name the formal concepts and show how the library represents
-them.
+Concept pages explain the orb.js representation model: API surfaces, time
+values, frames and centers, units and states, models and corrections, and
+accuracy/provenance. They define shared terms and invariants, not an
+input-to-output procedure. Identifiers and data shapes are allowed, but
+executable calculation examples belong in guides.
 
-Guides begin with a task. They state the required inputs, the produced result,
-the astronomical assumptions, and then the code. After an example, explain
-how to interpret its output.
+Guides begin with a calculation or programming task. They state the required
+inputs, the produced result, the astronomical assumptions, and then executable
+code. After an example, explain how to interpret its output. A public
+calculation must not be taught only on a concept or reference page.
 
 Reference pages begin with what the module is for and what its principal
 inputs and results mean. Each entry presents purpose, inputs/results,

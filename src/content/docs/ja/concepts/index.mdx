@@ -1,22 +1,21 @@
 ---
-title: 基本概念
-description: orb.js の複数APIで共有する天文計算上の契約。
+title: orb.jsの天文概念モデル
+description: orb.jsのAPI全体で共有するデータモデルと契約。
 target: manual
 apiVersion: "3.2"
 contentType: concept
 translationStatus: complete
 ---
 
-このセクションでは、複数のAPIで共有する天文学とデータモデルの用語を紹介します。
-orb.jsが各概念をどう表現し、なぜ結果に影響するかを説明しますが、天文学上の理論を
-一から導出するものではありません。
+このセクションでは、orb.jsが一つの時刻、座標状態、数値モデル、結果の来歴をどう表現するかを
+説明します。実際の計算手順や天文学上の導出ではなく、複数のAPIで共有する用語と不変条件を扱います。
 
-- [UTC・UT1・TTと`AstroInstant`](./time/)
+- [互換APIと構造化APIのsurface](./composition/)
+- [UTC・UT1・TT・`Date`・`AstroInstant`による時刻の表現](./time/)
 - [座標系・中心天体・原点](./frames-centers/)
 - [単位・状態ベクトル・測地系](./units-state/)
 - [数値モデルとオプション補正](./models-corrections/)
 - [精度・有効範囲・provenance](./accuracy-provenance/)
-- [互換オブジェクトと構造化関数の組み合わせ](./composition/)
 
-結果を解釈する契約をここで確認してから、[APIリファレンス](../reference/)で関数を
-選んでください。
+入力から出力までの手順と実行可能なコードは[ガイド](../guides/)、正確なsignatureとfieldは
+[APIリファレンス](../reference/)を参照してください。

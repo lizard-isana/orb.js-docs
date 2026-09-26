@@ -1,6 +1,6 @@
 ---
-title: 互換 API と構造化 API の合成
-description: 従来形式のオブジェクトと明示的な構造化状態を意図的に接続します。
+title: API surfaceと合成
+description: 互換パッケージルート、構造化サブパス、その間のadapterを理解します。
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -16,9 +16,14 @@ sourceSections:
   - usage.compatible-helpers
 ---
 
-ここでいう合成（composition）は、天文学的な意味を失わずに、異なるAPIサーフェスの
-出力と入力を接続することです。全面的な書き換えは不要です。既存境界では互換呼び出しを保ち、状態メタデータや補正を
-明示したい部分だけ構造化モジュールへ移行できます。
+orb.jsは2つの相補的なlibrary surfaceを公開します。互換パッケージルートは、従来の`Orb.*`
+class、JavaScriptの`Date`入力、methodごとの天文単位を維持します。構造化サブパスは、明示的なimport、
+`AstroInstant`、標準化した単位、統制語彙、状態metadataを使います。両者は、同じAPIの短い書き方と
+長い書き方ではありません。
+
+ここでいう合成（composition）は、天文学的な意味を失わずに、これらのsurfaceの値を接続することです。
+全面的な書き換えは不要です。既存境界では互換呼び出しを保ち、状態metadataや補正を明示したい部分だけ
+構造化モジュールへ移行できます。
 
 アダプター（adapter）は、既存オブジェクトを別のinterfaceとして見せる小さな
 JavaScript wrapperです。`/frames`のアダプターは、対応するパッケージルート天体を
@@ -30,6 +35,6 @@ JavaScript wrapperです。`/frames`のアダプターは、対応するパッ�
 太陽中心規約を保ち、回転前に地心化します。この互換規則があるため、中心を数値から推測
 してはいけません。
 
-新規コードの状態変換、特に円・赤道 Kepler 軌道の特異点では構造化 API を推奨します。
-古い `Orb.Cartesian` の角度欄は `NaN` になり得ますが、`stateToElements()` は残る角へ
-物理的な経度を持たせる規約を定義しています。
+このページは2つのsurfaceの境界を定義し、個々の計算手順は扱いません。実際の接続方法は
+[時刻系の変換](../../guides/time/)、[座標系の変換](../../guides/frames/)、
+[ケプラー軌道要素](../../guides/kepler/)の各ガイドで示します。

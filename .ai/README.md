@@ -7,6 +7,8 @@ site. `AGENT.md` is the short entrypoint; details live here.
   architecture.
 - `CONTENT_GUIDE.md` — audience, terminology, page structure, translation,
   and link rules for public prose.
+- `GUIDE_GAPS.md` — audit of calculations that still need task-oriented,
+  executable guide coverage.
 - `3.2_FINDINGS.md` — documentation-review findings proposed for the orb.js
   3.2 runtime and manual.
 - `STATUS.md` — current milestone, completed work, verification, and next

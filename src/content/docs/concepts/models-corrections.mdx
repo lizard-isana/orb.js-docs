@@ -16,22 +16,11 @@ or observational effect applied to that base result. Naming both is more
 useful than calling a result simply “apparent” or “accurate,” because those
 words do not identify which effects are present.
 
-Structured observation defaults to modern frame transforms and topocentric
-vector subtraction. Topocentric means that the direction is measured from the
-observer rather than Earth's center. The result remains geometric and airless:
-it does not yet model how light propagation or the atmosphere changes the
-direction. Omitting options is
-equivalent to:
-
-```js
-{
-  frameModel: 'iau2006-2000b',
-  lightTime: false,
-  aberration: false,
-  refraction: false,
-  meta: false
-}
-```
+Structured observation defaults to IAU 2006/2000B frame transforms and
+topocentric vector subtraction. Topocentric means that the direction is
+measured from the observer rather than Earth's center. The default result is
+geometric and airless: light time, aberration, refraction, and provenance
+metadata are all omitted unless requested.
 
 Light time accounts for the time taken by light to travel from the target;
 annual aberration accounts for the observer's velocity with Earth around the
@@ -44,3 +33,6 @@ light deflection, or polar motion. Other absent environmental effects include
 atmospheric extinction, light pollution, terrain horizons, and satellite
 optical visibility. A result should claim only the corrections its metadata or
 call options actually establish.
+
+For the correction options and an executable comparison point, see
+[Calculating apparent positions](../../guides/observers/).

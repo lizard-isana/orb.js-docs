@@ -1,0 +1,62 @@
+---
+title: Coordinate Frame Transformation
+description: Re-express a structured position and velocity in another supported coordinate frame.
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - frames.makeState
+  - frames.transform
+  - frames.transformationMatrix
+translationStatus: complete
+sourceSections:
+  - usage.structured-frames
+---
+
+import { Code } from '@astrojs/starlight/components';
+import example from '../../../../examples/3.2.0/frames/transform.mjs?raw';
+
+## What this guide transforms
+
+This guide takes a Cartesian position and velocity expressed on one set of
+coordinate axes and re-expresses the same physical state on another supported
+set of axes. The input and output describe the same object, instant, and
+center. A frame transformation changes the basis; it does not move the origin
+from Earth to the Sun or advance the state in time.
+
+The structured input contains:
+
+| Field | Meaning and unit |
+|---|---|
+| `t` | the `AstroInstant` at which date-dependent axes are evaluated |
+| `frame` | the controlled-vocabulary name of the input axes |
+| `center` | the physical origin of the position vector |
+| `r` | Cartesian position `[x, y, z]` in km |
+| `v` | optional Cartesian velocity `[vx, vy, vz]` in km/s |
+
+## Transform a state
+
+The example creates an Earth-centered J2000 equatorial state and converts it
+to equatorial axes of date.
+
+<Code code={example} lang="js" title="examples/3.2.0/frames/transform.mjs" />
+
+The returned state keeps the same `AstroInstant` and `center`, changes `frame`
+to `equatorial-of-date`, and contains rotated `r` and `v` vectors. A velocity
+must be transformed together with position because date-dependent rotations
+affect both parts of the state contract.
+
+`makeState()` validates the labels and finite vector values before they enter
+the transformation graph. `transform()` selects a supported path and applies
+the documented precession, nutation, Earth-rotation, or local-frame operations
+required by that path. Unknown frame names and unsupported paths throw rather
+than returning a guessed coordinate system.
+
+Use `transformationMatrix()` only when the matrix itself is required. For
+ordinary state conversion, `transform()` preserves and validates the complete
+state metadata.
+
+For the meaning of frame, center, and origin labels, see
+[Frame, center, and origin representation](../../concepts/frames-centers/).
+For exact supported tokens and paths, see the
+[`/frames` API reference](../../reference/frames/).

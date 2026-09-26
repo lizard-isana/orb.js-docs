@@ -1,6 +1,6 @@
 ---
-title: Time Scales and AstroInstant
-description: Understand UTC, UT1, TT, Julian dates, and duration semantics in orb.js.
+title: Time Representation
+description: Understand how orb.js represents one instant across Date, AstroInstant, UTC, UT1, and TT.
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -9,8 +9,6 @@ apiEntries:
   - time.deltaT
   - time.ttMinusUtc
 translationStatus: complete
-sourceSections:
-  - usage.structured-time
 ---
 
 A time scale is a convention for assigning a numeric time coordinate to an
@@ -24,10 +22,10 @@ orb.js keeps their roles explicit in the structured API:
 | UT1 — Universal Time 1 | angle of Earth rotation; derived from UTC plus `dut1` |
 | TT — Terrestrial Time | ephemeris and dynamical model evaluation |
 
-`AstroInstant` stores an immutable two-part TT Julian date while retaining the
-UTC/Unix representation needed for civil-time interoperability. Create one
-from an ISO timestamp, `Date`, Unix milliseconds, or an existing instant.
-`fromJD` and `fromJD2` require the input scale (`utc`, `ut1`, or `tt`).
+The compatible package root represents an input instant as JavaScript `Date`.
+Structured subpaths represent it as `AstroInstant`, which stores an immutable
+two-part TT Julian date while retaining the UTC/Unix representation needed for
+civil-time interoperability.
 
 `dut1` means UT1−UTC in seconds. It defaults to zero and, when supplied, must
 be between −0.9 and +0.9 seconds. This value is observational input; orb.js
@@ -44,3 +42,6 @@ specifically required. `addDays(1)` is exactly 86,400 Unix-like seconds.
 
 `AstroInstant` is an orb.js astronomical time class, not `Temporal.Instant`,
 and it does not require the browser Temporal API.
+
+For construction, conversion, and passing the value into each API surface,
+see [Time scale conversion](../../guides/time/).

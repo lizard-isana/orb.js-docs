@@ -1,6 +1,6 @@
 ---
-title: 単位・状態ベクトル・測地系
-description: 角度、距離、速度、地点、状態ベクトルを解釈します。
+title: 単位と状態の表現
+description: orb.jsが角度、距離、速度、地点、状態ベクトルをどう記録するかを理解します。
 target: manual
 apiVersion: "3.2"
 contentType: concept
@@ -9,8 +9,6 @@ apiEntries:
   - geodesy.geodeticToEcef
   - geodesy.ecefToGeodetic
 translationStatus: complete
-sourceSections:
-  - usage.structured-geodesy
 ---
 
 パッケージルートは従来の天文単位を維持します。赤経は多くの場合に時、角度は主に度、
@@ -24,6 +22,9 @@ sourceSections:
 座標系・中心を組み合わせます。単位だけでは交換可能な状態になりません。
 
 `/geodesy`はWGS-84測地座標、地球中心地球固定座標（ECEF）、観測地点を原点とする
-東・北・上方向（ENU）の局所ベクトル、地平座標を相互変換します。緯度・経度と
+東・北・上方向（ENU）の局所ベクトル、地平座標を表します。緯度・経度と
 方位角・仰角はラジアン、`height`とECEF／ENUベクトルはkmです。方位角は北から
 東向きに測ります。
+
+入力から出力までの変換手順は
+[測地座標と地球固定座標の変換](../../guides/geodesy/)を参照してください。
