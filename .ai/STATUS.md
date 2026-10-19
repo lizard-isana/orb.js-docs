@@ -16,7 +16,7 @@ D4b — Kepler guide clarification (complete)
 - English root and Japanese `/ja/` topology is accepted.
 - GitHub Pages remains disabled until the D4 public-launch gate.
 - Source JSDoc and site prose remain separate; traceable annotations are
-  planned 3.2 work.
+  release-unassigned experimental work.
 
 ## D0 checklist
 
@@ -71,8 +71,8 @@ before treating either warning as a project defect.
 - [x] Display `orb.js 3.1.1` globally and add a version/provenance page.
 - [x] Add source repository and per-page edit links.
 - [x] Verify Pagefind indexes equal English and Japanese page sets.
-- [x] Keep the 3.2 traceable page local-only with independent `next` and
-      `draft` metadata.
+- [x] Keep the traceability experiment page local-only with independent `next`
+      and `draft` metadata.
 - [x] Keep CI verification-only with no deployment workflow.
 
 ## D1 verification

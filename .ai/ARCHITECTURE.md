@@ -24,8 +24,8 @@ API snapshots, search, presentation, and deployment.
 
 Source JSDoc improves implementation readability and may be checked in orb.js,
 but it is not site source. Standard JSDoc tags are preferred. The reserved
-`@orbContract traceable` tag belongs to the planned 3.2 traceable seam and is
-not retrofitted into 3.1.1 for this project.
+`@orbContract traceable` tag belongs to the release-unassigned traceability
+experiment and is not retrofitted into 3.1.1 for this project.
 
 This project is not an astronomy textbook, a source-code annotation site, a
 live IDE, or the future trace-driven educational visualization site.
@@ -198,8 +198,9 @@ treatment does not apply.
 - D3 — complete semantic API reference and runnable-example coverage.
 - D4 — public audit, public repository, Pages deployment, visual/accessibility
   checks, and orb.js link.
-- D5 — reproducible 3.2 prerelease input and traceable documentation after its
-  separate runtime architecture is accepted.
+- D5 — reproducible future-version prerelease input; traceable documentation
+  remains separate until its experiment is accepted and assigned to a runtime
+  release.
 
 Detailed D0 acceptance criteria and progress live in the active plan and
 `STATUS.md`.

@@ -39,7 +39,8 @@ project's basic routes or publication rules.
 - Keep Starlight Pagefind search enabled and verify its production artifacts.
 - Verify every configured sidebar route and built internal link.
 - Verify locale topology and shared contract tokens.
-- Verify the 3.2 draft remains absent from production routes and search.
+- Verify the traceability experiment draft remains absent from production
+  routes and search.
 
 ## Completion criteria
 

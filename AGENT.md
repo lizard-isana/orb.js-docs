@@ -26,7 +26,8 @@ then follow the durable records under `.ai/`.
 - This repository owns navigation, explanatory prose, translations,
   version-pinned examples, API snapshots, and the documentation build.
 - Do not generate reference prose from orb.js source comments.
-- Treat `@orbContract traceable` as planned 3.2 work, not a 3.1.1 input.
+- Treat `@orbContract traceable` as release-unassigned experimental work, not
+  a 3.1.1 input.
 
 ## Working rules
 
