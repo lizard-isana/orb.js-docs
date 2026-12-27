@@ -43,7 +43,7 @@ Earth and planet tables and enables both observational corrections.
 
 ## Development
 
-Use Node 22.12 or later. For a local build before the npm release, follow
+Use Node 22.19 or later. For a local build before the npm release, follow
 the [candidate installation procedure](.ai/plans/2026-09-27-d5-3.2-manual-release.md#local-release-checklist).
 
 ```sh

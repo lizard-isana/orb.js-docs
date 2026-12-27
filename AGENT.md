@@ -15,7 +15,7 @@ Distinguish examples verified for the evidence version from preview-only names.
 
 - Manual target: 3.2.0 stable, validated for coordinated release (`api/targets/manual.json`)
 - Executable evidence: `@lizard-isana/orb@3.2.0` (`api/targets/evidence.json`)
-- Site stack: Astro and Starlight on Node 22.12 or later
+- Site stack: Astro and Starlight on Node 22.19 or later
 - Default locale: English at `/`
 - Japanese locale: `/ja/`, using the same page slugs
 - Hosting: private until the coordinated D5 release

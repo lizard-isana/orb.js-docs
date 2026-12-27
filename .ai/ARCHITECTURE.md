@@ -33,7 +33,7 @@ live IDE, or the future trace-driven educational visualization site.
 ## Technology and publication
 
 - Astro and Starlight, fully prerendered.
-- Node 22.12 or later, npm, committed lockfile, `private: true`.
+- Node 22.19 or later, npm, committed lockfile, `private: true`.
 - English at the root and Japanese at `/ja/`, with matching slugs.
 - Built-in Starlight features before community plugins.
 - One stable site, no public version selector initially.

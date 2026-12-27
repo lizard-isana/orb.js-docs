@@ -358,6 +358,14 @@ and registry publication remain separate release operations.
   address. Generated Pagefind scripts include upstream translator credits.
   The site archive excludes the project records and local review reports.
 
+## D5d registry and CI preflight
+
+The first fresh runner attempted to fetch the newly published package before
+the tarball became available. The HTTP 404 was independent of engine warnings.
+The locked undici 8.11.2 requires Node 22.19 or later. Use 22.24.0 for CI and
+.nvmrc, matching the local clean build. This only changes the manual toolchain.
+The standalone HTML example uses its own dependencies.
+
 ## Next
 
 Follow the linked D5d checklist. The previous proposal for independent
