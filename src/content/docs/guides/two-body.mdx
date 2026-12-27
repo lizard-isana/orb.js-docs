@@ -11,8 +11,7 @@ apiEntries:
 translationStatus: complete
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/kepler/propagate-two-body.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 This guide starts with a Cartesian **state vector**: a position and velocity
 known at the same initial time. It advances that state under the ideal
@@ -54,7 +53,7 @@ of treating those elements as an instantaneous Cartesian state.
 
 ## Propagate an Earth-centered state
 
-<Code code={example} lang="js" title="examples/3.2.0/kepler/propagate-two-body.mjs" />
+<TaskExample id="two-body" />
 
 The example advances an Earth-centered state by 600 seconds. `GM.earth`
 supplies a gravitational parameter in units compatible with the km, km/s, and
@@ -66,12 +65,6 @@ seconds used by the other arguments.
 `propagateKepler()` name remains a supported compatibility alias to the same
 function object; it is not a separate algorithm and is not deprecated by this
 rename.
-
-This page targets `@lizard-isana/orb@3.2.0`. While the site is marked as a
-preview, the example and new export are release expectations rather than
-claims about the installed evidence package. Publication requires the example,
-both exports, their shared identity, and the generated API inventory to be
-verified against the exact 3.2 release candidate.
 
 ## Errors and numerical controls
 

@@ -9,14 +9,16 @@ apiEntries:
   - root.Observation#azel
   - observer.createObserver
   - models.earth-epv00.sunEpv00
+  - frames.adaptLegacyPlanet
+  - root.Mars
+  - models.earth-epv00.earthEpv00
 translationStatus: complete
 sourceSections:
   - usage.compatible-observations
   - usage.structured-observer
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/observer/observe-sun.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 ## What this guide calculates
 
@@ -49,7 +51,7 @@ Use radians for latitude/longitude, km for WGS-84 height, and an
 `AstroInstant`. This example explicitly enables light time, annual aberration,
 and refraction, then requests provenance metadata.
 
-<Code code={example} lang="js" title="examples/3.2.0/observer/observe-sun.mjs" />
+<TaskExample id="observe" />
 
 The input is a WGS-84 latitude, longitude, and height; a structured body model;
 and an `AstroInstant`. The result's angles are radians. `range` is
@@ -75,6 +77,38 @@ one-arcsecond source accuracy. It does not replace the integrated root model.
 See [Earth and Sun ephemeris states](../earth-sun-epv00/) for its state-vector
 contract and model boundary.
 
+## Observe Mars from Tokyo
+
+For local azimuth and elevation, pass a model to `site.observe()`. The
+adapter calls `xyz()` to obtain the geometric position at each requested
+time. Register the full series for Mars alone. The observer uses EPV00
+for Earth. Both corrections below are applied once, with refraction off.
+
+<TaskExample id="observe-mars" />
+
+At 12:00 UTC on 18 July 2026 the azimuth is about 3.91° east of north.
+The elevation of −31.85° puts Mars below the horizon. The range is about
+306.6 million km. Check `meta.source` and the corrections for each quantity.
+
+| Calculation | Earth model | Light time and annual aberration |
+| --- | --- | --- |
+| `mars.xyz(date)` or the adapted state | None for this heliocentric position | Neither applied |
+| `mars.radec(date)` or Mars as the target of `Orb.Observation` | `earthVsop87a` on Mars, compact by default | Set on Mars |
+| `site.observe(adaptLegacyPlanet(mars), t, options)` | `earthEpv00` by default | Set in `options` |
+
+The adapter reads no RA/Dec result. Settings for `radec()` do not carry
+over. For [full VSOP87A for both bodies](../full-vsop87a/#task-apparent-mars),
+register both tables and use the integrated calculation.
+
+### Supply an Earth model
+
+`createObserver(location, { earth })` selects an Earth model for the site.
+`earth.state(t)` must give a heliocentric Earth position in km. Annual
+aberration also needs Earth's velocity in km/s. The target can still have
+`v: null`. Pass correction flags separately on each call to `observe`.
+See the [observer contract](../../reference/observer/) and
+[observing with sampled states](../sampled-orbits/#task-observe-interpolated).
+
 ## Integrated-API observation
 
 `new Orb.Observation({ observer, target }).azel(date)` accepts observer
@@ -85,10 +119,9 @@ away. The returned `atmospheric_refraction` is not added to `elevation`.
 
 Ambiguous coordinate or unit combinations throw instead of being guessed.
 
-The integrated result follows the established package-root contract. It does
-not expose the same correction switches or provenance metadata as the
-module observer. Use the module API when correction choices and their
-record are part of the calculation contract.
+For integrated planets, select light time and annual aberration when creating
+the planet. Use the module API to switch corrections per observation or to
+include the sources and corrections in the result.
 
 ## Interpreting the result
 

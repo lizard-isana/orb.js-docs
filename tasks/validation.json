@@ -1,0 +1,93 @@
+{
+  "id": "validation",
+  "title": {
+    "en": "Environment and validation",
+    "ja": "実行環境と検証"
+  },
+  "tasks": [
+    {
+      "id": "compatibility",
+      "page": "reference/compatibility",
+      "inputs": [
+        "runtime"
+      ],
+      "primary": [
+        "compatibility.checkCompatibility"
+      ],
+      "related": [],
+      "example": "compatibility/check.mjs",
+      "title": {
+        "en": "Check runtime compatibility",
+        "ja": "実行環境を確認する"
+      },
+      "note": {
+        "en": "Check built-in features before loading the main bundle.",
+        "ja": "本体の読み込み前に組み込み機能の有無を確認"
+      },
+      "anchor": "compatibility-check"
+    },
+    {
+      "id": "vocabulary",
+      "page": "reference/vocab",
+      "inputs": [
+        "runtime"
+      ],
+      "primary": [
+        "vocab.isFrame",
+        "vocab.isUnit",
+        "vocab.requireToken"
+      ],
+      "related": [],
+      "example": "vocab/tokens.mjs",
+      "title": {
+        "en": "Validate frame and unit tokens",
+        "ja": "座標系・単位の識別子を検査する"
+      },
+      "note": {
+        "en": "Valid names alone do not ensure compatible inputs.",
+        "ja": "識別子が有効でも入力同士の整合性は別途確認"
+      },
+      "anchor": "controlled-token-sets"
+    },
+    {
+      "id": "validation",
+      "page": "guides/errors-reproducibility",
+      "inputs": [
+        "elements"
+      ],
+      "primary": [
+        "kepler.elementsToState"
+      ],
+      "related": [],
+      "example": "errors/validation.mjs",
+      "title": {
+        "en": "Handle an invalid orbital eccentricity",
+        "ja": "不正な軌道要素を検出する"
+      },
+      "note": {
+        "en": "A negative eccentricity raises a RangeError.",
+        "ja": "負の離心率でRangeErrorが発生"
+      }
+    },
+    {
+      "id": "provenance",
+      "page": "guides/errors-reproducibility",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "models.earth-epv00.EPV00_PROVENANCE"
+      ],
+      "related": [],
+      "example": "errors/reproducibility-record.mjs",
+      "title": {
+        "en": "Record the model and inputs for reproducibility",
+        "ja": "再現用にモデルと計算条件を保存する"
+      },
+      "note": {
+        "en": "Distinguish regression tolerance from physical accuracy.",
+        "ja": "回帰試験の許容差と物理精度を区別"
+      }
+    }
+  ]
+}

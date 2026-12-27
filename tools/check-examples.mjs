@@ -29,12 +29,24 @@ const evidence = JSON.parse(await fs.readFile('api/targets/evidence.json', 'utf8
 const contracts = JSON.parse(await fs.readFile(`api/reference/${evidence.version}/contracts.json`, 'utf8'));
 let executed = 0;
 let pending = 0;
+let archived = 0;
+assert.equal(installedVersion, evidence.version, 'Install the pinned evidence package before testing examples');
 
 for (const file of files) {
   const reference = file.replaceAll(path.sep, '/');
   const [exampleVersion] = path.relative('examples', file).split(path.sep);
   assert.match(exampleVersion, /^\d+\.\d+\.\d+$/, `${file}: example directory must be an exact version`);
-  const manualReference = exampleVersion === evidence.version
+  if (exampleVersion !== evidence.version && exampleVersion !== manual.releaseVersion) {
+    const older = exampleVersion.split('.').reduce((order, part, i) =>
+      order || Number(part) - Number(evidence.version.split('.')[i]), 0);
+    assert.ok(older < 0, `${file}: unrecognized future example target`);
+    await fs.access(`api/snapshots/${exampleVersion}/provenance.json`);
+    assert.ok(!content.some(entry => entry.embeddedExamples.includes(reference)),
+      `${reference}: archived example embedded in current content`);
+    archived++;
+    continue;
+  }
+  const manualReference = exampleVersion === evidence.version && manual.releaseVersion !== evidence.version
     ? reference.replace(`examples/${evidence.version}/`, `examples/${manual.releaseVersion}/`)
     : null;
   const manualCopy = manualReference
@@ -53,8 +65,8 @@ for (const file of files) {
       .map((group) => group.page);
     assert.ok(
       content.some((entry) => entry.locale === locale && (
-        entry.source.includes(reference)
-        || (manualCopy !== null && entry.source.includes(manualReference))
+        entry.embeddedExamples.includes(reference)
+        || (manualCopy !== null && entry.embeddedExamples.includes(manualReference))
         || semanticPages.some((page) => entry.slug === page && entry.source.includes('<ApiContracts'))
       )),
       `${file} is not embedded in ${locale} content`
@@ -73,4 +85,4 @@ for (const file of files) {
 }
 
 assert.ok(executed > 0, `no examples match installed orb.js ${installedVersion}`);
-console.log(`Executed ${executed} example(s) for orb.js ${installedVersion}; ${pending} future-version example(s) remain pending. Every example is embedded directly or through a semantic contract in English and Japanese content.`);
+console.log(`Executed ${executed} example(s) for orb.js ${installedVersion}; ${pending} future-version example(s) remain pending. ${archived} historical examples archived. Every active example is embedded directly or through a semantic contract in English and Japanese content.`);

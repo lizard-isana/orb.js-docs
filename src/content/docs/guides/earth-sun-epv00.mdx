@@ -12,8 +12,7 @@ apiEntries:
 translationStatus: complete
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/models/earth-epv00.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 ## What this guide calculates
 
@@ -40,7 +39,7 @@ refraction.
 Import this model from its optional subpath. It is deliberately outside the
 default UMD bundle.
 
-<Code code={example} lang="js" title="examples/3.2.0/models/earth-epv00.mjs" />
+<TaskExample id="epv00" />
 
 Each result is a structured state with `t`, `frame`, `center`, `r`, and `v`.
 For `earth`, `center: 'sun'` means that `r` points from the Sun toward Earth.

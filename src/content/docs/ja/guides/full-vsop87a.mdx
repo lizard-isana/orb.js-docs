@@ -7,26 +7,72 @@ contentType: guide
 apiEntries:
   - root.registerVSOP87A
   - root.hasVSOP87A
+  - root.resolveVSOP87ACoefficients
+  - root.Mars
+  - vsop87a.earth.EARTH_FULL_COEF
   - vsop87a.mars.MARS_FULL_COEF
 translationStatus: complete
 sourceSections:
   - usage.full-vsop87a
+  - usage.planet-corrections
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/vsop87a/mars-full.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
-VSOP87Aは、太陽中心の惑星位置を計算する係数級数として表現された惑星理論です。
-このガイドでは統合APIの惑星classが使う係数データを変更し、別の位置計算algorithmを
-呼ぶわけではありません。入力は一つの惑星の完全版係数オブジェクトです。登録後は
-通常の`xyz()`が、その完全版を使った太陽中心黄道J2000位置をauで返します。
+VSOP87A は太陽を中心とした惑星の位置を級数で計算します。既定の短縮版は読み込むデータを
+小さくするために項を絞っています。完全版の係数は天体ごとに読み込んで登録します。
+火星の `xyz()` はどちらの係数表でも日心黄道 J2000 の位置を au で返します。
 
-既定のルート／UMD を小さく保つため、完全版係数は別モジュールです。必要な惑星だけ import・登録します。
-
-<Code code={example} lang="js" title="examples/3.2.0/vsop87a/mars-full.mjs" />
+<TaskExample id="full-mars" />
 
 Mercury、Venus、Earth、Mars、Jupiter、Saturn、Uranus、Neptune を提供します。
 一次データと生成の再現性は orb.js リポジトリで検証します。
 
-完全版は係数級数の打ち切りを改善しますが、統合APIのメソッドで省略された光行時間、光行差、重力偏向
-などを追加しません。係数選択は精度予算の一部にすぎません。
+## 地心からの観測方向を求める
+
+火星と地球の係数表はそれぞれ `vsop87a` と `earthVsop87a` で選びます。既定はどちらも
+`'short'` です。`'full'` を選んだ天体の係数が未登録だと計算できません。
+
+完全版の登録確認には `Orb.hasVSOP87A('Mars', 'full')` を使います。内部では座標軸と
+時間のべきごとに係数をまとめています。`Orb.resolveVSOP87ACoefficients('Mars')` で
+短縮版の表を取得すると、火星の係数を従来の5列の配列に展開します。配列への変更を
+反映するため、短縮版を使う火星のインスタンスは作成済みのものも含めて以後この配列を参照し、計算が遅くなる場合があります。
+
+<TaskExample id="apparent-mars" />
+
+`radec()` と `radecOfDate()` は当日の赤経（時）、赤緯（度）、地心距離（au）を返します。
+地球を除く水星から海王星までの7惑星では、次の補正を個別に指定できます。既定は両方とも
+`false` です。
+
+- `lightTime` は地球を受光時刻に固定し、惑星の放射時刻を反復計算します。方向と距離が変わります。
+- `aberration` は受光時の地球の公転速度から一次の年周光行差を計算します。距離は保ちます。
+
+惑星を `Orb.Observation` に渡すと `azel()` にも反映されます。`xyz()` は常に幾何位置です。
+両補正を指定しても重力による光の偏向は含みません。
+
+地上からの方向は[火星の方位角・高度](../observers/#task-observe-mars)、
+時系列の補間は[位置から速度を推定する例](../sampled-orbits/#task-mars-velocity)を参照してください。
+
+## 完全版を選ぶ目安
+
+完全版で減らせるのは級数の打ち切りによる誤差です。
+[VSOP87 の軌道定数](https://github.com/ctdk/vsop87/blob/master/vsop87.txt#L254-L280)
+は全項を使っても JPL の旧惑星暦 DE200 に合わせたままです。
+
+地球と対象惑星を完全版にして両補正を有効にし、2000年1月1日から2030年1月1日まで
+30か月ごとの13時点（各日12時 UTC）で、地心から惑星系重心までの距離を
+Horizons の DE441 と比較しました。
+
+| 惑星 | 短縮版の最大絶対差 | 完全版の最大絶対差 |
+| --- | ---: | ---: |
+| 天王星 | 6,641 km | 6,863 km |
+| 海王星 | 10,080 km | 10,073 km |
+
+完全版の差が最大になった日に同時刻の幾何距離を比較すると、差の大部分は DE200 と DE441
+の間にすでにありました。この表は標本内の値です。短縮版の誤差が偶然ほかの差を打ち消す
+こともあり、別の時刻での大小関係や上限は保証できません。
+
+惑星軌道の俯瞰には表示縮尺に合う係数表を選びます。探査機のフライバイを拡大表示する場合は、
+ミッション提供の軌道データや [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) を使い、
+探査機と対象天体の中心、座標系、時刻系、時刻、補正条件をそろえます。
+[時系列の補間方法](../sampled-orbits/)も参照してください。

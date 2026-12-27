@@ -12,21 +12,25 @@ hero:
     - text: Quick Start
       link: ./start-here/quick-start/
       icon: right-arrow
+    - text: Browse by goal
+      link: ./guides/#browse-by-goal
+      variant: secondary
+    - text: Browse by input
+      link: ./guides/#browse-by-input
+      variant: secondary
     - text: API Reference
-      link: ./reference/package-root/
+      link: ./reference/
       variant: minimal
 ---
+
+import ManualVersion from '../../components/ManualVersion.astro';
 
 orb.js is a JavaScript library for astronomical calculations. It can calculate
 Sun, Moon, planet, and satellite positions; transform coordinates; evaluate a
 direction from an observing site; and search for events such as rise, set,
 transit, lunar phases, and satellite passes.
 
-This site is the preview of the first public detailed manual for
-**`@lizard-isana/orb@3.2.0`**. It explains both what each calculation means
-astronomically and how to call it from JavaScript. Publication is blocked until
-the complete manual has been verified against the exact 3.2.0 artifact; the
-current executable evidence baseline is 3.1.1.
+<ManualVersion />
 
 ## Two ways to use orb.js
 
@@ -37,12 +41,6 @@ current executable evidence baseline is 3.1.1.
   `/sgp4`. The caller combines the stages and makes their time scale,
   coordinate frame, origin, units, model, and corrections explicit.
 
-Start with [installation](./start-here/installation/), compare the
-[integrated and module APIs](./start-here/api-surfaces/), and then follow
-a task-oriented [guide](./guides/). The [Core Concepts](./concepts/) section
-introduces the time, coordinate, unit, and model terms needed to interpret a
-result; it is not intended to replace an astronomy textbook.
-
-Pages intended for the 3.2 manual remain in production-equivalent preview
-builds so navigation, links, search, and locale parity can be checked. Only
-experiments outside the 3.2 release are excluded as drafts.
+See [installation](./start-here/installation/) to set up the library or
+[compare the two APIs](./start-here/api-surfaces/). [Core Concepts](./concepts/)
+explains the time scales, frames and units used in the examples.

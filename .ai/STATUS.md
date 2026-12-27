@@ -1,20 +1,21 @@
 # Status
 
-Updated: 2026-09-27
+Updated: 2026-12-27
 
 ## Current milestone
 
-D4b — Kepler guide clarification (complete)
+D5c complete. D5d coordinated release preparation is local. See the
+[release checklist](plans/2026-09-27-d5-3.2-manual-release.md#local-release-checklist).
 
 ## Established
 
 - Local repository and private GitHub remote exist on `main`.
 - MIT license is present.
-- Runtime target is exactly `@lizard-isana/orb@3.1.1`.
+- Runtime target is exactly `@lizard-isana/orb@3.2.0`. The historical 3.1.1 records remain intact.
 - orb.js source tag `v3.1.1` resolves to
   `3681515d138661420295c2b005f702040515fe55`.
 - English root and Japanese `/ja/` topology is accepted.
-- GitHub Pages remains disabled until the D4 public-launch gate.
+- GitHub Pages remains disabled until coordinated publication.
 - Source JSDoc and site prose remain separate; traceable annotations are
   release-unassigned experimental work.
 
@@ -220,8 +221,144 @@ before treating either warning as a project defect.
 - Existing non-fatal Astro/Starlight Rolldown and default-404 warnings remain
   unchanged.
 
+## D5a navigation review, 2026-12-27
+
+- The [navigation proposal](plans/2026-12-27-task-navigation.md) and
+  [task index prototype](../TASKS.md) cover repository use before site
+  changes. Existing routes, translations, inventory and version pins remain intact.
+- A one-off check resolved 30 distinct public IDs in 20 task rows against
+  the reviewed 3.1.1 inventory and checked their example paths, module
+  imports and names. Eight literal search probes matched their intended
+  examples. No independent reader or AI selection trial has run.
+- `npm run check` passed. All 20 pinned examples ran, 18 preview examples
+  remain pending, and Pagefind indexed 49 pages per locale. The build
+  produced 99 HTML files. Existing build warnings were non-fatal.
+
+## D5a modular navigation and maintenance trial, 2026-12-27
+
+- The [decision](decisions/2026-12-27-modular-task-guides.md) replaces the
+  hand-edited prototype. Six topic files describe 20 tasks and eight input
+  categories. The site uses 18 guide examples and two reference examples.
+  [TASKS.md](../TASKS.md) and [API.md](../API.md) follow 3.1.1 and cover
+  299 public IDs including members. Existing page routes are preserved.
+- Rehearsed on Node 24.14.1 with the 3.1.3 package tarball, SHA-256
+  `58b5844b6b20ec07a3a8c39978ee2a0edd1999718649ebb321f5c533713d70df`.
+  All 20 examples ran on both packages. Five stdout differences need
+  interpretation. Positions, principal phases and Kepler elements changed
+  numerically. Compatibility and reproducibility logs changed feature and
+  package metadata. This comparison does not certify 3.1.3 documentation.
+- In an isolated copy, adding one topic to satellite passes changed one
+  definition and the task index. The reverse index stayed identical. The
+  checker rejected unknown APIs, mismatched imports, empty Japanese text,
+  duplicate IDs, stale Markdown and a preview API in the evidence mapping.
+- Full check passed with 99 HTML pages, 49 searchable pages per locale,
+  8,069 links and 2,172 fragments. Vite emitted existing non-fatal warnings.
+  Chromium and WebKit at 390 and 1200 px in both languages reached the TLE
+  pass example by input and reference, and two-body propagation by goal.
+  Installation and Quick Start showed both target and evidence versions.
+  The public-release check still rejects this private preview.
+
+## D5a private 3.2.0-preview.1 comparison
+
+Both consumers used the isolated orb.js build at
+`3f819c42d549857217b442c1d1d2f5d7beb90947`, tarball SHA-256
+`a17120c20f7ed69c0b21f4f3792b87086538737e139db053f7b82176fe7673d7`.
+The preview remains private. No baseline pin or published inventory changed.
+
+- Added four staged tasks, planet precision and correction guidance, a
+  sampled-orbits guide in both languages and migration notes. Both repository
+  indexes separate preview examples from evidence. The 3.2 expectation list
+  includes the five interpolation and mean-model functions alongside
+  `propagateTwoBody`. Only the alias pair requires identity metadata.
+- The comparison tool previously skipped staged examples on a prerelease
+  suffix. After correction, 20 baseline and 22 staged examples passed on the
+  packed preview. Against 3.1.1 there were five changed outputs. Replaying
+  the same examples on 3.1.3 isolated the prior lunar phases, Kepler timing
+  and compatibility changes. Only positions and the version record changed
+  between 3.1.3 and this preview.
+- Full check passed with 101 HTML pages, 50 indexed per locale, 8,367 links
+  and 2,242 fragments. Chromium and WebKit followed the mean-orbit and planet
+  correction links in both languages at 390 and 1200 px. The public gate
+  still rejects preview evidence.
+
+## D5a private 3.2.0-preview.2 comparison
+
+Grouped compact VSOP87A shipped in the local preview tarball with SHA-256
+`c5b9084d535693c90b6651f83a553df9f9e9faa5a2e69b60bd4a950f5a0417dc`.
+Both guides explain the mutable rows returned by the compact resolver.
+The same 20 baseline and 22 staged examples passed, with the same five
+output differences against 3.1.1. Full manual check passed with 101 pages,
+8,367 links and 2,242 fragments. The evidence pin remains unchanged.
+
+## D5a planetarium follow-up and 3.2.0 candidate, 2026-12-27
+
+The [blind trial](3.2_PLANETARIUM_HANDOFF.md) prompted five additional
+bilingual tasks, the adapter table, explicit observer configuration, links
+between the guides and a [single-file build](../tools/offline/build.mjs).
+The versioned 3.1.1 evidence and dependency pin are unchanged.
+
+- Candidate 9116ce1, SHA-256
+  `062ea54dfdd0636121da4b32aa6a2a06153476386104f6536fdfb9922d4f82f6`.
+  On Node 24.14.1 the comparison passed all 20 baseline examples and 27
+  staged scripts. The five stdout changes from 3.1.1 match the preceding trial.
+- Full check passed with 101 pages, 8,499 links, 2,364 fragments and 50
+  searchable pages per locale. No public release gate was enabled.
+- With the candidate and esbuild 0.28.2, the Mars HTML opened over file URLs
+  with zero HTTP(S) requests in Chromium 151, WebKit 26.5 and Firefox 153.
+  Checked rendered HTML and CSS of nine routes per locale at 360, 390 and
+  1,280 px in these engines. The review exposed horizontal overflow in
+  reference signatures and field grids. After the CSS changes no tested page
+  overflowed. These are headless layout checks, not physical device tests.
+
+## D5c verification, 2026-12-27
+
+The runtime was frozen at `cc04fe1acb73eb05a303f929865caf9ef90df062`.
+The [provenance record](../api/snapshots/3.2.0/provenance.json) identifies
+the local candidate bytes and intended publication coordinates. The tag
+and registry publication remain separate release operations.
+
+- Repeated D5a on the final archive before switching the pin. All 20
+  historical and 27 staged examples ran. The same five stdout differences
+  covered positions, lunar phases, Kepler, compatibility and the version record.
+- The generated inventory matches the runtime handoff byte for byte.
+  19 package entries, 22 modules, 216 exports and 96 members. Two internal
+  vsop_target accessors moved from literal assignments to dynamic properties.
+  Explicit classifications and getter/setter checks keep both identifiable.
+- Reviewed 305 public and seven internal IDs, 24 result shapes, 54 groups,
+  five packaged source hashes, 33 section mappings and six additive exports.
+  Corrected short-table selection and the old Cartesian singularity note.
+  Added the two reference examples to the 27 staged tasks for 29 active
+  examples. Archived 3.1.1 records have no diff.
+- Local Node 24.14.1 and isolated clean Node 22.24.0 (npm 10.9.9) builds
+  passed `npm run check` and `npm run check:public-release`. 105 HTML files,
+  9,063 links, 2,464 fragments, 52 indexed pages per language. The installed
+  package matched the extracted archive. The provenance check rejected a
+  deliberately unrelated ZIP. Existing Starlight directive and fallback 404
+  warnings remain non-fatal.
+- Checked 12 routes per language at 360, 390 and 1280 px, served locally under
+  /orb.js-docs/. Chromium 151, WebKit 26.5 and Firefox 153 showed no page
+  overflow or script errors. Pagefind returned the correct guide and reference
+  for fitMeanElements in each language. Headless checks exclude physical
+  devices and public hosting.
+
+## D5d local editorial and publication review, 2026-12-27
+
+- Reviewed the bilingual routes, example and link parity, new reference
+  contracts and the 3.1 migration path against the frozen 3.2.0 package.
+  Corrected the Japanese Observation constructor call and clarified the
+  development pages. The full check and public release check passed again.
+- All 104 localized routes loaded in Chromium, WebKit and Firefox under
+  the intended base path. Checked the language, one page heading, overflow
+  at 360, 390 and 1280 px, and localized Pagefind results. The historical
+  fixtures page intentionally mentions the archived examples.
+- Reviewed all 19 project records. Replaced the verbatim test request with
+  a task summary and replaced sibling-only links with pinned references.
+  No addresses were found in source files, historical file contents or
+  commit messages. Public Git history would expose the original author
+  address. Generated Pagefind scripts include upstream translator credits.
+  The site archive excludes the project records and local review reports.
+
 ## Next
 
-Proceed to the remaining D4 public-release audit: audit the repository,
-history, workflows, and `.ai/` records; make the repository public, enable
-GitHub Pages, verify the deployed site, and only afterward add the orb.js link.
+Follow the linked D5d checklist. The previous proposal for independent
+reader trials remains useful for editorial review.

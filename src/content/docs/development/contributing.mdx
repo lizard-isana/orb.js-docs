@@ -21,11 +21,12 @@ means, accepts, and produces astronomically separate from its JavaScript
 signature, value shapes, defaults, errors, and mutation behavior.
 
 Keep English and Japanese slugs aligned. Store a runnable example once under
-`examples/<version>/`, import that source into MDX, and keep its inputs fixed
-and offline. Technical prose should name relevant units, frames, centers, time
+`examples/<version>/`, register the task in `tasks/` and embed the same file in both locales
+using `TaskExample`. Use fixed, offline inputs. Technical prose should name relevant units, frames, centers, time
 scales, defaults, corrections, omitted effects, and validity.
 
-Run `npm run check` before committing. It validates schemas, provenance,
+After editing tasks, run `npm run tasks` to rebuild the indexes. Run
+`npm run check` before committing. It validates schemas, provenance,
 inventory coverage, content contracts, locale parity, examples, the production
 build, links, search, and draft exclusion. Cross-cutting decisions and
 milestone status belong under `.ai/`, not in the short repository entrypoint.

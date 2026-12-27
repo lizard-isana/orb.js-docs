@@ -16,11 +16,7 @@ sourceSections:
   - usage.events
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import riseSetExample from '../../../../examples/3.2.0/events/rise-set.mjs?raw';
-import phaseExample from '../../../../examples/3.2.0/events/principal-phases.mjs?raw';
-import passExample from '../../../../examples/3.2.0/events/satellite-passes.mjs?raw';
-import searchExample from '../../../../examples/3.2.0/events/numerical-search.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 This guide searches a finite interval for times at which a changing
 astronomical quantity meets a condition. Inputs are the start and end
@@ -35,7 +31,7 @@ All module-API event times are `AstroInstant` and public angles are radians.
 This example requests a solar upper-limb crossing by supplying the solar
 semidiameter explicitly.
 
-<Code code={riseSetExample} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
+<TaskExample id="rise-set" />
 
 The example logs events whose `type` is `rise`, `transit`, or `set`, each with
 an `AstroInstant` and the values evaluated at that event. It asks for the
@@ -53,16 +49,20 @@ numerical elevation maximum.
 
 ## Principal lunar phases
 
-`principalPhases()` finds new moon, first quarter, full moon, and last quarter
-from the geocentric ecliptic-longitude difference between the Moon and Sun.
-That is a phase-angle convention; it does not calculate the Moon's illuminated
-fraction or whether the Moon is visible from a particular site.
+`principalPhases()` finds when the Moon's geocentric ecliptic longitude
+minus the Sun's reaches 0° (new moon), 90° (first quarter), 180° (full moon)
+or 270° (last quarter). The API reports this difference in radians.
+
+The phase angle used to calculate the illuminated fraction is measured
+at the Moon between the directions to the Sun and to the observer.
+`principalPhases()` does not compute that angle, the illuminated fraction
+or visibility from a particular site.
 
 orb.js currently supplies the integrated `Orb.Luna` lunar model. The example
 uses `adaptLegacyMoon()` to give that model the explicit frame, center, unit,
 and `state(instant)` contract required by the module event API.
 
-<Code code={phaseExample} lang="js" title="examples/3.2.0/events/principal-phases.mjs" />
+<TaskExample id="phases" />
 
 The result is time ordered. Each object identifies the `phase`, its
 `AstroInstant`, the calculated elongation, the target elongation, and the
@@ -75,7 +75,7 @@ unless requested explicitly.
 and a finite search interval. The fixed TLE in this example is evaluated near
 its 2020 epoch; do not reuse it as current ISS orbital data.
 
-<Code code={passExample} lang="js" title="examples/3.2.0/events/satellite-passes.mjs" />
+<TaskExample id="passes" />
 
 Each pass contains threshold crossings named `rise` and `set`, plus the
 maximum-elevation sample named `culmination`. Here the threshold is 10 degrees,
@@ -90,7 +90,7 @@ the bounded numerical primitives used to build astronomical event searches.
 The caller supplies a synchronous scalar function of `AstroInstant`; orb.js
 finds the event times but does not assign astronomical meaning to that scalar.
 
-<Code code={searchExample} lang="js" title="examples/3.2.0/events/numerical-search.mjs" />
+<TaskExample id="search" />
 
 The example deliberately uses simple functions so the expected five-second
 crossing and 3.5-second maximum are unambiguous. In a real calculation, replace

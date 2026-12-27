@@ -7,23 +7,16 @@ contentType: guide
 translationStatus: complete
 ---
 
-ガイドでは、再現可能な一つの計算またはprogramming taskを完了させます。各計算ガイドは、
-入力、出力、前提とする天文モデル、コードの実行方法、結果の読み方を示します。共通の表現規則は
-[基本構造](../concepts/)で扱い、手順の中で重複して説明しません。
+import TaskDirectory from '../../../../components/TaskDirectory.astro';
 
-- [時刻系の変換](./time/)
-- [座標系の変換](./frames/)
-- [測地座標と地球固定座標の変換](./geodesy/)
-- [地球・太陽の天体暦状態（EPV00）](./earth-sun-epv00/)
-- [太陽・月・惑星](./positions/)
-- [天体の視位置の計算](./observers/)
-- [ケプラー軌道要素](./kepler/)
-- [二体問題による状態伝播](./two-body/)
-- [TLE・OMM・SGP4](./sgp4/)
-- [出・没・南中・位相・衛星パス](./events/)
-- [任意の完全版 VSOP87A](./full-vsop87a/)
-- [エラーと再現性](./errors-reproducibility/)
+手元のデータが分かっている場合は「入力から探す」を開いてください。
+計算結果から選ぶ場合は「目的から探す」へ進みます。
+時刻・座標系・単位の意味は[基本構造](../concepts/)で確認できます。
 
-マニュアルの例は`examples/3.2.0/`に一度だけ保存し、英日ページへ同じソースを
-埋め込みます。正確な3.2候補が用意されるまでは、変更のない動作を保存済みの3.1.1
-検証例で確認し、候補受領後は3.2の例を実行必須のリリースゲートにします。
+## 入力から探す
+
+<TaskDirectory by="input" />
+
+## 目的から探す
+
+<TaskDirectory by="goal" />

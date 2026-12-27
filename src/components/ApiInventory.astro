@@ -1,7 +1,7 @@
 ---
 import evidence from '../../api/targets/evidence.json';
-import inventoryShape from '../../api/snapshots/3.1.1/package-exports.generated.json';
-import contractShape from '../../api/snapshots/3.1.1/public-api.json';
+import inventoryShape from '../../api/snapshots/3.2.0/package-exports.generated.json';
+import contractShape from '../../api/snapshots/3.2.0/public-api.json';
 
 const inventoryModules = import.meta.glob('../../api/snapshots/*/package-exports.generated.json', {
   eager: true,
@@ -48,6 +48,10 @@ const modules = subpaths.map((subpath) => {
           lifecycle: override.lifecycle ?? group.lifecycle
         };
       });
+      // Properties created via Object.defineProperty are reviewed separately.
+      for (const item of contract.members.filter(item => item.owner === group.owner)) {
+        members.push({ id: item.id, kind: item.kind, audience: item.audience, lifecycle: item.lifecycle });
+      }
       return { group, members };
     });
   return { observed, reviewed, aliases, memberGroups };

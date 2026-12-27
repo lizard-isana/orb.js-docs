@@ -1,0 +1,79 @@
+{
+  "id": "events",
+  "title": {
+    "en": "Event times",
+    "ja": "天文現象の時刻"
+  },
+  "tasks": [
+    {
+      "id": "rise-set",
+      "page": "guides/events",
+      "inputs": [
+        "site",
+        "interval"
+      ],
+      "primary": [
+        "events.riseSetTransit"
+      ],
+      "related": [
+        "observer.createObserver",
+        "models.earth-epv00.sunEpv00"
+      ],
+      "example": "events/rise-set.mjs",
+      "title": {
+        "en": "Find sunrise, transit and sunset in Tokyo",
+        "ja": "観測地点と日付から日の出・南中・日の入りを求める"
+      },
+      "note": {
+        "en": "The UTC interval covers a local day. The example includes the solar semidiameter.",
+        "ja": "例は東京の1日をUTCで指定し太陽半径を考慮"
+      }
+    },
+    {
+      "id": "phases",
+      "page": "guides/events",
+      "inputs": [
+        "interval"
+      ],
+      "primary": [
+        "events.principalPhases"
+      ],
+      "related": [
+        "frames.adaptLegacyMoon",
+        "models.earth-epv00.sunEpv00",
+        "root.Luna"
+      ],
+      "example": "events/principal-phases.mjs",
+      "title": {
+        "en": "Find new moon, full moon and quarter phases",
+        "ja": "指定期間の新月・満月・上弦・下弦を探す"
+      },
+      "note": {
+        "en": "Use the Moon adapter with a Sun model.",
+        "ja": "月のモデルを変換し、太陽のモデルと組み合わせる"
+      }
+    },
+    {
+      "id": "search",
+      "page": "guides/events",
+      "inputs": [
+        "function",
+        "interval"
+      ],
+      "primary": [
+        "events.findCrossings",
+        "events.findLocalMaxima"
+      ],
+      "related": [],
+      "example": "events/numerical-search.mjs",
+      "title": {
+        "en": "Find zero crossings and local maxima",
+        "ja": "独自の関数がゼロを横切る時刻や極大を探す"
+      },
+      "note": {
+        "en": "A coarse step can miss nearby events.",
+        "ja": "粗い時間刻みで見落とし得る"
+      }
+    }
+  ]
+}

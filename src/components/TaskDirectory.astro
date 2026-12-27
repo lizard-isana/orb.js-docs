@@ -1,0 +1,43 @@
+---
+import manual from '../../api/targets/manual.json';
+import { inputs, topics, tasksFor } from '../../tasks/catalog.mjs';
+
+interface Props { by: 'goal' | 'input' }
+
+const lang = Astro.currentLocale === 'ja' ? 'ja' : 'en';
+const tasks = tasksFor(manual.releaseVersion);
+const byInput = Astro.props.by === 'input';
+---
+{byInput ? (
+  <div class="inputs">
+    {Object.entries(inputs).map(([key, label]) => (
+      <details>
+        <summary>{label[lang]}</summary>
+        <ul>
+          {tasks.filter(task => task.inputs.includes(key)).map(task =>
+            <li><a href={`../${task.href}`}>{task.title[lang]}</a></li>
+          )}
+        </ul>
+      </details>
+    ))}
+  </div>
+) : topics.map(topic => (
+  <section class="topic">
+    <h3 id={`topic-${topic.id}`}>{topic.title[lang]}</h3>
+    <ul>
+      {tasks.filter(task => task.topics.includes(topic.id)).map(task => (
+        <li>
+          <a href={`../${task.href}`}>{task.title[lang]}</a>
+          <span>{task.note[lang]}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+<style>
+  .topic ul { padding: 0; list-style: none; }
+  .topic li { padding: .7rem 0; border-bottom: 1px solid var(--sl-color-gray-5); }
+  .topic li span { display: block; font-size: .9rem; color: var(--sl-color-gray-2); }
+  .inputs summary { font-weight: 600; }
+  .inputs details { margin: .4rem 0; }
+</style>

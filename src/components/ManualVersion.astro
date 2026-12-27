@@ -1,0 +1,25 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import manual from '../../api/targets/manual.json';
+import evidence from '../../api/targets/evidence.json';
+
+interface Props { install?: boolean }
+
+const ja = Astro.currentLocale === 'ja';
+const target = `${manual.package}@${manual.releaseVersion}`;
+const preview = manual.status === 'preview';
+---
+<p>
+  <strong><code>{target}</code>{preview && (ja ? ' プレビュー' : ' preview')}</strong>
+  {preview && (ja
+    ? `　実行例の検証に使用した版は ${evidence.version} です。各例の上に対象版を表示しています。`
+    : ` · Examples have been tested with ${evidence.version}. Check the target version above each example.`)}
+</p>
+{Astro.props.install && (
+  <>
+    <p>{preview
+      ? (ja ? 'このインストールコマンドは対象版の公開後に利用できます。' : 'Use this command once the target version is published.')
+      : (ja ? '対象版を指定してインストールします。' : 'Install this exact version.')}</p>
+    <Code code={`npm install ${target}`} lang="sh" />
+  </>
+)}

@@ -1,0 +1,150 @@
+{
+  "id": "positions",
+  "title": {
+    "en": "Positions and observing",
+    "ja": "天体の位置と観測"
+  },
+  "tasks": [
+    {
+      "id": "positions",
+      "page": "guides/positions",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "root.Sun",
+        "root.Luna",
+        "root.Mars"
+      ],
+      "related": [],
+      "example": "compatible/positions.mjs",
+      "title": {
+        "en": "Get right ascension and declination for the Sun, Moon and Mars",
+        "ja": "日時から太陽・月・火星の赤経赤緯を求める"
+      },
+      "note": {
+        "en": "RA in hours, declination in degrees. Lunar distance in km.",
+        "ja": "赤経は時、赤緯は度。月の距離はkm"
+      }
+    },
+    {
+      "id": "epv00",
+      "page": "guides/earth-sun-epv00",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "models.earth-epv00.earthEpv00",
+        "models.earth-epv00.sunEpv00"
+      ],
+      "related": [],
+      "example": "models/earth-epv00.mjs",
+      "title": {
+        "en": "Get Earth and Sun positions and velocities",
+        "ja": "地球と太陽の位置・速度を求める"
+      },
+      "note": {
+        "en": "Earth is heliocentric and the Sun is geocentric.",
+        "ja": "地球は日心、太陽は地心"
+      }
+    },
+    {
+      "id": "observe",
+      "page": "guides/observers",
+      "inputs": [
+        "site",
+        "time"
+      ],
+      "primary": [
+        "observer.createObserver"
+      ],
+      "related": [
+        "models.earth-epv00.sunEpv00"
+      ],
+      "example": "observer/observe-sun.mjs",
+      "title": {
+        "en": "Find the Sun’s azimuth and elevation at a site",
+        "ja": "観測地点から太陽の方位角・高度を求める"
+      },
+      "note": {
+        "en": "Use radians and km. The example selects light time, aberration and refraction.",
+        "ja": "緯度・経度はrad、標高はkm。光行時間・光行差・大気差を補正"
+      }
+    },
+    {
+      "id": "full-mars",
+      "page": "guides/full-vsop87a",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "root.registerVSOP87A"
+      ],
+      "related": [
+        "root.Mars"
+      ],
+      "example": "vsop87a/mars-full.mjs",
+      "title": {
+        "en": "Compute a heliocentric Mars position with full VSOP87A",
+        "ja": "火星の日心位置に完全版の係数を使う"
+      },
+      "note": {
+        "en": "Register each required table separately.",
+        "ja": "天体ごとに登録"
+      }
+    },
+    {
+      "id": "apparent-mars",
+      "page": "guides/full-vsop87a",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "root.Mars",
+        "root.registerVSOP87A"
+      ],
+      "related": [],
+      "example": "vsop87a/apparent-mars.mjs",
+      "title": {
+        "en": "Correct a planet’s direction for light time and annual aberration",
+        "ja": "惑星の光行時間と年周光行差を補正する"
+      },
+      "note": {
+        "en": "3.2 preview. Select Earth and planet tables independently.",
+        "ja": "3.2プレビュー。地球と惑星の係数表を個別に指定"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    },
+    {
+      "id": "observe-mars",
+      "page": "guides/observers",
+      "inputs": [
+        "time",
+        "site"
+      ],
+      "primary": [
+        "frames.adaptLegacyPlanet",
+        "observer.createObserver"
+      ],
+      "related": [
+        "root.Mars",
+        "root.registerVSOP87A",
+        "vsop87a.mars.MARS_FULL_COEF"
+      ],
+      "example": "observer/observe-mars.mjs",
+      "title": {
+        "en": "Find the azimuth and elevation of Mars with full VSOP87A",
+        "ja": "完全版VSOP87Aの火星の方位角・高度を求める"
+      },
+      "note": {
+        "en": "Register Mars only. Earth defaults to EPV00. Set corrections on site.observe().",
+        "ja": "火星だけを登録。地球は既定のEPV00を使い、補正は site.observe() で指定。"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    }
+  ]
+}

@@ -21,6 +21,25 @@ import ApiInventory from '../../../../components/ApiInventory.astro';
 中心、位置、任意の速度です。変換結果は、別の操作で明示的に変更しない限り中心を
 維持します。数学補助関数と短縮形の別名は同じ項目にまとめています。
 
+## 統合APIの天体に合わせてアダプターを選ぶ
+
+アダプターは `xyz(date)` を読み、`state(instant)` を持つ天体モデルを返します。
+出力の位置 `r` は km です。`v: null` は速度が不明という意味で、静止を表しません。
+表は既定値です。ケプラー軌道の座標系と中心が異なる場合は明示してください。
+汎用の `adaptLegacyBody` では `frame`、`center`、`positionUnit` を指定し、
+速度を読む場合は `velocityUnit` も指定します。
+
+| アダプター | 入力位置 | 中心 | 座標系 | 速度の変換 |
+| --- | --- | --- | --- | --- |
+| `adaptLegacyPlanet` | au | `sun` | `ecliptic-j2000` | `null` |
+| `adaptLegacyMoon` | km | `earth` | `ecliptic-of-date` | `null` |
+| `adaptLegacySun` | au | `earth` | `equatorial-of-date` | `null` |
+| `adaptLegacyKepler` | au | `sun` | `ecliptic-j2000` | au/day → km/s |
+| `adaptLegacySatellite` | km | `earth` | `teme` | km/s |
+
+[火星の観測例](../../guides/observers/#task-observe-mars)と
+[速度の推定例](../../guides/sampled-orbits/#task-mars-velocity)も参照してください。
+
 <ApiContracts page="reference/frames" />
 
 ## 観測されたインベントリ

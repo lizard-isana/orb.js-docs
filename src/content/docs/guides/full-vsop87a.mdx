@@ -7,32 +7,78 @@ contentType: guide
 apiEntries:
   - root.registerVSOP87A
   - root.hasVSOP87A
+  - root.resolveVSOP87ACoefficients
+  - root.Mars
+  - vsop87a.earth.EARTH_FULL_COEF
   - vsop87a.mars.MARS_FULL_COEF
 translationStatus: complete
 sourceSections:
   - usage.full-vsop87a
+  - usage.planet-corrections
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/vsop87a/mars-full.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
-VSOP87A is a planetary theory encoded as coefficient series for calculating
-heliocentric planet positions. This guide changes the coefficient data used by
-the integrated planet classes; it does not call a separate position algorithm.
-The input is a full coefficient object for one planet. After registration, the
-planet's ordinary `xyz()` method returns a heliocentric ecliptic J2000 position
-in au using that full table.
+VSOP87A computes heliocentric planetary positions from a series of terms.
+The compact default keeps the root and UMD bundles small. Import and register
+the full table for each planet you need. With either table, `xyz()` returns
+the heliocentric ecliptic J2000 position in au.
 
-Full coefficient modules are published separately so the default package-root
-and UMD bundle remain small. Import and register only the required planets.
-
-<Code code={example} lang="js" title="examples/3.2.0/vsop87a/mars-full.mjs" />
+<TaskExample id="full-mars" />
 
 Modules are available for Mercury, Venus, Earth, Mars, Jupiter, Saturn,
 Uranus, and Neptune. Their vendored source and generation are checked for
 reproducibility by the orb.js package repository.
 
-Full tables reduce coefficient-series truncation. They do not add light time,
-aberration, gravitational deflection, or other corrections omitted by a
-integrated method. A coefficient choice is only one part of the complete
-accuracy budget.
+## Geocentric directions
+
+Select the planet and Earth independently with `vsop87a` and `earthVsop87a`.
+Both default to `'short'`. Each `'full'` selection requires a registered table.
+
+Use `Orb.hasVSOP87A('Mars', 'full')` to check registration. The built-in
+series group terms by coordinate and power. Requesting the compact table
+with `Orb.resolveVSOP87ACoefficients('Mars')` expands it into the historical
+five-column rows. Existing and future Mars instances using compact data
+then read those mutable rows. This can slow subsequent calculations.
+
+<TaskExample id="apparent-mars" />
+
+`radec()` and `radecOfDate()` return RA in hours and declination in degrees
+of date, with geocentric range in au. The seven planets other than Earth
+accept two independent options. Both default to `false`.
+
+- `lightTime` holds Earth at reception and iterates for the planet's emission
+  time. It changes direction and range.
+- `aberration` uses Earth's orbital velocity at reception for first-order
+  annual aberration. It preserves range.
+
+Passing the planet to `Orb.Observation` carries these choices into `azel()`.
+`xyz()` always returns a geometric position. Gravitational light deflection
+is omitted even with both options enabled.
+
+For local directions see [observe Mars at a site](../observers/#task-observe-mars).
+For sampled motion see [estimate velocity from positions](../sampled-orbits/#task-mars-velocity).
+
+## When the full series helps
+
+Full tables reduce series truncation. The [VSOP87 orbital constants](https://github.com/ctdk/vsop87/blob/master/vsop87.txt#L254-L280)
+retain their fit to the older JPL DE200 ephemeris even with every term present.
+
+We compared Earth-center to planetary-system-barycenter ranges with Horizons
+DE441 at 13 epochs from 1 January 2000 through 1 January 2030, every 30 months
+at 12 UTC. Earth and the target used the same table choice with both corrections on.
+
+| Planet | Largest absolute difference, short | Largest absolute difference, full |
+| --- | ---: | ---: |
+| Uranus | 6,641 km | 6,863 km |
+| Neptune | 10,080 km | 10,073 km |
+
+At each full-series peak, simultaneous geometric ranges showed that most of
+the discrepancy already existed between DE200 and DE441. Truncation can
+partly cancel other differences. These samples establish neither a general
+ranking nor an error bound.
+
+For an overview, choose a table that suits the display scale. For a close
+flyby, use mission data or [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+for both spacecraft and target. Match centers, frames, time scales, epochs
+and correction settings. See [interpolating samples](../sampled-orbits/).

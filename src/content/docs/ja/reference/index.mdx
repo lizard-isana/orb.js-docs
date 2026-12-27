@@ -1,6 +1,6 @@
 ---
 title: APIリファレンス
-description: orb.js 3.2マニュアルで予定するサポート対象パッケージ入口とAPI ID。
+description: orb.js 3.2 で利用できるモジュールと API ID の一覧。
 target: manual
 apiVersion: "3.2"
 contentType: reference
@@ -12,17 +12,16 @@ translationStatus: complete
 その後で、天文学上の前提とJavaScript上の動作を分けて示します。共通する背景は
 [基本概念](../concepts/)、一連の利用手順は[ガイド](../guides/)を参照してください。
 
-preview段階のリファレンスは、実際に公開された3.1.1検証用成果物のパッケージ境界を
-出発点に、受け入れ済みの3.2変更を反映します。シグネチャ、単位、座標系、中心天体、
-時刻系、モデル、補正、例外、別名、結果オブジェクトの形を記録し、公開前にすべての
-項目を正確な3.2.0成果物から再生成・検証します。
+`@lizard-isana/orb@3.2.0` の配布物から確認した API 一覧と、シグネチャ、単位、
+座標系、時刻系、補正、例外、別名、戻り値についての解説を掲載しています。
 
 - [パッケージルート](./package-root/)と[`/compatibility`](./compatibility/)
 - [`/time`](./time/)、[`/frames`](./frames/)、[`/geodesy`](./geodesy/)
 - [`/vocab`](./vocab/)と[`/kepler`](./kepler/)
+- [`/interpolation`, `/mean-elements`, `/mean-elements/fit`](./sampled-orbits/)
 - [`/models/earth-epv00`](./earth-epv00/)
 - [`/observer`](./observer/)と[`/events`](./events/)
 - [`/sgp4`](./sgp4/)と[`/vsop87a/*`](./vsop87a/)
 
-パッケージから到達可能な`src/*`、`dist/*`、`package.json`は契約上追跡しますが、
-サポート対象の天文APIへ昇格させるものではありません。
+`src/*`、`dist/*`、`package.json` は配布物の構成を確認するために記録しています。
+サポート対象の天文計算 API には含まれません。

@@ -3,13 +3,22 @@
 This repository owns the public documentation site for orb.js. Start here,
 then follow the durable records under `.ai/`.
 
+## Answering usage questions
+
+Start with [TASKS.md](TASKS.md) to match inputs and desired outputs to an
+example or [API.md](API.md) to look up a symbol. Check the consumer's version. Follow the example imports, then
+look up the relevant selectors in `api/reference/<version>/contracts.json`.
+The generated inventory and public classification live in `api/snapshots/<version>/`.
+Distinguish examples verified for the evidence version from preview-only names.
+
 ## Current target
 
-- Documented package: `@lizard-isana/orb@3.1.1` (exact version)
+- Manual target: 3.2.0 stable, validated for coordinated release (`api/targets/manual.json`)
+- Executable evidence: `@lizard-isana/orb@3.2.0` (`api/targets/evidence.json`)
 - Site stack: Astro and Starlight on Node 22.12 or later
 - Default locale: English at `/`
 - Japanese locale: `/ja/`, using the same page slugs
-- Hosting: private development for now; GitHub Pages is enabled only at D4
+- Hosting: private until the coordinated D5 release
 
 ## Read before changing the project
 
@@ -27,14 +36,15 @@ then follow the durable records under `.ai/`.
   version-pinned examples, API snapshots, and the documentation build.
 - Do not generate reference prose from orb.js source comments.
 - Treat `@orbContract traceable` as release-unassigned experimental work, not
-  a 3.1.1 input.
+  a 3.2.0 input.
 
 ## Working rules
 
 - Keep the orb.js dependency pinned exactly; never use `latest` in CI.
 - Generate observable package facts, then review classifications separately.
 - Store runnable examples once under `examples/<version>/`; embed those same
-  files in MDX instead of copying code blocks.
+  files in MDX with `TaskExample`. Edit `tasks/` and run `npm run tasks` to
+  regenerate both repository indexes. See `.ai/CONTENT_GUIDE.md`.
 - Keep units, frames, centers, time scales, defaults, and omitted corrections
   explicit in technical content.
 - Introduce specialist terms with enough context to identify what they are and
@@ -52,6 +62,7 @@ then follow the durable records under `.ai/`.
 npm run dev
 npm run build
 npm run check
+npm run check:public-release
 npm run inventory
 npm run check:inventory
 npm run test:examples

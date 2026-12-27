@@ -1,6 +1,6 @@
 ---
-title: ドキュメントへの貢献
-description: 英日対応、version、実行可能性、出典を維持します。
+title: マニュアルの編集手順
+description: 実行例の追加、日英の記述、コミット前の検証方法。
 target: manual
 apiVersion: "3.2"
 contentType: development
@@ -9,17 +9,20 @@ sourceSections:
   - readme.development
 ---
 
-変更前に`AGENT.md`、`.ai/ARCHITECTURE.md`、`.ai/CONTENT_GUIDE.md`、
-`.ai/STATUS.md`、active planを読みます。stable pageは正確なnpm versionを対象にします。
-`draft`は公開状態であり、API version metadataの代わりではありません。
+変更前に `AGENT.md`、`.ai/ARCHITECTURE.md`、`.ai/CONTENT_GUIDE.md`、
+`.ai/STATUS.md` と進行中の計画を確認します。安定版のページは固定した npm 版に合わせます。
+`draft` は公開するかどうかの指定です。対象バージョンは別に記録します。
 
-天文計算に詳しくないJavaScript開発者と、JavaScriptに詳しくない天文分野の利用者の
-両方を想定します。専門用語は、それが何であり、何を調べればよいか分かる文脈とともに
-導入します。計算の天文学上の意味・入力・結果と、JavaScriptのシグネチャ・値の形・
-既定値・例外・可変性は分けて説明します。
+天文計算に慣れていない JavaScript 開発者と、JavaScript に慣れていない天文分野の
+利用者の両方を想定します。専門用語は初出時に役割と正式名称を説明します。
+入力や結果が天文学的に何を表すかと、引数、戻り値、既定値、例外、値の変更といった
+JavaScript 上の動作を分けて説明してください。
 
-英日 slug を一致させます。実行例は `examples/<version>/` に一度だけ置き、同じ source を MDX へ import
-し、固定・offline 入力を使います。単位、座標系、中心、時刻系、既定値、補正、省略効果、有効範囲を明記します。
+英語版と日本語版でページのパスをそろえます。実行例は `examples/<version>/` に置き、
+`tasks/` に登録して両言語の MDX で同じファイルを参照します。入力には固定値を使い、
+オフラインで実行できるようにします。単位、座標系、中心天体、時刻系、既定値、補正、
+省略した効果、適用範囲を明記します。
 
-commit 前に `npm run check` を実行します。schema、provenance、inventory、content contract、locale、例、build、
-link、search、draft 除外を検証します。横断判断と milestone 状態は短い entrypoint ではなく `.ai/` に残します。
+タスクを変更したら `npm run tasks` で索引を再生成します。コミット前に `npm run check` で、
+スキーマ、出典、API の網羅性、ページ構成、言語間の対応、実行例、ビルド、リンク、検索、
+下書きの除外を検証します。設計判断や進捗は `.ai/` に記録してください。

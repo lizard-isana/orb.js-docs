@@ -9,14 +9,11 @@ sourceSections:
   - usage.install
 ---
 
-このpreviewは、正確に**`@lizard-isana/orb@3.2.0`**を対象にしています。以下の
-コマンドを利用できるのは3.2.0の公開後です。それまでは、リリース済みパッケージの
-インストール手順として扱わないでください。再現可能な計算や本番CDN URLでは、常に
-正確なバージョンを固定します。
+import ManualVersion from '../../../../components/ManualVersion.astro';
 
-```sh
-npm install @lizard-isana/orb@3.2.0
-```
+<ManualVersion install />
+
+計算を再現する場合や本番のCDN URLでは、正確な版を指定してください。
 
 統合CommonJS／ES module APIはpackage rootから読み込みます。
 

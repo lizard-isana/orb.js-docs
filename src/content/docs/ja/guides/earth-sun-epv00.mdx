@@ -12,8 +12,7 @@ apiEntries:
 translationStatus: complete
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/models/earth-epv00.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 ## このガイドで計算するもの
 
@@ -36,7 +35,7 @@ import example from '../../../../../examples/3.2.0/models/earth-epv00.mjs?raw';
 
 このモデルは任意のsubpathからimportします。既定のUMD bundleには含まれません。
 
-<Code code={example} lang="js" title="examples/3.2.0/models/earth-epv00.mjs" />
+<TaskExample id="epv00" />
 
 各結果は`t`、`frame`、`center`、`r`、`v`を持つ構造化状態です。`earth`の
 `center: 'sun'`は、`r`が太陽から地球へ向くことを表します。`sun`の

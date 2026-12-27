@@ -12,6 +12,9 @@ sourceSections:
   - readme.browser
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import offlineBuild from '../../../../../tools/offline/build.mjs?raw';
+
 classic script用の完全版は`dist/orb.js`で、統合APIを`window.Orb`として公開します。
 
 ```html
@@ -54,3 +57,26 @@ Chrome／Edge 92+、Firefox 90+、Safari／iOS Safari 15.4+、Chrome for Android
 
 モジュールsubpathにはpackage-aware bundlerを使います。bare importにはimport map
 などが必要で、3.2.0 は CDN URL からの ESM サブパス直接読み込みを対応経路にしていません。
+
+## 観測結果を単一HTMLにまとめてオフラインで開く
+
+Node.js 22.12 以降を使い、新しい作業ディレクトリに
+[火星の観測例](../../guides/observers/#task-observe-mars)を `display` のエクスポートまで
+含めて `observe-mars.mjs` として保存します。同じ場所に下のスクリプトを
+`build.mjs` として保存します。マニュアルのビルド環境とは分けて作業してください。
+
+```sh
+npm init -y
+npm install --save-exact @lizard-isana/orb@3.2.0
+npm install --save-dev --save-exact esbuild@0.28.2
+```
+
+<Code code={offlineBuild} lang="js" title="build.mjs" />
+
+同じディレクトリで `node build.mjs` を実行し、ネットワークを切って `mars.html` を
+直接開きます。東京での観測結果（方位角約3.91°）とライセンス表示を確認できます。
+ビルドには各パッケージが必要ですが、閲覧にはサーバーもCDNも外部モジュールも不要です。
+
+この例は使用するサブパスと火星の完全版係数を同梱します。ほかの天体の完全版が
+必要な場合は各係数も明示的に読み込み、変更後に再ビルドします。
+同梱するコードやデータに必要なライセンス表示を残してください。

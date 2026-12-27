@@ -20,16 +20,18 @@
           "export",
           "kind",
           "status",
-          "canonical",
-          "compatibilityAlias",
-          "sameFunctionObject"
+          "canonical"
         ],
+        "dependentRequired": {
+          "compatibilityAlias": ["sameFunctionObject"],
+          "sameFunctionObject": ["compatibilityAlias"]
+        },
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "subpath": { "type": "string", "pattern": "^\\./" },
           "export": { "type": "string", "minLength": 1 },
           "kind": { "const": "function" },
-          "status": { "const": "accepted-runtime-candidate" },
+          "status": { "enum": ["accepted-runtime-candidate", "verified"] },
           "canonical": { "const": true },
           "compatibilityAlias": { "type": "string", "minLength": 1 },
           "sameFunctionObject": { "const": true }

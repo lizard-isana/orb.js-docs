@@ -1,8 +1,8 @@
 # Guide coverage gaps
 
-Status: active D5a content audit
+Status: D5a guide review, including the planetarium follow-up
 
-Updated: 2026-09-27
+Updated: 2026-12-27
 
 ## Boundary used by this audit
 
@@ -46,16 +46,14 @@ interpretation.
 
 ## Proposed next work
 
-### P2 — Add workflows when reader demand justifies them
+### P2 — Covered after the planetarium trial
 
-1. **Compatible-to-structured adapters.** The API-surface concept explains the
-   boundary, but a migration-style guide could show one legacy body adapted
-   into a structured observer/frame pipeline without implying that adapters
-   repair ambiguous metadata.
-2. **ENU and horizontal vector conversion.** The geodesy guide names the
-   continuation from ECEF to ENU and horizontal coordinates. Add a second
-   executable example if users need the low-level vector workflow separately
-   from the higher-level observer guide.
+1. The [Mars observation](../examples/3.2.0/observer/observe-mars.mjs) and
+   [interpolated observation](../examples/3.2.0/observer/observe-interpolated.mjs)
+   exercise both model boundaries. Adapter defaults are listed in the frames
+   reference. The observer reference explains the Earth model requirements.
+2. The [star direction example](../examples/3.2.0/frames/star-direction.mjs)
+   composes Earth-fixed and local rotations without a position translation.
 
 ## Not separate guides
 

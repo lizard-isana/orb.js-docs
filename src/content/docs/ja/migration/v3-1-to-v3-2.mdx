@@ -1,0 +1,29 @@
+---
+title: 3.1 から 3.2 への移行
+description: 数値の変化、惑星の補正、軌道計算 API を確認します。
+target: manual
+apiVersion: "3.2"
+contentType: migration
+translationStatus: complete
+sourceSections:
+  - readme.release
+  - usage.migration-32
+---
+
+`@lizard-isana/orb@3.2.0` を導入し、日時、座標系、単位、補正の設定をそろえて
+保存済みの結果と比較します。3.1.3 から移行する場合は 3.2 の変更点から確認します。
+
+- 3.1.2 で章動の符号と月の計算が修正されました。視位置や月相の保存値は版と一緒に比較します。
+- 3.1.3 から `Orb.Kepler` の元期は TT ユリウス日です。UTC の元期は
+  `new Orb.Time(date).jd_tt()` で変換し、`xyz(date)` には元の UTC の Date を渡します。
+  事前に時差を加えると二重補正になります。TDB の時系列には表の時刻をそのまま使います。
+- 3.2 は短縮版 VSOP87A の項を同じ項数で選び直したため、既定の惑星位置が変わります。
+  [光行時間と年周光行差](../../guides/full-vsop87a/)は既定で無効です。
+  [二体伝播](../../guides/two-body/)の新しい名前は `propagateTwoBody` で、
+  `propagateKepler` も同じ関数を指します。
+- 新しい[軌道補間と平均軌道のモジュール](../../guides/sampled-orbits/)には幾何学的な標本を渡します。
+  TLE には引き続き [SGP4](../../guides/sgp4/) を使います。
+- 完全版の地球と惑星の表は個別に登録し、`earthVsop87a` と `vsop87a` を独立に
+  指定します。既定値はどちらも `'short'` です。
+- 3.1.2 以前から更新する場合は、観測時の距離単位の明示、SGP4 での落下時の例外、
+  最大値探索での端点の扱いも確認します。[3.1.3 の変更点](https://github.com/lizard-isana/orb.js/tree/v3.2.0#numerical-changes-in-313)も参照してください。

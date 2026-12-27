@@ -14,8 +14,7 @@ sourceSections:
   - usage.structured-geodesy
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/geodesy/site.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 ## このガイドで変換するもの
 
@@ -31,7 +30,7 @@ ECEFは地球中心を原点とし、地球とともに回転する座標軸を�
 
 ## WGS-84地点を変換する
 
-<Code code={example} lang="js" title="examples/3.2.0/geodesy/site.mjs" />
+<TaskExample id="geodesy" />
 
 `geodeticToEcef()`はkm単位の`[x, y, z]`を返します。例では、そのベクトルを`ecefToGeodetic()`で
 測地座標に戻し、浮動小数点計算に適した許容差でround tripを確認します。round tripはobjectの厳密一致ではなく、

@@ -1,0 +1,163 @@
+---
+title: Sampled and Mean Orbits
+description: Interpolate geometric states or osculating elements and fit a reusable orbit for a planetary moon.
+target: manual
+apiVersion: "3.2"
+contentType: guide
+apiEntries:
+  - interpolation.createStateInterpolator
+  - interpolation.createElementInterpolator
+  - mean-elements.fit.fitMeanElements
+  - mean-elements.propagateMeanElements
+  - mean-elements.positionOnEllipse
+  - observer.createObserver
+  - frames.makeState
+  - models.earth-epv00.earthEpv00
+  - models.earth-epv00.sunEpv00
+  - frames.adaptLegacyPlanet
+  - root.Luna
+  - frames.adaptLegacyMoon
+  - frames.transform
+  - kepler.stateToElements
+  - kepler.GM
+translationStatus: complete
+sourceSections:
+  - usage.samples
+---
+
+import TaskExample from '../../../components/TaskExample.astro';
+
+orb.js 3.2 accepts a time series of geometric states or osculating
+elements. For a marker between measurements, interpolate. For a complete
+orbit that changes orientation over time, fit a representative ellipse.
+For a single initial state see [two-body propagation](../two-body/).
+
+- [Estimate velocity for a position-only Mars model](#task-mars-velocity)
+- [Find azimuth and elevation using interpolated Sun and Earth states](#task-observe-interpolated)
+- [Draw a lunar ellipse and compare marker positions with the ephemeris](#task-lunar-orbit)
+
+## Prepare the samples
+
+The first state and element examples use synthetic Mars-centered data. For Horizons, choose geometric
+vectors or elements relative to the parent planet. Use strictly increasing
+Julian dates in one continuous scale (`tdb` or `tt`), one center and one
+frame (`ecliptic-j2000` or `equatorial-j2000`). Keep tabulated TDB dates in
+TDB. Supply angles in radians and the central gravitational parameter `mu`
+from the same source. Convert degrees to radians in mean motion too.
+
+| Input | Length | Velocity | GM | Angular rates |
+| --- | --- | --- | --- | --- |
+| KM-S | km | km/s | km³/s² | rad/s |
+| AU-D | au | au/day | au³/day² | rad/day |
+
+## Position and velocity samples
+
+<TaskExample id="state-samples" />
+
+Cubic Hermite interpolation uses the two bounding positions and velocities.
+At 30 seconds the second component is about 63.9 km. The returned velocity
+is the derivative of the interpolated position. Check intermediate times
+against independent data, especially near a close approach.
+
+## Osculating elements
+
+<TaskExample id="element-samples" />
+
+The interpolator propagates both bounding states to the requested time
+and blends them with cosine weights. Velocity includes the changing weights.
+This avoids averaging angles across a wrap or missing whole revolutions.
+
+Both interpolators return `r` in km and `v` in km/s with the query JD, frame,
+center, time scale and output units. Exact samples return copies. Queries
+outside the table throw. Mark the first row after a maneuver with
+`breakBefore: true` or set `maxGapSeconds` to reject interpolation across
+long gaps. Otherwise all adjacent rows connect.
+
+## Estimate a missing velocity
+
+The [Mars adapter](../../reference/frames/) returns positions in km and
+`v: null`. For a smooth orbit, estimate velocity in km/s from positions
+60 seconds before and after each sample. Keep the same origin and fixed
+axes. This needs data beyond both ends of the six-hour interval.
+Avoid differencing across gaps or maneuvers.
+
+<TaskExample id="mars-velocity" />
+
+Compared with the same full Mars series evaluated directly, the differences
+are about 3.1 m, 0.01 m and 3.1 m. Testing only the midpoint would hide
+larger errors. Vary the difference step and sample spacing for your dates.
+The 5 m check applies only to this example.
+
+## Observe a body between samples
+
+The observer calls `body.state(time)`, while the interpolator takes a
+numeric Julian date. This example samples the geocentric Sun and the
+heliocentric Earth from EPV00 at two instants one hour apart. Both supply
+velocity in fixed J2000 equatorial axes. Use TT throughout and keep each
+requested instant as `t`, including calls during light-time iteration.
+
+<TaskExample id="observe-interpolated" />
+
+At the midpoint in Tokyo the solar azimuth is about 318.21° and elevation
+−20.90°, without refraction. The three checks interpolate both models, the
+Sun alone and Earth alone. Testing them separately matters because the
+EPV00 positions are opposite and errors can cancel. The angular tolerance
+checks this interval only. Record the sample spacing and method separately
+from the original source in `meta.source`.
+
+- The first sample works without light time. With light time the observer
+  also requests earlier emission times, outside this table. Include enough
+  earlier samples for the target distance and check gaps in both tables.
+  Even a reception time inside the table can fail. For example, if the
+  first observation is 90 minutes after the first sample and the light
+  travel time is four hours, the emission time is 2.5 hours before the table
+  starts. Extend the table back beyond the earliest required emission time.
+- The wrapper also works for **TT** element interpolation. Do not pass TT
+  dates to a TDB table. `AstroInstant.jd('tdb')` is unsupported. Both
+  interpolators already return km and km/s even for AU-D inputs.
+- For a Mars-centered sample, add Mars's heliocentric state at the same time
+  in the same axes and units before using `center: 'sun'`. Changing just the
+  label leaves the origin wrong. See [observer requirements](../../reference/observer/).
+
+## Fit once and draw a moon's orbit
+
+<TaskExample id="mean-orbit" />
+
+Supply at least eight bound osculating samples spanning a revolution without
+a gap. Supply `meanMotion` on each row or a `meanMotionPrior` in the same
+units to count turns between sparse samples. A wrong prior can select the
+wrong number of turns. The example supplies the pole in the sample frame.
+Omit it to estimate the pole. A supplied pole and `fixed: true` freeze the orientation.
+
+The saved model holds size, shape, pole and initial angles. Its
+`raanRate`, `periapsisRate` and `meanMotion` are in rad/s. Inspect
+`fit.rmsKm`, `fit.maxKm` and `fit.warnings`. A nearly circular orbit can
+leave periapsis poorly determined. Check dates withheld from the fit.
+Outside `fit.startJD` through `fit.endJD` propagation throws unless
+`extrapolate: true` is explicit. Check the returned `extrapolated` flag.
+
+For playback, load the saved JSON and import only `/mean-elements`.
+Use `r` for the marker. Keep the display time fixed while sweeping eccentric
+anomaly from 0 to 2π on one `ellipse`. Update the line when its orientation
+or display frame changes. For a heliocentric display add Mars's position
+at that same epoch in the same axes and units. Use a mission ephemeris for
+a precise encounter and [SGP4](../sgp4/) for TLE mean elements.
+
+## Derive a representative lunar ellipse from Luna
+
+Take 32 daily positions centered on a withheld instant. Convert each
+Moon position from the ecliptic of its date to the fixed J2000 ecliptic
+**before** differencing. Otherwise motion of the axes enters the estimate.
+Use TT, km, seconds, the sum of Earth and Moon GM in km³/s² and the
+ecliptic north pole. The two-body mean motion is in radians per second.
+
+<TaskExample id="lunar-orbit" />
+
+At the withheld instant the interpolated position differs from Luna by
+about 18 km and the propagated mean position by about 2,173 km. These are
+three-dimensional position differences within this experiment. They do
+not measure distance to the drawn curve. Use the ellipse to show the orbit
+and the ephemeris for the Moon's marker. Inspect the fit and warnings again
+when changing the interval.
+
+See the [interpolation and mean elements reference](../../reference/sampled-orbits/).

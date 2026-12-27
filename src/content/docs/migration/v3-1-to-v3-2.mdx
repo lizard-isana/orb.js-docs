@@ -1,0 +1,33 @@
+---
+title: Upgrade from 3.1 to 3.2
+description: Check numerical baselines, optional corrections and orbit APIs.
+target: manual
+apiVersion: "3.2"
+contentType: migration
+translationStatus: complete
+sourceSections:
+  - readme.release
+  - usage.migration-32
+---
+
+Install `@lizard-isana/orb@3.2.0` and compare saved results using the same
+dates, frames, units and correction settings. If upgrading from 3.1.3,
+start with the 3.2 changes.
+
+- 3.1.2 corrected a nutation sign and lunar calculations. Compare stored
+  apparent positions and lunar phases together with their package version.
+- Since 3.1.3, `Orb.Kepler` expects a TT Julian date for the epoch. Convert
+  a UTC epoch with `new Orb.Time(date).jd_tt()` and pass the original UTC
+  Date to `xyz(date)`. Shifting the Date first counts the offset twice.
+  Keep tabulated TDB times in TDB for sampled orbits.
+- 3.2 reselects the compact VSOP87A terms at the same term counts, so
+  default planetary positions change. [Light time and annual aberration](../../guides/full-vsop87a/)
+  default to off. For [two-body propagation](../../guides/two-body/),
+  `propagateTwoBody` and the older `propagateKepler` name refer to the same function.
+- The new [interpolation and mean orbit modules](../../guides/sampled-orbits/)
+  take geometric samples. For TLEs, keep using [SGP4](../../guides/sgp4/).
+- Register the full Earth and planet tables separately. Set `earthVsop87a`
+  and `vsop87a` independently. Both default to `'short'`.
+- When moving from an earlier 3.1 release, also check explicit distance
+  units in observations, orbital decay errors in SGP4 and the treatment of
+  endpoints in maximum searches. See the [3.1.3 notes](https://github.com/lizard-isana/orb.js/tree/v3.2.0#numerical-changes-in-313).

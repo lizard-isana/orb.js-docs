@@ -139,3 +139,24 @@ stable content to a draft.
 - The production check must resolve relative links, reject root-absolute links
   outside the configured base, verify fragments, and detect accidental
   Japanese-to-English content links.
+
+## Maintaining a task
+
+1. Add one runnable file per target under `examples/<version>/`. Keep
+   unchanged copies byte-identical. Give a changed example a distinct path
+   and declare its override under `versions` as in [two-body](../tasks/orbits.json).
+   A version set to `null` omits a task unavailable in that release.
+2. Add the task to one [topic](../tasks/). Set a stable ID, page slug, input
+   keys, bilingual title and boundary note. Use public export IDs for
+   `primary` and `related`. Use `also` for additional topics. A reference-only
+   task points to the contract group's anchor. Register new topics and input
+   names in [catalog.mjs](../tasks/catalog.mjs).
+3. Place `<TaskExample id="passes" />` with the appropriate ID once in each
+   locale's guide. Explain the input and interpret the output in MDX. Keep
+   page-level API metadata for additional symbols discussed in the prose.
+   The [events guide](../src/content/docs/guides/events.mdx) has multiple examples.
+4. Run `npm run tasks`, inspect the generated Markdown and run `npm run check`.
+   Review the two languages for equivalent meaning, units, model limits and
+   time scales. Automated checks verify structure and imports only for these
+   annotations. Follow the [release rehearsal](decisions/2026-12-27-modular-task-guides.md)
+   for a version change.

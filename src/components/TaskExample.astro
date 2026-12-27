@@ -1,0 +1,26 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import manual from '../../api/targets/manual.json';
+import { tasksFor } from '../../tasks/catalog.mjs';
+
+interface Props { id: string }
+
+const { id } = Astro.props;
+const lang = Astro.currentLocale === 'ja' ? 'ja' : 'en';
+const task = tasksFor(manual.releaseVersion).find(item => item.id === id);
+if (!task) throw new Error(`Unknown task: ${id}`);
+
+const examples = import.meta.glob<string>('../../examples/**/*.mjs', {
+  query: '?raw', import: 'default', eager: true
+});
+const code = examples[`../../${task.example}`];
+if (!code) throw new Error(`Missing example for ${id}: ${task.example}`);
+---
+<section id={`task-${id}`} class="task-example" aria-label={task.title[lang]}>
+  <p><strong>{task.title[lang]}</strong><br />{task.note[lang]}</p>
+  <Code code={code} lang="js" title={task.example} />
+</section>
+
+<style>
+  .task-example { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+</style>

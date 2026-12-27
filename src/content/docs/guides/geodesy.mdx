@@ -14,8 +14,7 @@ sourceSections:
   - usage.structured-geodesy
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/geodesy/site.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 ## What this guide converts
 
@@ -35,7 +34,7 @@ kilometers for height and Cartesian vectors.
 
 ## Convert a WGS-84 site
 
-<Code code={example} lang="js" title="examples/3.2.0/geodesy/site.mjs" />
+<TaskExample id="geodesy" />
 
 `geodeticToEcef()` returns `[x, y, z]` in km. The example converts that vector
 back with `ecefToGeodetic()` and checks the round trip with tolerances suitable

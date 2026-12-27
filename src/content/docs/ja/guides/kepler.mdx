@@ -6,6 +6,7 @@ apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Kepler
+  - root.Cartesian
   - kepler.GM
   - kepler.elementsToState
   - kepler.stateToElements
@@ -15,9 +16,7 @@ sourceSections:
   - usage.structured-kepler
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import elementsExample from '../../../../../examples/3.2.0/kepler/elements.mjs?raw';
-import roundTripExample from '../../../../../examples/3.2.0/kepler/round-trip.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 このガイドでは、ケプラー軌道要素から、その軌道上にある天体の位置と速度を求めます。
 すでに分かっている直交座標の位置・速度を時間方向に進める操作は、軌道要素を入力する
@@ -63,7 +62,7 @@ import roundTripExample from '../../../../../examples/3.2.0/kepler/round-trip.mj
 楕円の方程式求解は統合APIの`Orb.Kepler`の内部処理です。モジュールAPIの`elementsToState()`は、
 すでに求められた真近点角を受け取ります。
 
-<Code code={elementsExample} lang="js" title="examples/3.2.0/kepler/elements.mjs" />
+<TaskExample id="kepler" />
 
 この例では、既定の太陽重力パラメータを使い、軌道の形、空間内の向き、元期の
 平均近点角を指定しています。`xyz()`は指定日時のJ2000黄道直交座標での位置をau、
@@ -75,7 +74,7 @@ import roundTripExample from '../../../../../examples/3.2.0/kepler/round-trip.mj
 変換します。日時や平均近点角を受け取らず、平均近点角形式のケプラー方程式も解きません。
 `stateToElements()`は逆方向の変換です。
 
-<Code code={roundTripExample} lang="js" title="examples/3.2.0/kepler/round-trip.mjs" />
+<TaskExample id="elements" />
 
 最初の結果では、指定した6要素が設定した数値許容範囲内で復元されます。二つ目は、完全な
 円軌道かつ赤道軌道での特異点規約を確認します。この軌道では昇交点と近点の方向を一意に
@@ -84,8 +83,8 @@ import roundTripExample from '../../../../../examples/3.2.0/kepler/round-trip.mj
 
 これらのモジュール関数はkm、km/s、ラジアン、km³/s²を使います。円軌道・赤道軌道の
 特異点では`raan`や`argumentOfPeriapsis`を0とし、残る角に物理的な経度を持たせる
-規約です。legacyの`Orb.Cartesian`では、正確な円・赤道軌道の角度欄が`NaN`に
-なることがあります。
+規約です。統合API の `Orb.Cartesian` でも同じ規約を使いますが、角度は度、位置と速度は
+au と au/日で扱います。
 
-これらの変換関数は、ある瞬間の状態の表現方法を変えるだけで、時刻を進めません。
-既存の直交座標状態を時間伝播する方法は、orb.js 3.2向けの二体問題ガイドで別に扱います。
+同じ時刻の状態を別の形式に変換する操作です。位置と速度から別の時刻の状態を求めるには
+[二体伝播](../two-body/)を使います。

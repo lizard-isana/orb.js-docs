@@ -39,6 +39,9 @@ export function apiIdentifiers(inventory, classification) {
     }
   }
 
+  for (const member of classification.members) {
+    identifiers.push({ ...member, page: member.documentation.page });
+  }
   return identifiers;
 }
 
@@ -48,6 +51,8 @@ export function resultIdentifiers(classification) {
     frames: 'reference/frames',
     geodesy: 'reference/geodesy',
     kepler: 'reference/kepler',
+    interpolation: 'reference/sampled-orbits',
+    'mean-elements': 'reference/sampled-orbits',
     models: 'reference/earth-epv00',
     observer: 'reference/observer',
     root: 'reference/package-root',

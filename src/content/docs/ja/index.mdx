@@ -12,19 +12,24 @@ hero:
     - text: クイックスタート
       link: ./start-here/quick-start/
       icon: right-arrow
+    - text: 目的から探す
+      link: ./guides/#目的から探す
+      variant: secondary
+    - text: 入力から探す
+      link: ./guides/#入力から探す
+      variant: secondary
     - text: APIリファレンス
-      link: ./reference/package-root/
+      link: ./reference/
       variant: minimal
 ---
+
+import ManualVersion from '../../../components/ManualVersion.astro';
 
 orb.jsは、JavaScriptから天文計算を行うためのライブラリです。太陽・月・惑星・
 人工衛星の位置、座標変換、観測地点から見た方向、出・没・南中、月相、衛星パス
 などを計算できます。
 
-このサイトは、最初の詳細な公式マニュアルとして公開する
-**`@lizard-isana/orb@3.2.0`**版のpreviewです。それぞれの計算が天文学的に何を
-意味するかと、JavaScriptからどう呼び出すかの両方を説明します。正確な3.2.0成果物で
-マニュアル全体を検証するまで公開できず、現在の実行可能な検証基準は3.1.1です。
+<ManualVersion />
 
 ## orb.jsの二つの使い方
 
@@ -34,11 +39,6 @@ orb.jsは、JavaScriptから天文計算を行うためのライブラリです�
   使います。利用者が計算段階を組み合わせ、時刻系、座標系、原点、単位、数値モデル、
   補正を明示します。
 
-まず[インストール](./start-here/installation/)を行い、
-[統合APIとモジュールAPI](./start-here/api-surfaces/)を比較してから、目的別の
-[ガイド](./guides/)へ進んでください。[基本概念](./concepts/)では、結果を
-解釈するために必要な時刻・座標・単位・モデルの用語を説明しますが、天文学の
-教科書そのものを目指すものではありません。
-
-3.2マニュアルへ含めるページは本番相当のpreview buildへ残し、ナビゲーション、リンク、
-検索、英日対応を検査します。3.2の対象外にある実験だけをdraftとして除外します。
+導入手順は[インストール](./start-here/installation/)、APIの使い分けは
+[統合APIとモジュールAPI](./start-here/api-surfaces/)を参照してください。
+[基本概念](./concepts/)では、結果を読み取るために必要な時刻系・座標系・単位を説明します。

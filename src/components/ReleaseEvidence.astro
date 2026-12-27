@@ -1,0 +1,29 @@
+---
+import evidence from '../../api/targets/evidence.json';
+import manual from '../../api/targets/manual.json';
+import type current from '../../api/snapshots/3.2.0/provenance.json';
+
+const records = import.meta.glob('../../api/snapshots/*/provenance.json', {
+  eager: true, import: 'default'
+}) as Record<string, typeof current>;
+const record = records[`../../api/snapshots/${evidence.version}/provenance.json`];
+const { source, package: artifact } = record;
+const repository = source.repository.replace(/\.git$/, '');
+const ja = Astro.currentLocale === 'ja';
+---
+<dl>
+  <dt>{ja ? 'マニュアル' : 'Manual'}</dt>
+  <dd>orb.js {manual.manualVersion}</dd>
+  <dt>{ja ? '検証用パッケージ' : 'Verified package'}</dt>
+  <dd><a href={`https://www.npmjs.com/package/${artifact.name}/v/${artifact.version}`}>{artifact.name}@{artifact.version}</a></dd>
+  <dt>{ja ? 'ソースのコミット' : 'Source commit'}</dt>
+  <dd><a href={`${repository}/commit/${source.commit}`}><code>{source.commit}</code></a></dd>
+  <dt>{ja ? '配布ファイルの SHA-256' : 'Package tarball SHA-256'}</dt>
+  <dd><code>{artifact.sha256}</code></dd>
+  <dt>{ja ? 'マニュアルのリポジトリ' : 'Documentation repository'}</dt>
+  <dd><a href="https://github.com/lizard-isana/orb.js-docs">lizard-isana/orb.js-docs</a></dd>
+</dl>
+<style>
+  dd { margin-inline-start: 0; overflow-wrap: anywhere; }
+  dt { font-weight: bold; }
+</style>

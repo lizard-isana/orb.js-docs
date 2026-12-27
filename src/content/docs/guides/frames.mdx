@@ -8,13 +8,17 @@ apiEntries:
   - frames.makeState
   - frames.transform
   - frames.transformationMatrix
+  - geodesy.enuMatrix
+  - geodesy.enuToHorizontal
+  - frames.matVec
+  - frames.matMul
 translationStatus: complete
 sourceSections:
   - usage.structured-frames
+  - readme.supplement
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/frames/transform.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 ## What this guide transforms
 
@@ -39,7 +43,7 @@ The structured input contains:
 The example creates an Earth-centered J2000 equatorial state and converts it
 to equatorial axes of date.
 
-<Code code={example} lang="js" title="examples/3.2.0/frames/transform.mjs" />
+<TaskExample id="frames" />
 
 The returned state keeps the same `AstroInstant` and `center`, changes `frame`
 to `equatorial-of-date`, and contains rotated `r` and `v` vectors. A velocity
@@ -60,3 +64,31 @@ For the meaning of frame, center, and origin labels, see
 [Frame, center, and origin representation](../../concepts/frames-centers/).
 For exact supported tokens and paths, see the
 [`/frames` API reference](../../reference/frames/).
+
+## Project distant stars onto the local sky
+
+Start with J2000 equatorial right ascension in hours and declination in degrees.
+Form a unit direction for each star. Convert to Earth-fixed axes (ECEF), then
+to local east, north and up (ENU). Compose the rotations once per site and
+instant. A unit direction passed to `toHorizontal` as a geocentric position
+would put the star only 1 km from Earth's center.
+
+<TaskExample id="star-direction" />
+
+The approximate Polaris direction gives about 35.14° elevation in Tokyo.
+Azimuth increases eastward from north and is undefined at the zenith and
+nadir. The other two directions test east and west. Discard the vector
+length returned as `range`. The rotation includes precession, nutation and
+Earth rotation. This example omits proper motion, parallax, aberration and
+refraction. For a nearby body with a known distance, use
+[the observer](../observers/#task-observe-mars).
+
+## Star catalogues and constellation lines
+
+The separate [sky supplement](https://github.com/lizard-isana/orb.js/tree/v3.2.0/supplement)
+includes HYG 4.2 stars and lines for all 88 constellations. Use `stars/short.json`
+for a small chart. Its 1,634 stars include 28 fainter endpoints beyond the
+magnitude cut. Join `constellations/lines.json` and `stars/names.ja.json` by
+Hipparcos number (`hip`). Use `ra` in hours and `dec` in degrees with the example
+above. Keep the included CC BY-SA 4.0 notice with the star data. The lines and
+code use MIT. The npm package contains no catalogue.

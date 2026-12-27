@@ -1,20 +1,19 @@
 ---
-title: Fixture と再現性
-description: 決定的な入力と意味のある数値 assertion を保ちます。
+title: テストデータと再現性
+description: 固定した入力と、計算モデルに適した許容誤差を使って検証する方法。
 target: manual
 apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-ドキュメント例は固定時刻、埋め込みTLE／OMM、network非依存です。3.2マニュアルに
-表示するソースは`examples/3.2.0/`からimportするため、将来の試験版と表示版が
-分かれません。preview中はこれらを保留し、保存済みの`examples/3.1.1/`検証一式を
-正確に固定した検証用パッケージで実行します。3.2.0候補の導入後は、対応する3.2例が
-実行対象になります。
+サイトに掲載する `examples/3.2.0/` のファイルをそのまま `@lizard-isana/orb@3.2.0`
+で実行します。時刻は固定し、TLE や OMM などの入力データも例に含めて、ネットワークに
+接続せずに検証できるようにしています。旧版の実行例は `examples/3.1.1/` に保存しています。
 
-数値 test では単位を明記し、モデルに合う tolerance を使います。現在時刻、過剰な小数桁 assertion、
-座標系・中心・元期・補正・モデルを欠く snapshot は避けます。
+数値を比較するときは単位を明記し、モデルの精度に合った許容誤差を設定します。現在時刻を
+入力に使うと再現が難しくなります。結果を保存するときは、座標系、中心天体、元期、補正の
+設定、モデルも一緒に記録してください。
 
-algorithm reference vector と生成 data の再現性は package repository が担当します。このサイトは例と
-observable inventory を検証し、runtime test suite は複製しません。
+参照値との比較や係数表の再生成は orb.js 本体のリポジトリで検証します。
+このサイトでは実行例と、配布物から取得した API 一覧を検証します。

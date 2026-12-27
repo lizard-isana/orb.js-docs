@@ -16,6 +16,22 @@ import ApiInventory from '../../../../components/ApiInventory.astro';
 factoryはfreezeされた地点オブジェクトを返し、光行時間、年周光行差、大気差、
 メタデータ出力はオプションで明示します。
 
+## 地球と対象天体のモデル
+
+`createObserver(location, configuration)` の第2引数で指定できるキーは
+`earth` だけです。未知のキーは `RangeError` になります。既定は `earthEpv00` です。
+各モデルの `state(instant)` は、要求された `AstroInstant` を `t` とし、
+`equatorial-j2000` に変換できる座標系で位置（km）と必要な速度（km/s）を返します。
+
+- 地球は `center: 'sun'` を使います。年周光行差には地球の速度が必要です。
+- 対象の中心は `'sun'` または `'earth'` です。地心の対象で光行時間と年周光行差を
+  どちらも指定しない場合、地球モデルの計算は省かれます。
+- 光行時間補正では対象を放射時刻にも評価します。地心の対象では地球も放射時刻に
+  評価するため、両モデルで必要な期間をカバーしてください。
+
+補正は `site.observe(body, instant, options)` で指定します。
+[地球モデルを差し替える例](../../guides/sampled-orbits/#task-observe-interpolated)も参照してください。
+
 <ApiContracts page="reference/observer" />
 
 ## 観測されたインベントリ

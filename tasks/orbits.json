@@ -1,0 +1,254 @@
+{
+  "id": "orbits",
+  "title": {
+    "en": "Orbital elements and propagation",
+    "ja": "軌道要素と軌道伝播"
+  },
+  "tasks": [
+    {
+      "id": "kepler",
+      "page": "guides/kepler",
+      "inputs": [
+        "elements",
+        "time"
+      ],
+      "primary": [
+        "root.Kepler"
+      ],
+      "related": [],
+      "example": "kepler/elements.mjs",
+      "title": {
+        "en": "Compute position and velocity from orbital elements and a date",
+        "ja": "軌道要素と日時から位置・速度を求める"
+      },
+      "note": {
+        "en": "Check the installed version’s epoch convention.",
+        "ja": "利用する版の元期と時刻系を確認"
+      }
+    },
+    {
+      "id": "elements",
+      "page": "guides/kepler",
+      "inputs": [
+        "elements",
+        "state"
+      ],
+      "primary": [
+        "kepler.elementsToState",
+        "kepler.stateToElements"
+      ],
+      "related": [],
+      "example": "kepler/round-trip.mjs",
+      "title": {
+        "en": "Convert between a state and osculating elements",
+        "ja": "同じ瞬間の状態と接触軌道要素を相互変換する"
+      },
+      "note": {
+        "en": "Use true anomaly and check the angle convention for circular orbits.",
+        "ja": "真近点角を使用。円軌道の角度に注意"
+      }
+    },
+    {
+      "id": "two-body",
+      "page": "guides/two-body",
+      "inputs": [
+        "state"
+      ],
+      "primary": [
+        "kepler.propagateKepler"
+      ],
+      "related": [
+        "kepler.GM"
+      ],
+      "example": "kepler/propagate.mjs",
+      "title": {
+        "en": "Propagate a Cartesian state by 600 seconds",
+        "ja": "位置・速度を600秒後まで進める"
+      },
+      "note": {
+        "en": "Use km, km/s and the central body’s GM for ideal two-body motion.",
+        "ja": "理想的な二体運動。km、km/s、秒と中心天体のGMを使用"
+      },
+      "versions": {
+        "3.2.0": {
+          "primary": [
+            "kepler.propagateTwoBody"
+          ],
+          "related": [
+            "kepler.GM",
+            "kepler.propagateKepler"
+          ],
+          "example": "kepler/propagate-two-body.mjs"
+        }
+      }
+    },
+    {
+      "id": "state-samples",
+      "page": "guides/sampled-orbits",
+      "inputs": [
+        "state",
+        "time"
+      ],
+      "primary": [
+        "interpolation.createStateInterpolator"
+      ],
+      "related": [],
+      "example": "orbits/state.mjs",
+      "title": {
+        "en": "Interpolate positions and velocities between samples",
+        "ja": "位置・速度の時系列を補間する"
+      },
+      "note": {
+        "en": "Use short intervals and mark gaps.",
+        "ja": "間隔を短くし、欠測区間を指定"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    },
+    {
+      "id": "element-samples",
+      "page": "guides/sampled-orbits",
+      "inputs": [
+        "elements",
+        "time"
+      ],
+      "primary": [
+        "interpolation.createElementInterpolator"
+      ],
+      "related": [],
+      "example": "orbits/elements.mjs",
+      "title": {
+        "en": "Interpolate between osculating element sets",
+        "ja": "接触軌道要素の時系列を補間する"
+      },
+      "note": {
+        "en": "Supply the central GM and angles in radians.",
+        "ja": "中心天体の重力定数とラジアン単位の角度を指定"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    },
+    {
+      "id": "mean-orbit",
+      "page": "guides/sampled-orbits",
+      "inputs": [
+        "elements",
+        "time"
+      ],
+      "primary": [
+        "mean-elements.fit.fitMeanElements",
+        "mean-elements.propagateMeanElements",
+        "mean-elements.positionOnEllipse"
+      ],
+      "related": [],
+      "example": "orbits/mean.mjs",
+      "title": {
+        "en": "Fit and replay a planetary moon’s mean orbit",
+        "ja": "惑星の衛星の平均軌道要素を求めて伝播する"
+      },
+      "note": {
+        "en": "Draw the entire ellipse at one epoch.",
+        "ja": "表示時刻を固定して楕円を描く"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    },
+    {
+      "id": "observe-interpolated",
+      "page": "guides/sampled-orbits",
+      "inputs": [
+        "time",
+        "site",
+        "state"
+      ],
+      "primary": [
+        "interpolation.createStateInterpolator",
+        "frames.makeState",
+        "observer.createObserver"
+      ],
+      "related": [
+        "models.earth-epv00.earthEpv00",
+        "models.earth-epv00.sunEpv00"
+      ],
+      "example": "observer/observe-interpolated.mjs",
+      "title": {
+        "en": "Observe the Sun using interpolated Sun and Earth states",
+        "ja": "太陽と地球の補間結果から太陽の方位角・高度を求める"
+      },
+      "note": {
+        "en": "Use TT and cover emission times in both tables.",
+        "ja": "TTで統一し、両方の標本を放射時刻まで確保。"
+      },
+      "versions": {
+        "3.1.1": null
+      },
+      "also": [
+        "positions"
+      ]
+    },
+    {
+      "id": "mars-velocity",
+      "page": "guides/sampled-orbits",
+      "inputs": [
+        "state",
+        "time"
+      ],
+      "primary": [
+        "frames.adaptLegacyPlanet",
+        "interpolation.createStateInterpolator"
+      ],
+      "related": [
+        "root.Mars",
+        "root.registerVSOP87A"
+      ],
+      "example": "orbits/mars-velocity.mjs",
+      "title": {
+        "en": "Estimate velocity and interpolate a position-only Mars model",
+        "ja": "位置だけを返す火星モデルから速度を推定して補間する"
+      },
+      "note": {
+        "en": "Use fixed axes. Compare several times inside the interval.",
+        "ja": "固定軸で差分を取り、区間内の複数時刻で検証。"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    },
+    {
+      "id": "lunar-orbit",
+      "page": "guides/sampled-orbits",
+      "inputs": [
+        "time",
+        "state",
+        "elements"
+      ],
+      "primary": [
+        "frames.adaptLegacyMoon",
+        "kepler.stateToElements",
+        "mean-elements.fit.fitMeanElements"
+      ],
+      "related": [
+        "root.Luna",
+        "frames.transform",
+        "interpolation.createElementInterpolator",
+        "mean-elements.propagateMeanElements",
+        "mean-elements.positionOnEllipse"
+      ],
+      "example": "orbits/lunar-orbit.mjs",
+      "title": {
+        "en": "Fit a lunar orbit from Luna and compare interpolated and mean positions",
+        "ja": "Lunaから月の平均軌道を求め、補間位置と比較する"
+      },
+      "note": {
+        "en": "Rotate each position to fixed J2000 axes before estimating velocity.",
+        "ja": "各時刻の位置をJ2000の固定軸に変換してから速度を推定。"
+      },
+      "versions": {
+        "3.1.1": null
+      }
+    }
+  ]
+}

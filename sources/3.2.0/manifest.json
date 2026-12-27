@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "3.2.0",
+  "sourceCommit": "cc04fe1acb73eb05a303f929865caf9ef90df062",
+  "documents": [
+    {
+      "path": "migration-v2-to-v3.1.en.md",
+      "sha256": "5eeae613ea123b44497be5cbd3ca70c3840e3e58fc4fbc9c5b5ef374899dd30a"
+    },
+    {
+      "path": "migration-v2-to-v3.1.ja.md",
+      "sha256": "3aaaf452979cc66c0ca58b674267fb9f11c694e0f2d258fb2067be72d4d806ea"
+    },
+    {
+      "path": "readme.md",
+      "sha256": "44c4bd04e3e4c31ba12fb36a5392d86c0e5c78045b06b1b098bb36c80083d66e"
+    },
+    {
+      "path": "usage.en.md",
+      "sha256": "4e9737961ba002e97f8a104431b8a4a3ef96bc1ac97ec262bc103d5f8443bfa6"
+    },
+    {
+      "path": "usage.ja.md",
+      "sha256": "f8be38e3bef6449b9e91e247db05d57b072bd5f3066e674dbd89216174255aff"
+    }
+  ],
+  "sections": [
+    {
+      "id": "readme.summary",
+      "source": "readme.md",
+      "heading": "orb.js v3.2",
+      "canonicalRoute": "start-here"
+    },
+    {
+      "id": "readme.api-surfaces",
+      "source": "readme.md",
+      "heading": "Choose an API surface",
+      "canonicalRoute": "start-here/api-surfaces"
+    },
+    {
+      "id": "readme.browser",
+      "source": "readme.md",
+      "heading": "Browser",
+      "canonicalRoute": "start-here/browser"
+    },
+    {
+      "id": "readme.development",
+      "source": "readme.md",
+      "heading": "Development",
+      "canonicalRoute": "development/contributing"
+    },
+    {
+      "id": "usage.install",
+      "source": "usage.{locale}.md",
+      "heading": "Install and load",
+      "canonicalRoute": "start-here/installation"
+    },
+    {
+      "id": "usage.api-surfaces",
+      "source": "usage.{locale}.md",
+      "heading": "Choose between compatible and structured APIs",
+      "canonicalRoute": "start-here/api-surfaces"
+    },
+    {
+      "id": "usage.compatible-positions",
+      "source": "usage.{locale}.md",
+      "heading": "Sun, Moon, and planets",
+      "canonicalRoute": "guides/positions"
+    },
+    {
+      "id": "usage.compatible-kepler",
+      "source": "usage.{locale}.md",
+      "heading": "Compatible Kepler orbits",
+      "canonicalRoute": "guides/kepler"
+    },
+    {
+      "id": "usage.compatible-sgp4",
+      "source": "usage.{locale}.md",
+      "heading": "Compatible SGP4",
+      "canonicalRoute": "guides/sgp4"
+    },
+    {
+      "id": "usage.compatible-observations",
+      "source": "usage.{locale}.md",
+      "heading": "Compatible observations",
+      "canonicalRoute": "guides/observers"
+    },
+    {
+      "id": "usage.compatible-helpers",
+      "source": "usage.{locale}.md",
+      "heading": "Compatible time and coordinate helpers",
+      "canonicalRoute": "concepts/composition"
+    },
+    {
+      "id": "usage.structured-time",
+      "source": "usage.{locale}.md",
+      "heading": "@lizard-isana/orb/time",
+      "canonicalRoute": "guides/time"
+    },
+    {
+      "id": "usage.structured-frames",
+      "source": "usage.{locale}.md",
+      "heading": "@lizard-isana/orb/frames",
+      "canonicalRoute": "guides/frames"
+    },
+    {
+      "id": "usage.structured-geodesy",
+      "source": "usage.{locale}.md",
+      "heading": "@lizard-isana/orb/geodesy",
+      "canonicalRoute": "guides/geodesy"
+    },
+    {
+      "id": "usage.structured-kepler",
+      "source": "usage.{locale}.md",
+      "heading": "Structured Kepler propagation",
+      "canonicalRoute": "guides/kepler"
+    },
+    {
+      "id": "usage.structured-observer",
+      "source": "usage.{locale}.md",
+      "heading": "Structured Earth/Sun and observer",
+      "canonicalRoute": "guides/observers"
+    },
+    {
+      "id": "usage.events",
+      "source": "usage.{locale}.md",
+      "heading": "Structured events",
+      "canonicalRoute": "guides/events"
+    },
+    {
+      "id": "usage.structured-sgp4",
+      "source": "usage.{locale}.md",
+      "heading": "Structured SGP4 semantics",
+      "canonicalRoute": "guides/sgp4"
+    },
+    {
+      "id": "usage.full-vsop87a",
+      "source": "usage.{locale}.md",
+      "heading": "Optional full VSOP87A data",
+      "canonicalRoute": "guides/full-vsop87a"
+    },
+    {
+      "id": "usage.models-accuracy",
+      "source": "usage.{locale}.md",
+      "heading": "Models, accuracy, and omitted effects",
+      "canonicalRoute": "concepts/accuracy-provenance"
+    },
+    {
+      "id": "usage.migration-v3",
+      "source": "usage.{locale}.md",
+      "heading": "Migrating from v3.0 to v3.1",
+      "canonicalRoute": "migration/v3-0-to-v3-1"
+    },
+    {
+      "id": "usage.errors",
+      "source": "usage.{locale}.md",
+      "heading": "Errors and reproducibility",
+      "canonicalRoute": "guides/errors-reproducibility"
+    },
+    {
+      "id": "migration-v2.intro",
+      "source": "migration-v2-to-v3.1.{locale}.md",
+      "heading": "Migrating from orb.js v2 to v3.1",
+      "canonicalRoute": "migration/v2-4-1-to-v3-1"
+    },
+    {
+      "id": "migration-v2.sequence",
+      "source": "migration-v2-to-v3.1.{locale}.md",
+      "heading": "Recommended migration sequence",
+      "canonicalRoute": "migration/v2-4-1-to-v3-1"
+    },
+    {
+      "id": "migration-v2.distribution",
+      "source": "migration-v2-to-v3.1.{locale}.md",
+      "heading": "Change the distribution",
+      "canonicalRoute": "migration/v2-4-1-to-v3-1"
+    },
+    {
+      "id": "migration-v2.compatibility",
+      "source": "migration-v2-to-v3.1.{locale}.md",
+      "heading": "Keep the legacy API, then review results",
+      "canonicalRoute": "migration/v2-4-1-to-v3-1"
+    },
+    {
+      "id": "migration-v2.structured",
+      "source": "migration-v2-to-v3.1.{locale}.md",
+      "heading": "Optionally adopt structured APIs",
+      "canonicalRoute": "migration/v2-4-1-to-v3-1"
+    },
+    {
+      "id": "migration-v2.checklist",
+      "source": "migration-v2-to-v3.1.{locale}.md",
+      "heading": "Migration test checklist",
+      "canonicalRoute": "migration/v2-4-1-to-v3-1"
+    },
+    {
+      "id": "readme.release",
+      "source": "readme.md",
+      "heading": "Changes in 3.2.0",
+      "canonicalRoute": "migration/v3-1-to-v3-2"
+    },
+    {
+      "id": "readme.supplement",
+      "source": "readme.md",
+      "heading": "Optional star catalogues and constellation lines",
+      "canonicalRoute": "guides/frames"
+    },
+    {
+      "id": "usage.planet-corrections",
+      "source": "usage.{locale}.md",
+      "heading": "Optional planet corrections",
+      "canonicalRoute": "guides/full-vsop87a"
+    },
+    {
+      "id": "usage.samples",
+      "source": "usage.{locale}.md",
+      "heading": "3.2 — sampled ephemerides and mean elements",
+      "canonicalRoute": "guides/sampled-orbits"
+    },
+    {
+      "id": "usage.migration-32",
+      "source": "usage.{locale}.md",
+      "heading": "Migration from 3.1.3",
+      "canonicalRoute": "migration/v3-1-to-v3-2"
+    }
+  ]
+}

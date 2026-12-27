@@ -1,0 +1,61 @@
+{
+  "id": "satellites",
+  "title": {
+    "en": "Earth satellites",
+    "ja": "人工衛星"
+  },
+  "tasks": [
+    {
+      "id": "sgp4",
+      "page": "guides/sgp4",
+      "inputs": [
+        "tle",
+        "time"
+      ],
+      "primary": [
+        "sgp4.createSatellite"
+      ],
+      "related": [
+        "time.AstroInstant"
+      ],
+      "example": "sgp4/iss.mjs",
+      "title": {
+        "en": "Get the ISS state and ground position from a TLE",
+        "ja": "TLEからISSの位置と地上直下点を求める"
+      },
+      "note": {
+        "en": "Distinguish the TEME state from WGS-84 geodetic coordinates.",
+        "ja": "地心TEMEとWGS-84測地座標を区別"
+      }
+    },
+    {
+      "id": "passes",
+      "page": "guides/events",
+      "inputs": [
+        "tle",
+        "site",
+        "interval"
+      ],
+      "primary": [
+        "events.satellitePasses"
+      ],
+      "related": [
+        "sgp4.createSatellite",
+        "observer.createObserver",
+        "time.AstroInstant"
+      ],
+      "example": "events/satellite-passes.mjs",
+      "title": {
+        "en": "Find ISS passes above 10° at an observing site",
+        "ja": "TLE・地点・期間からISSの仰角10度以上の通過を探す"
+      },
+      "note": {
+        "en": "Fixed 2020 TLE. Sunlight and optical visibility are uncomputed.",
+        "ja": "2020年の固定TLEを使用。日照や肉眼での可視性は未判定"
+      },
+      "also": [
+        "events"
+      ]
+    }
+  ]
+}

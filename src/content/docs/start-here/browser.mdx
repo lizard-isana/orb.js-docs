@@ -12,6 +12,9 @@ sourceSections:
   - readme.browser
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import offlineBuild from '../../../../tools/offline/build.mjs?raw';
+
 The complete classic browser build is `dist/orb.js`. It exposes the integrated
 API as `window.Orb`:
 
@@ -60,3 +63,27 @@ web views are not guaranteed separately.
 Use a package-aware bundler for module subpaths. Native bare imports need
 an import map or URL mapping; direct CDN ESM subpath loading is not a supported
 entry path in 3.2.0.
+
+## Open an observation as a single offline HTML file
+
+Use Node.js 22.12+ in a new project directory. Copy the
+[Mars example](../../guides/observers/#task-observe-mars) into
+`observe-mars.mjs`, including its `display` export. Save the build script
+below as `build.mjs` in the same directory. Keep this separate from the documentation site's dependencies.
+
+```sh
+npm init -y
+npm install --save-exact @lizard-isana/orb@3.2.0
+npm install --save-dev --save-exact esbuild@0.28.2
+```
+
+<Code code={offlineBuild} lang="js" title="build.mjs" />
+
+Run `node build.mjs` from that directory. Open `mars.html` directly with
+networking off. The page should show the Tokyo observation (azimuth about
+3.91°) and license notices. Build time requires the packages. Viewing the
+file requires no server, CDN or external modules.
+
+The example bundles the subpaths and full Mars table it imports. Add any
+other required tables explicitly. Rebuild after changing inputs. Keep the
+relevant notices for code and data you include.

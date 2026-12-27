@@ -35,3 +35,8 @@ adapterは曖昧な値を安全にはしません。元objectに合うadapterを
 統合API内の座標面回転は、認識した地球中心markerを維持します。markerのない統合APIの黄道入力は歴史的な太陽中心規約を保ち、回転前に地心化します。この互換規則があるため、centerを数値から推測してはいけません。
 
 このページは表現の境界を定義し、個々の計算手順は扱いません。まず[APIサーフェスを選ぶ](../../start-here/api-surfaces/)を確認し、実際の接続方法は[時刻系の変換](../../guides/time/)、[座標系の変換](../../guides/frames/)、[ケプラー軌道要素](../../guides/kepler/)の各ガイドを参照してください。
+
+APIをつなぐときは[アダプターごとの単位と速度の有無](../../reference/frames/)を確認してください。
+[火星の日心位置から地平座標を求める例](../../guides/observers/#task-observe-mars)と
+[時系列から観測用の天体モデルを作る例](../../guides/sampled-orbits/#task-observe-interpolated)で
+具体的な手順を確認できます。

@@ -8,13 +8,17 @@ apiEntries:
   - frames.makeState
   - frames.transform
   - frames.transformationMatrix
+  - geodesy.enuMatrix
+  - geodesy.enuToHorizontal
+  - frames.matVec
+  - frames.matMul
 translationStatus: complete
 sourceSections:
   - usage.structured-frames
+  - readme.supplement
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/frames/transform.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 ## このガイドで変換するもの
 
@@ -36,7 +40,7 @@ import example from '../../../../../examples/3.2.0/frames/transform.mjs?raw';
 
 例では、地心・J2000赤道座標の状態を作り、当日赤道座標へ変換します。
 
-<Code code={example} lang="js" title="examples/3.2.0/frames/transform.mjs" />
+<TaskExample id="frames" />
 
 返り値は同じ`AstroInstant`と`center`を維持し、`frame`を`equatorial-of-date`に変更し、
 回転後の`r`と`v`を持ちます。日付依存の回転は状態契約の位置と速度の両方に影響するため、
@@ -51,3 +55,28 @@ matrix自体が必要なときだけ`transformationMatrix()`を使います。�
 
 frame・center・originの意味は[座標系・中心・原点の表現](../../concepts/frames-centers/)、
 対応tokenと変換経路は[`/frames` APIリファレンス](../../reference/frames/)を参照してください。
+
+## 恒星の方向を地平座標に変換する
+
+J2000赤道座標の赤経（時）と赤緯（度）から、星ごとに単位方向ベクトルを作ります。
+地球固定座標（ECEF）への回転と、観測地点の東・北・上（ENU）への回転を合成し、
+同じ地点・時刻の全ての星で使います。単位方向ベクトルを地心位置として `toHorizontal`
+に渡すと、地球中心からわずか1 kmにある天体として計算されます。
+
+<TaskExample id="star-direction" />
+
+北極星の概略座標を使うと東京での高度は約35.14°です。方位角は北から東回りで、
+天頂と天底では定まりません。残りの2方向は東西を確認するための入力です。
+`range` はベクトルの長さなので、恒星までの距離には使いません。
+歳差・章動・地球の自転を含め、固有運動・視差・光行差・大気差は省いています。
+距離の分かる近くの天体には[観測地点からの計算](../observers/#task-observe-mars)を使います。
+
+## 星表と星座線
+
+別配布の[星空表示用データ](https://github.com/lizard-isana/orb.js/tree/v3.2.0/supplement)
+には HYG 4.2 に基づく星表と全88星座の星座線があります。小さな星図には
+`stars/short.json` が使えます。全1,634星には、星座線をつなぐために等級の制限を
+超えて加えた28星も含まれます。`constellations/lines.json` と `stars/names.ja.json` は
+ヒッパルコス番号（`hip`）で対応づけます。上の例に渡す赤経 `ra` は時、赤緯 `dec` は度です。
+恒星データには同梱の CC BY-SA 4.0 の表示を添えてください。星座線とコードは MIT です。
+npm パッケージには星表は含まれません。

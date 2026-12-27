@@ -1,20 +1,20 @@
 ---
-title: 開発とモデル
-description: バージョン、数値モデルの出典、fixture、文書への貢献規則。
+title: 開発と計算モデル
+description: 対象バージョン、計算モデルの出典、検証方法、マニュアルの編集手順。
 target: manual
 apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-このセクションでは、リファレンスの評価に必要な運用・数値計算上の背景を記録します。
+計算結果を検証したり、マニュアルに例を追加したりするときに参照してください。
 
-- [対象バージョンと provenance](./version/)
+- [バージョンと検証に使った配布物](./version/)
 - [対応環境](./environments/)
 - [数値モデルの出典と限界](./numerical-sources/)
-- [fixture と再現性](./fixtures/)
-- [package と subpath の構造](./package-architecture/)
-- [ドキュメントへの貢献](./contributing/)
+- [テストデータと再現性](./fixtures/)
+- [パッケージとサブパスの構造](./package-architecture/)
+- [マニュアルの編集手順](./contributing/)
 
-ドキュメントは固定した npm artifact と保存済み snapshot を使い、隣接する orb.js source checkout
-には依存しません。
+マニュアルは、バージョンを固定した npm パッケージと保存済みの API 一覧からビルドします。
+orb.js 本体のリポジトリを隣に用意する必要はありません。

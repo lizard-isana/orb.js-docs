@@ -40,14 +40,14 @@ for (const entry of entries) {
   }
   for (const id of entry.data.apiEntries ?? []) {
     const valid = validApiIds.has(id)
-      || (entry.data.target === 'manual' && expected32ApiIds.has(id));
+      || (manual.status === 'preview' && entry.data.target === 'manual' && expected32ApiIds.has(id));
     assert.ok(valid, `${entry.file}: unknown API entry ${id}`);
   }
   for (const id of entry.data.sourceSections ?? []) {
     assert.ok(validSourceSections.has(id), `${entry.file}: unknown source section ${id}`);
   }
   if (entry.data.contentType === 'concept') {
-    assert.ok(!entry.source.includes('<Code'), `${entry.file}: executable examples belong in guides, not concepts`);
+    assert.ok(!entry.source.includes('<Code') && !entry.embeddedExamples.length, `${entry.file}: executable examples belong in guides, not concepts`);
     assert.ok(!entry.source.includes('examples/'), `${entry.file}: example source belongs in guides, not concepts`);
   }
 }
@@ -58,13 +58,13 @@ const requiredSlugs = [
   'concepts/frames-centers', 'concepts/units-state', 'concepts/models-corrections',
   'concepts/accuracy-provenance', 'concepts/composition', 'guides',
   'guides/time', 'guides/frames', 'guides/geodesy', 'guides/earth-sun-epv00', 'guides/positions',
-  'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sgp4',
+  'guides/observers', 'guides/kepler', 'guides/two-body', 'guides/sampled-orbits', 'guides/sgp4',
   'guides/events', 'guides/full-vsop87a', 'guides/errors-reproducibility', 'reference',
   'reference/package-root', 'reference/compatibility', 'reference/time',
   'reference/frames', 'reference/geodesy', 'reference/vocab', 'reference/kepler',
-  'reference/earth-epv00', 'reference/observer', 'reference/events',
+  'reference/sampled-orbits', 'reference/earth-epv00', 'reference/observer', 'reference/events',
   'reference/sgp4', 'reference/vsop87a', 'migration',
-  'migration/v2-4-1-to-v3-1', 'migration/v3-0-to-v3-1', 'development',
+  'migration/v3-1-to-v3-2', 'migration/v2-4-1-to-v3-1', 'migration/v3-0-to-v3-1', 'development',
   'development/version', 'development/environments',
   'development/numerical-sources', 'development/fixtures',
   'development/package-architecture', 'development/contributing'

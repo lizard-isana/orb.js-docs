@@ -1,6 +1,6 @@
 ---
 title: API Reference
-description: Planned supported package entries and API identifiers for the orb.js 3.2 manual.
+description: Supported package entries and API identifiers for the orb.js 3.2 manual.
 target: manual
 apiVersion: "3.2"
 contentType: reference
@@ -13,15 +13,14 @@ inputs and results mean, then separates astronomical context from JavaScript
 behavior. Shared background is explained in [Core Concepts](../concepts/),
 and complete workflows are shown in the [Guides](../guides/).
 
-The preview reference starts from the package boundary observed in the exact
-published 3.1.1 evidence artifact and incorporates accepted 3.2 changes. It
-records signatures, units, frames, centers, time scales, models, corrections,
-errors, aliases, and result-object shapes. Publication requires every entry to
-be regenerated and verified against the exact 3.2.0 artifact.
+The reference combines the exports observed in `@lizard-isana/orb@3.2.0`
+with reviewed signatures, units, frames, time scales, corrections, errors,
+aliases and return values.
 
 - [Package root](./package-root/) and [`/compatibility`](./compatibility/)
 - [`/time`](./time/), [`/frames`](./frames/), and [`/geodesy`](./geodesy/)
 - [`/vocab`](./vocab/) and [`/kepler`](./kepler/)
+- [`/interpolation`, `/mean-elements`, `/mean-elements/fit`](./sampled-orbits/)
 - [`/models/earth-epv00`](./earth-epv00/)
 - [`/observer`](./observer/) and [`/events`](./events/)
 - [`/sgp4`](./sgp4/) and [`/vsop87a/*`](./vsop87a/)

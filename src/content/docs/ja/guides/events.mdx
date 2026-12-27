@@ -16,11 +16,7 @@ sourceSections:
   - usage.events
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import riseSetExample from '../../../../../examples/3.2.0/events/rise-set.mjs?raw';
-import phaseExample from '../../../../../examples/3.2.0/events/principal-phases.mjs?raw';
-import passExample from '../../../../../examples/3.2.0/events/satellite-passes.mjs?raw';
-import searchExample from '../../../../../examples/3.2.0/events/numerical-search.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 時間とともに変化する天文量が条件を満たす時刻を、有限の区間から探索します。入力は
 開始・終了`AstroInstant`、必要に応じて観測地点と天体、探索オプションです。出力は
@@ -32,7 +28,7 @@ import searchExample from '../../../../../examples/3.2.0/events/numerical-search
 
 次の例は太陽の視半径を明示して、上縁の地平線通過を求めます。
 
-<Code code={riseSetExample} lang="js" title="examples/3.2.0/events/rise-set.mjs" />
+<TaskExample id="rise-set" />
 
 例は`type`が`rise`、`transit`、`set`のイベントを出力します。それぞれに
 `AstroInstant`と、そのイベント時に評価した値が含まれます。太陽中心から縁までの
@@ -46,15 +42,19 @@ import searchExample from '../../../../../examples/3.2.0/events/numerical-search
 
 ## 主要月相
 
-`principalPhases()`は、月と太陽の地心黄経の差から、新月、上弦、満月、下弦を
-探索します。これは位相角に基づく定義であり、月面の照明率や特定地点からの可視性を
-計算するものではありません。
+`principalPhases()` は、月の地心黄経から太陽の地心黄経を引いた値が
+0°（新月）、90°（上弦）、180°（満月）、270°（下弦）になる時刻を探します。
+API が返す黄経差の単位はラジアンです。
+
+月の照明率を求めるときに使う位相角は、月から見た太陽の方向と観測者の方向が
+なす角です。`principalPhases()` はこの位相角、照明率、特定地点からの可視性を
+計算しません。
 
 現在のorb.jsは、月モデルとして統合APIの`Orb.Luna`を提供します。次の例では
 `adaptLegacyMoon()`を使い、このモデルにモジュールイベントAPIが必要とする座標系、中心、
 単位、`state(instant)`の契約を明示します。
 
-<Code code={phaseExample} lang="js" title="examples/3.2.0/events/principal-phases.mjs" />
+<TaskExample id="phases" />
 
 結果は時刻順です。各objectには`phase`、`AstroInstant`、計算した離角、目標離角、
 残差`residual`が含まれます。光行時間と年周光行差は明示的に指定しない限り無効です。
@@ -65,7 +65,7 @@ import searchExample from '../../../../../examples/3.2.0/events/numerical-search
 組み合わせます。次の固定TLEは元期に近い2020年の期間で評価しています。現在のISSの
 軌道データとして再利用しないでください。
 
-<Code code={passExample} lang="js" title="examples/3.2.0/events/satellite-passes.mjs" />
+<TaskExample id="passes" />
 
 各パスには、しきい値を横切る`rise`と`set`、区間内で仰角が最大になる
 `culmination`が含まれます。この例のしきい値は幾何学的地平線ではなく10度です。
@@ -79,7 +79,7 @@ import searchExample from '../../../../../examples/3.2.0/events/numerical-search
 同期的に数値を返す関数を渡します。orb.jsはイベント時刻を求めますが、その数値の天文学的な
 意味までは決めません。
 
-<Code code={searchExample} lang="js" title="examples/3.2.0/events/numerical-search.mjs" />
+<TaskExample id="search" />
 
 例では期待値を明確にするため、5秒での交差と3.5秒での極大を持つ単純な関数を使います。
 実際の計算では、仰角、角距離など、連続した天文量を返す関数へ置き換えます。

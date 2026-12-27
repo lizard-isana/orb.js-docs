@@ -1,18 +1,18 @@
 ---
 title: 対応環境
-description: runtime とドキュメント toolchain の対応範囲。
+description: orb.js を実行する環境とマニュアルをビルドする環境の要件。
 target: manual
 apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-package利用者はNode.js 18以降が必要です。モジュールsubpathはESM、統合package rootは
-CommonJSとESMに対応し、classic UMDは統合ブラウザAPIを公開します。
+Node.js で orb.js を使う場合は 18 以降が必要です。パッケージのルートは CommonJS と
+ES モジュールの両方に対応し、各サブパスは ES モジュールで提供します。ブラウザでは
+UMD 版のスクリプトを読み込むと、統合 API を `window.Orb` から利用できます。
 
-ブラウザ基準は Chrome／Edge 92+、Firefox 90+、Safari／iOS Safari 15.4+、Chrome for Android
-92+、Firefox for Android 90+ です。polyfill は含まず、IE 11、EdgeHTML、Opera Mini、KaiOS 2.5、
-旧 engine は非対応です。
+対応ブラウザは Chrome と Edge 92 以降、Firefox 90 以降、Safari と iOS Safari 15.4 以降、
+Android 版 Chrome 92 以降、Android 版 Firefox 90 以降です。古いブラウザに機能を補う
+ポリフィルは同梱していません。IE 11、EdgeHTML、Opera Mini、KaiOS 2.5 は対象外です。
 
-ドキュメントリポジトリは Astro／Starlight のため Node.js 22.12+ を使います。この条件は orb.js
-利用者の runtime baseline を変更しません。
+マニュアルをビルドする場合は、Astro と Starlight の実行に Node.js 22.12 以降が必要です。

@@ -6,6 +6,7 @@ apiVersion: "3.2"
 contentType: guide
 apiEntries:
   - root.Kepler
+  - root.Cartesian
   - kepler.GM
   - kepler.elementsToState
   - kepler.stateToElements
@@ -15,9 +16,7 @@ sourceSections:
   - usage.structured-kepler
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import elementsExample from '../../../../examples/3.2.0/kepler/elements.mjs?raw';
-import roundTripExample from '../../../../examples/3.2.0/kepler/round-trip.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 This guide begins with Keplerian orbital elements and derives the position and
 velocity of a body on the described orbit. Advancing an already known
@@ -72,7 +71,7 @@ elliptic equation solving described here is an internal step of integrated
 `Orb.Kepler`; the module-API `elementsToState()` function expects a true
 anomaly that has already been determined.
 
-<Code code={elementsExample} lang="js" title="examples/3.2.0/kepler/elements.mjs" />
+<TaskExample id="kepler" />
 
 The example defines an orbit using the default solar gravitational parameter,
 including its shape, orientation, and mean anomaly at an epoch. `xyz()`
@@ -85,7 +84,7 @@ date.
 Cartesian state. It does not accept a date or solve the mean-anomaly form of
 Kepler's equation. `stateToElements()` performs the reverse conversion.
 
-<Code code={roundTripExample} lang="js" title="examples/3.2.0/kepler/round-trip.mjs" />
+<TaskExample id="elements" />
 
 The first result should recover the six supplied elements within the stated
 numerical tolerance. The second conversion shows the singular convention for
@@ -95,10 +94,8 @@ zero and `trueAnomaly` carries the physical longitude around the orbit.
 
 These module functions use km, km/s, radians, and km³/s². For circular
 and equatorial singularities, `raan` and/or `argumentOfPeriapsis` become zero
-and the remaining angle carries the physical longitude. The legacy
-`Orb.Cartesian` angular fields can instead be `NaN` for exactly circular or
-equatorial states.
+and the remaining angle carries the physical longitude. The integrated API's `Orb.Cartesian` uses
+the same conventions for these angles, with degrees, au and au/day.
 
-These conversion functions change the representation of one instantaneous
-state; they do not advance time. The separate two-body guide for orb.js 3.2
-documents time propagation from an existing Cartesian state.
+Conversion preserves the instant. To advance a Cartesian position and velocity
+to another time, use [two-body propagation](../two-body/).

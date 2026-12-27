@@ -12,6 +12,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "tasks": "node tools/task-index.mjs --write",
+    "check:tasks": "node tools/task-index.mjs",
+    "compare:examples": "node tools/compare-examples.mjs",
     "inventory": "node tools/generate-api-inventory.mjs",
     "check:inventory": "node tools/generate-api-inventory.mjs --check && node tools/check-api-coverage.mjs",
     "check:schema": "node tools/check-schemas.mjs",
@@ -26,11 +29,11 @@
     "check:public-release": "node tools/check-3.2-release.mjs --require-publishable",
     "test:examples": "node tools/check-examples.mjs",
     "check:drafts": "node tools/check-drafts.mjs",
-    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:content && npm run check:reference && npm run check:locales && npm run test:examples && npm run build && npm run check:reference-html && npm run check:links && npm run check:search && npm run check:drafts && npm run check:3.2-release"
+    "check": "npm run check:schema && npm run check:provenance && npm run check:inventory && npm run check:tasks && npm run check:content && npm run check:reference && npm run check:locales && npm run test:examples && npm run build && npm run check:reference-html && npm run check:links && npm run check:search && npm run check:drafts && npm run check:3.2-release"
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.4",
-    "@lizard-isana/orb": "3.1.1",
+    "@lizard-isana/orb": "3.2.0",
     "astro": "7.3.5"
   },
   "devDependencies": {

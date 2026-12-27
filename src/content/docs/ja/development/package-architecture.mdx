@@ -1,18 +1,19 @@
 ---
-title: Package と subpath の構造
-description: 安定した root、追加 ESM subpath、任意 data module の構造。
+title: パッケージとサブパスの構造
+description: 統合 API、モジュール API、追加の係数表がどこに収録されているかを説明します。
 target: manual
 apiVersion: "3.2"
 contentType: development
 translationStatus: complete
 ---
 
-package rootと`dist/orb.js`は同期的な統合API `Orb.*`を提供します。モジュールAPIの計算は追加ESM subpath、
-完全版 VSOP87A は別 wildcard module で、未使用の大きな data を既定 UMD に入れません。
+パッケージのルートとブラウザ向けの `dist/orb.js` は、同期的に呼び出せる統合 API
+`Orb.*` を提供します。モジュール API は `@lizard-isana/orb/time` のように
+パッケージ名の後ろにパスを付けて ES モジュールとして読み込みます。
+完全版の VSOP87A 係数表は天体ごとに分かれており、既定の UMD 版には含まれません。
 
-inventory は export map、具体 wildcard module、module export、root／UMD 名、公開 class member、主要な
-factory／result shape を記録します。到達可能性と対象利用者は別です。package から見える escape hatch が
-自動的に公開 API になるわけではありません。
+API 一覧には、パッケージが公開するパス、ワイルドカードに対応する個別のモジュール、
+各モジュールとルート、UMD 版の公開名、クラスのメンバー、関数が返す主なオブジェクトの
+構造を記録します。配布物から参照できる内部実装と、サポートする API は区別しています。
 
-このサイトは確認済み公開契約を説明します。source JSDoc から prose を生成しません。runtime comment と将来の
-`@orbContract traceable` は orb.js リポジトリ側の責務です。
+リファレンスは配布物から生成した一覧と、動作を確認して記述した仕様を組み合わせています。

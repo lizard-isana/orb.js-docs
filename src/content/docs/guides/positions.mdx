@@ -14,8 +14,7 @@ sourceSections:
   - usage.compatible-positions
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/compatible/positions.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 ## What this guide calculates
 
@@ -38,7 +37,7 @@ The integrated package root is the shortest path to Sun, Moon, and planet
 positions. It accepts JavaScript `Date` and uses method-specific astronomy
 units.
 
-<Code code={example} lang="js" title="examples/3.2.0/compatible/positions.mjs" />
+<TaskExample id="positions" />
 
 The logged `sun`, `moon`, and `mars` objects each contain `ra`, `dec`, and
 `distance`. Do not combine the distances until their different units have
@@ -65,7 +64,6 @@ center, units, and provenance, see
 `Orb.Luna` and `Orb.Moon` are aliases. `parallax()` is degrees and `phase()` is
 days since the computed new moon at or before the input.
 
-Integrated planets use the compact VSOP87A data in the default bundle. For
-separately loaded coefficient tables, see [Full VSOP87A](../full-vsop87a/).
-These methods retain legacy apparent-place conventions and do not imply every
-modern correction.
+Planets use compact VSOP87A by default. Version 3.2 provides independent
+light-time and annual aberration switches. See [table selection, corrections
+and outer-planet range accuracy](../full-vsop87a/).

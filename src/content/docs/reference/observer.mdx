@@ -18,6 +18,22 @@ horizontal azimuth, elevation, and range. The factory returns a frozen site
 object, while light time, annual aberration, atmospheric refraction, and
 metadata output are explicit options.
 
+## Earth and target models
+
+`createObserver(location, configuration)` accepts only `earth` in
+`configuration`. An unknown key raises `RangeError`. The default is `earthEpv00`.
+Supply a model with `state(instant)`, using the requested `AstroInstant` as `t`
+and axes convertible to `equatorial-j2000`. Positions use km and velocities km/s.
+
+- Earth must have `center: 'sun'`. Annual aberration requires its velocity.
+- The target can have center `'sun'` or `'earth'`. A geometric geocentric
+  target with both light time and annual aberration off needs no Earth evaluation.
+- Light time queries the target at emission. For an Earth-centered target,
+  Earth is also evaluated at emission. Both must cover the required interval.
+
+Set corrections in `site.observe(body, instant, options)`. See
+[the example with a custom Earth model](../../guides/sampled-orbits/#task-observe-interpolated).
+
 <ApiContracts page="reference/observer" />
 
 ## Observable inventory

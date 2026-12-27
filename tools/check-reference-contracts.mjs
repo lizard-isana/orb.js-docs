@@ -26,7 +26,11 @@ for (const documented of [...classification.modules, ...classification.memberGro
 for (const group of groups) {
   assert.match(group.page, /^reference\//, `${group.anchor}: invalid page`);
   pages.add(group.page);
-  if (group.example) examplePages.add(group.page);
+  if (group.example) {
+    assert.ok(group.example.startsWith(`examples/${evidence.version}/`), `${group.anchor}: wrong example version`);
+    await fs.access(group.example);
+    examplePages.add(group.page);
+  }
   assert.match(group.anchor, /^[a-z0-9][a-z0-9-]*$/, `${group.anchor}: invalid anchor`);
   assert.ok(!anchors.has(`${group.page}#${group.anchor}`), `${group.page}: duplicate anchor ${group.anchor}`);
   anchors.add(`${group.page}#${group.anchor}`);

@@ -72,6 +72,7 @@ export default defineConfig({
             { label: 'Apparent Positions', translations: { ja: '天体の視位置' }, slug: 'guides/observers' },
             { label: 'Keplerian Elements', translations: { ja: 'ケプラー軌道要素' }, slug: 'guides/kepler' },
             { label: 'Two-Body Propagation', translations: { ja: '二体問題の状態伝播' }, slug: 'guides/two-body' },
+            { label: 'Sampled and Mean Orbits', translations: { ja: '軌道の補間と平均軌道要素' }, slug: 'guides/sampled-orbits' },
             { label: 'SGP4', slug: 'guides/sgp4' },
             { label: 'Events', translations: { ja: 'イベント' }, slug: 'guides/events' },
             { label: 'Full VSOP87A', translations: { ja: '完全版VSOP87A' }, slug: 'guides/full-vsop87a' },
@@ -90,6 +91,7 @@ export default defineConfig({
             { label: '/geodesy', slug: 'reference/geodesy' },
             { label: '/vocab', slug: 'reference/vocab' },
             { label: '/kepler', slug: 'reference/kepler' },
+            { label: '/interpolation + /mean-elements', slug: 'reference/sampled-orbits' },
             { label: '/models/earth-epv00', slug: 'reference/earth-epv00' },
             { label: '/observer', slug: 'reference/observer' },
             { label: '/events', slug: 'reference/events' },
@@ -102,6 +104,7 @@ export default defineConfig({
           translations: { ja: '移行' },
           items: [
             { label: 'Migration Map', translations: { ja: '移行ガイド一覧' }, slug: 'migration' },
+            { label: 'v3.1 to v3.2', translations: { ja: 'v3.1からv3.2' }, slug: 'migration/v3-1-to-v3-2' },
             { label: 'v2.4.1 to v3.1', translations: { ja: 'v2.4.1からv3.1' }, slug: 'migration/v2-4-1-to-v3-1' },
             { label: 'v3.0 to v3.1', translations: { ja: 'v3.0からv3.1' }, slug: 'migration/v3-0-to-v3-1' }
           ]

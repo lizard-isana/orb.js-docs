@@ -1,0 +1,26 @@
+---
+title: Interpolation and Mean Elements
+description: Inputs, results and limits of orbit interpolation, fitting and propagation.
+target: manual
+apiVersion: "3.2"
+contentType: reference
+translationStatus: complete
+---
+
+import ApiContracts from '../../../components/ApiContracts.astro';
+import ApiInventory from '../../../components/ApiInventory.astro';
+
+Use `@lizard-isana/orb/interpolation` for positions between samples. Use
+`@lizard-isana/orb/mean-elements/fit` to fit an orbit once, then import
+`@lizard-isana/orb/mean-elements` to draw it. See the
+[sampled orbits guide](../../guides/sampled-orbits/) for worked examples.
+
+Use geometric samples with a common origin and axes. In `KM-S` supply km,
+km/s and GM in km³/s². In `AU-D` supply au, au/day and GM in au³/day².
+Julian dates always use days. No time scale or origin conversion is performed.
+
+<ApiContracts page="reference/sampled-orbits" />
+
+## Observable inventory
+
+<ApiInventory subpaths={['./interpolation', './mean-elements', './mean-elements/fit']} />

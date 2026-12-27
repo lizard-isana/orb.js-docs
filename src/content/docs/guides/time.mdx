@@ -12,8 +12,7 @@ sourceSections:
   - usage.structured-time
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../examples/3.2.0/time/convert-time-scales.mjs?raw';
+import TaskExample from '../../../components/TaskExample.astro';
 
 ## What this guide converts
 
@@ -34,7 +33,7 @@ Use a `Date` when staying within the integrated `Orb.*` surface. Create an
 `AstroInstant` before calling module subpaths. Both can start from the same
 ISO timestamp.
 
-<Code code={example} lang="js" title="examples/3.2.0/time/convert-time-scales.mjs" />
+<TaskExample id="scales" />
 
 The example uses the same instant in both surfaces. `Orb.Time.jd()` and
 `instant.jd('utc')` produce the UTC-based Julian date. `Orb.Time.jd_tt()` and

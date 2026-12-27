@@ -23,6 +23,25 @@ center, position, and optional velocity; transformed results preserve the
 stated center unless a separate operation explicitly changes it. Mathematical
 helpers and short aliases are indexed together.
 
+## Choose an adapter for an integrated body
+
+Each adapter reads `xyz(date)` and exposes `state(instant)`. Position `r`
+is in km. A missing velocity (`v: null`) means unknown, never stationary.
+The table gives defaults. For Kepler, set the actual frame and center if
+they differ. With `adaptLegacyBody` specify `frame`, `center` and
+`positionUnit`, plus `velocityUnit` when the input provides velocity.
+
+| Adapter | Input position | Center | Frame | Velocity conversion |
+| --- | --- | --- | --- | --- |
+| `adaptLegacyPlanet` | au | `sun` | `ecliptic-j2000` | `null` |
+| `adaptLegacyMoon` | km | `earth` | `ecliptic-of-date` | `null` |
+| `adaptLegacySun` | au | `earth` | `equatorial-of-date` | `null` |
+| `adaptLegacyKepler` | au | `sun` | `ecliptic-j2000` | au/day → km/s |
+| `adaptLegacySatellite` | km | `earth` | `teme` | km/s |
+
+See [observing Mars](../../guides/observers/#task-observe-mars) and
+[estimating velocity](../../guides/sampled-orbits/#task-mars-velocity).
+
 <ApiContracts page="reference/frames" />
 
 ## Observable inventory

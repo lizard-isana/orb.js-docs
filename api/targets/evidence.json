@@ -3,6 +3,6 @@
   "schemaVersion": 1,
   "channel": "evidence",
   "package": "@lizard-isana/orb",
-  "version": "3.1.1",
-  "snapshot": "../snapshots/3.1.1"
+  "version": "3.2.0",
+  "snapshot": "../snapshots/3.2.0"
 }

@@ -1,0 +1,126 @@
+{
+  "id": "coordinates",
+  "title": {
+    "en": "Time and coordinates",
+    "ja": "時刻と座標"
+  },
+  "tasks": [
+    {
+      "id": "instant",
+      "page": "start-here/quick-start",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "time.AstroInstant"
+      ],
+      "related": [],
+      "example": "time/astro-instant.mjs",
+      "title": {
+        "en": "Create an instant from an ISO timestamp",
+        "ja": "UTC文字列から計算時刻を作る"
+      },
+      "note": {
+        "en": "Check the UTC offset and DUT1.",
+        "ja": "UTCとDUT1を指定"
+      }
+    },
+    {
+      "id": "scales",
+      "page": "guides/time",
+      "inputs": [
+        "time"
+      ],
+      "primary": [
+        "root.Time",
+        "time.AstroInstant"
+      ],
+      "related": [],
+      "example": "time/convert-time-scales.mjs",
+      "title": {
+        "en": "Convert a Date to UTC, UT1 and TT Julian dates",
+        "ja": "DateからUTC・UT1・TTのユリウス日を求める"
+      },
+      "note": {
+        "en": "Label each time scale.",
+        "ja": "JDには時刻系を添える"
+      }
+    },
+    {
+      "id": "frames",
+      "page": "guides/frames",
+      "inputs": [
+        "state"
+      ],
+      "primary": [
+        "frames.makeState",
+        "frames.transform"
+      ],
+      "related": [],
+      "example": "frames/transform.mjs",
+      "title": {
+        "en": "Rotate a J2000 state to equatorial coordinates of date",
+        "ja": "J2000の状態を日付の赤道座標へ変換する"
+      },
+      "note": {
+        "en": "The Earth remains the center throughout this example.",
+        "ja": "この例の原点は地球のまま"
+      }
+    },
+    {
+      "id": "geodesy",
+      "page": "guides/geodesy",
+      "inputs": [
+        "site",
+        "state"
+      ],
+      "primary": [
+        "geodesy.geodeticToEcef",
+        "geodesy.ecefToGeodetic"
+      ],
+      "related": [],
+      "example": "geodesy/site.mjs",
+      "title": {
+        "en": "Convert between geodetic and Earth-fixed coordinates",
+        "ja": "緯度・経度・標高と地球固定座標を相互変換する"
+      },
+      "note": {
+        "en": "Use radians and ellipsoidal height in km.",
+        "ja": "rad、km。高さは楕円体基準"
+      }
+    },
+    {
+      "id": "star-direction",
+      "page": "guides/frames",
+      "inputs": [
+        "time",
+        "site",
+        "direction"
+      ],
+      "primary": [
+        "frames.transformationMatrix",
+        "geodesy.enuMatrix",
+        "geodesy.enuToHorizontal"
+      ],
+      "related": [
+        "frames.matMul",
+        "frames.matVec"
+      ],
+      "example": "frames/star-direction.mjs",
+      "title": {
+        "en": "Convert J2000 star directions to azimuth and elevation",
+        "ja": "恒星のJ2000赤経・赤緯から方位角・高度を求める"
+      },
+      "note": {
+        "en": "Rotate unit directions without translating the origin.",
+        "ja": "単位方向ベクトルを平行移動せずに回転。"
+      },
+      "versions": {
+        "3.1.1": null
+      },
+      "also": [
+        "positions"
+      ]
+    }
+  ]
+}

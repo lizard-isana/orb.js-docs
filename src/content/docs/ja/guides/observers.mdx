@@ -9,14 +9,16 @@ apiEntries:
   - root.Observation#azel
   - observer.createObserver
   - models.earth-epv00.sunEpv00
+  - frames.adaptLegacyPlanet
+  - root.Mars
+  - models.earth-epv00.earthEpv00
 translationStatus: complete
 sourceSections:
   - usage.compatible-observations
   - usage.structured-observer
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/observer/observe-sun.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 ## このガイドで計算するもの
 
@@ -34,7 +36,7 @@ import example from '../../../../../examples/3.2.0/observer/observe-sun.mjs?raw'
 | 観測地点 | WGS-84測地緯度・経度・高さ |
 | 対象天体 | 指定時刻の位置を返せる天体モデル |
 | 時刻 | モジュールAPIでは`AstroInstant`、統合APIでは`Date` |
-| 補正option | 暗黙に假定せず、含める観測効果を指定 |
+| 補正オプション | 計算に含める観測効果を指定 |
 
 方位角は北から東回り、仰角は局所地平線から測り、正の仰角は地平線より上を表します。
 モジュールAPIの角度はラジアン、統合APIでは度です。
@@ -42,14 +44,14 @@ import example from '../../../../../examples/3.2.0/observer/observe-sun.mjs?raw'
 ## モジュールAPIによる観測
 
 緯度・経度はラジアン、WGS-84 高さは km、時刻は `AstroInstant` です。次の例は
-光行時間、年周光行差、大気差を明示的に有効化し、provenance metadata を要求します。
+光行時間、年周光行差、大気差を明示的に有効にし、モデルと出典の情報も取得します。
 
-<Code code={example} lang="js" title="examples/3.2.0/observer/observe-sun.mjs" />
+<TaskExample id="observe" />
 
 入力はWGS-84緯度・経度・高さ、構造化天体モデル、`AstroInstant`です。結果の角度は
 ラジアン、`range`は観測者から対象まで、`geocentricDistance`は地心から対象
-までの km です。オプションを省略すると IAU 2006/2000B と測心ベクトル差を使いますが、
-幾何学的で大気差なしです。
+までの km です。オプションを省略すると IAU 2006/2000B と測心ベクトル差を使い、
+大気差を含まない幾何学的な方向を返します。
 
 例では、次の3つを明示的に有効にしています。
 
@@ -65,15 +67,47 @@ import example from '../../../../../examples/3.2.0/observer/observe-sun.mjs?raw'
 状態ベクトルの契約とモデル境界は
 [地球・太陽の天体暦状態](../earth-sun-epv00/)を参照してください。
 
+## 東京から見た火星の方位角と高度
+
+観測地点からの方向を求めるには、`site.observe()` に天体モデルを渡します。
+アダプターは必要な時刻ごとに `xyz()` を呼んで幾何位置を取得します。
+完全版の係数を登録するのは火星だけです。地球には観測側の既定モデル EPV00 を使います。
+この例では観測側で光行時間と年周光行差を補正し、大気差は含めません。
+
+<TaskExample id="observe-mars" />
+
+2026年7月18日12時（UTC）の方位角は北から東へ約3.91°、高度は約−31.85°で、
+火星は地平線の下です。観測地点からの距離は約3億660万 km です。
+`meta.source` と各物理量の補正記録も確認してください。
+
+| 計算経路 | 地球モデル | 光行時間・年周光行差 |
+| --- | --- | --- |
+| `mars.xyz(date)` とアダプターの状態 | 日心位置なので不要 | 適用しない |
+| `mars.radec(date)` と、火星を対象にした `Orb.Observation` | 火星の `earthVsop87a`。既定は短縮版 | 火星の生成時に指定 |
+| `site.observe(adaptLegacyPlanet(mars), t, options)` | 既定は `earthEpv00` | `options` で指定 |
+
+アダプターは赤経・赤緯を読み取らないため、`radec()` 用の補正設定は引き継がれません。
+[地球も火星も完全版のVSOP87Aで赤経・赤緯を求める](../full-vsop87a/#task-apparent-mars)
+場合は、両方の係数を登録し、統合APIを使います。
+
+### 地球モデルを指定する
+
+観測地点の作成時に `createObserver(location, { earth })` で地球モデルを指定できます。
+`earth.state(t)` は地球の日心位置（km）を返します。年周光行差には地球の速度（km/s）も必要です。
+対象天体は `v: null` でも観測できます。補正は `observe` を呼ぶたびに指定します。
+[観測APIの仕様](../../reference/observer/)と
+[補間した状態を使う観測例](../sampled-orbits/#task-observe-interpolated)も参照してください。
+
 ## 統合APIによる観測
 
-`Orb.Observation(...).azel(date)` の地点は度・km です。方位角は北0°・東90°です。
+`new Orb.Observation({ observer, target }).azel(date)` では、観測地点 `observer` の
+緯度と経度を度、高度を km で指定します。方位角は北が 0°、東が 90° です。
 距離既知の天体・座標は測心化し、単純な `{ ra, dec }`（時・度）は無限遠方向とします。
 `atmospheric_refraction` は返しますが `elevation` へ加算しません。曖昧な座標・単位は
 推測せずエラーになります。
 
-統合APIの結果は従来のパッケージルートの契約に従います。モジュールAPIのobserverと同じ補正switchや
-provenance metadataは持ちません。補正の選択とその記録を計算契約に含めるなら、モジュールAPIを使います。
+統合APIでは惑星の生成時に光行時間と年周光行差を指定できます。観測ごとに補正を
+切り替えたり、出典と補正の記録を結果に含めたりする場合はモジュールAPIを使います。
 
 ## 結果の読み方
 

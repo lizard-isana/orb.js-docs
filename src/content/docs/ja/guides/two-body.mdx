@@ -11,8 +11,7 @@ apiEntries:
 translationStatus: complete
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/kepler/propagate-two-body.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 このガイドの入力は、同じ初期時刻における直交座標の**状態ベクトル**、つまり位置と
 速度の組です。その状態を、一つの中心天体による理想的な重力だけが働くものとして
@@ -50,7 +49,7 @@ TLEまたはOMMの平均軌道要素で表された地球衛星には、それ�
 
 ## 地球中心の状態を伝播する
 
-<Code code={example} lang="js" title="examples/3.2.0/kepler/propagate-two-body.mjs" />
+<TaskExample id="two-body" />
 
 この例では、地球中心の状態を600秒進めます。`GM.earth`は、ほかの引数で使うkm、
 km/s、秒と整合する単位の重力パラメータです。
@@ -60,11 +59,6 @@ km/s、秒と整合する単位の重力パラメータです。
 orb.js 3.2では`propagateTwoBody()`が標準名です。従来の`propagateKepler()`は、同じ
 関数objectを指す互換aliasとして引き続き利用できます。別のアルゴリズムではなく、
 この名称変更によって非推奨になるものでもありません。
-
-このページは`@lizard-isana/orb@3.2.0`を対象とします。サイトがpreviewの間、この例と
-新しいexportは、現在インストールされている検証用パッケージについての記述ではなく、
-リリース時に満たすべき契約です。例の実行、両方のexport、同一関数objectであること、
-生成したAPIインベントリを正確な3.2リリース候補で確認しなければ公開できません。
 
 ## エラーと数値計算option
 

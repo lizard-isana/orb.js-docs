@@ -14,6 +14,7 @@
       "properties": {
         "name": { "const": "@lizard-isana/orb" },
         "version": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "integrity": { "type": "string", "pattern": "^sha512-" },
         "tarball": { "type": "string", "pattern": "^https://" }
       }

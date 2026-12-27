@@ -7,25 +7,16 @@ contentType: guide
 translationStatus: complete
 ---
 
-Guides complete one reproducible calculation or programming task. Every
-calculation guide states what goes in, what comes out, what astronomical model
-is assumed, and how to run and interpret the code. Shared representation rules
-belong in [How orb.js Represents Astronomy](../concepts/), not in the procedure.
+import TaskDirectory from '../../../components/TaskDirectory.astro';
 
-- [Time scale conversion](./time/)
-- [Coordinate frame transformation](./frames/)
-- [Geodetic and Earth-fixed coordinate conversion](./geodesy/)
-- [Earth and Sun ephemeris states (EPV00)](./earth-sun-epv00/)
-- [Sun, Moon, and planets](./positions/)
-- [Calculating apparent positions](./observers/)
-- [Keplerian orbital elements](./kepler/)
-- [Two-body state propagation](./two-body/)
-- [TLE, OMM, and SGP4](./sgp4/)
-- [Rise, set, transit, phases, and passes](./events/)
-- [Optional full VSOP87A tables](./full-vsop87a/)
-- [Errors and reproducibility](./errors-reproducibility/)
+Choose the data you already have or the result you want. Each link
+opens a worked example. See [Core Concepts](../concepts/) for time scales,
+frames, centers and units.
 
-Manual examples are staged under `examples/3.2.0/` and embedded into both
-language versions from the same source. Until the exact 3.2 candidate is
-available, unchanged behavior is checked against the preserved 3.1.1 evidence
-examples; the 3.2 examples become executable release gates with the candidate.
+## Browse by input
+
+<TaskDirectory by="input" />
+
+## Browse by goal
+
+<TaskDirectory by="goal" />

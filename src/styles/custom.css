@@ -41,6 +41,8 @@
 }
 
 .api-signature {
+  max-width: 100%;
+  overflow-x: auto;
   border: 1px solid var(--sl-color-gray-5);
 }
 
@@ -91,7 +93,8 @@
 .api-contract-fields {
   display: grid;
   gap: 0.25rem 1rem;
-  grid-template-columns: minmax(8rem, 0.25fr) 1fr;
+  grid-template-columns: minmax(8rem, 0.25fr) minmax(0, 1fr);
+  overflow-wrap: anywhere;
 }
 
 .api-contract-fields dt {
@@ -100,4 +103,14 @@
 
 .api-contract-fields dd {
   margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .api-contract-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-contract-fields dt:not(:first-child) {
+    margin-top: 0.75rem;
+  }
 }

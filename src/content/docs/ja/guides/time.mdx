@@ -12,8 +12,7 @@ sourceSections:
   - usage.structured-time
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import example from '../../../../../examples/3.2.0/time/convert-time-scales.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 ## このガイドで変換するもの
 
@@ -31,7 +30,7 @@ orb.jsには2つの時刻入力契約があります。
 統合APIの`Orb.*`内だけで完結するなら`Date`を使います。モジュールサブパスを呼び出す前には
 `AstroInstant`を作ります。どちらも同じISO timestampから始められます。
 
-<Code code={example} lang="js" title="examples/3.2.0/time/convert-time-scales.mjs" />
+<TaskExample id="scales" />
 
 例では、2つのsurfaceで同じ瞬間を使っています。`Orb.Time.jd()`と`instant.jd('utc')`は
 UTC基準のユリウス日、`Orb.Time.jd_tt()`と`instant.jd('tt')`は天体暦・力学モデルで使う

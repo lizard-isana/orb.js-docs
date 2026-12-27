@@ -9,14 +9,11 @@ sourceSections:
   - usage.install
 ---
 
-This preview targets exactly **`@lizard-isana/orb@3.2.0`**. The command below
-becomes usable when that release is published; until then, the site must not be
-treated as installation documentation for a released package. Always pin the
-exact version when a reproducible calculation or production CDN URL matters.
+import ManualVersion from '../../../components/ManualVersion.astro';
 
-```sh
-npm install @lizard-isana/orb@3.2.0
-```
+<ManualVersion install />
+
+Pin the exact version for reproducible calculations and production CDN URLs.
 
 Use the package root for the integrated CommonJS or ES-module API:
 

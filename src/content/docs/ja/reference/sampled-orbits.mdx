@@ -1,0 +1,26 @@
+---
+title: 軌道補間と平均軌道要素
+description: 軌道補間、平均軌道要素の推定と伝播の入力、戻り値、適用範囲。
+target: manual
+apiVersion: "3.2"
+contentType: reference
+translationStatus: complete
+---
+
+import ApiContracts from '../../../../components/ApiContracts.astro';
+import ApiInventory from '../../../../components/ApiInventory.astro';
+
+標本間の位置には `@lizard-isana/orb/interpolation` を使います。
+代表軌道を描く場合は `@lizard-isana/orb/mean-elements/fit` で一度当てはめ、
+`@lizard-isana/orb/mean-elements` で描画用の位置を求めます。
+[時系列から軌道を求めるガイド](../../guides/sampled-orbits/)に計算例があります。
+
+原点と座標軸をそろえた幾何学的な標本を用意します。長さ、速度、重力パラメータ GM の
+単位は `KM-S` では km、km/s、km³/s²、`AU-D` では au、au/日、au³/日² です。
+ユリウス日は常に日単位です。時刻系や原点は自動変換されません。
+
+<ApiContracts page="reference/sampled-orbits" />
+
+## 配布物の API 一覧
+
+<ApiInventory subpaths={['./interpolation', './mean-elements', './mean-elements/fit']} />

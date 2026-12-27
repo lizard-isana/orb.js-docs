@@ -13,9 +13,7 @@ sourceSections:
   - usage.errors
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import validationExample from '../../../../../examples/3.2.0/errors/validation.mjs?raw';
-import recordExample from '../../../../../examples/3.2.0/errors/reproducibility-record.mjs?raw';
+import TaskExample from '../../../../components/TaskExample.astro';
 
 このガイドでは、数値計算の周辺で必要になる二つの実装責任を扱います。不正な入力を
 どう処理するかと、後から同じ結果を得て解釈するための情報をどう残すかです。ここでいう
@@ -32,7 +30,7 @@ import recordExample from '../../../../../examples/3.2.0/errors/reproducibility-
 選べる場合に限ります。error classと想定した条件を確認し、無関係なprogramming errorは
 失敗として上位へ伝えます。
 
-<Code code={validationExample} lang="js" title="examples/3.2.0/errors/validation.mjs" />
+<TaskExample id="validation" />
 
 この例は、意図的に負の離心率を渡します。文書化された`RangeError`を捕捉し、理由を確認し、
 別のerrorなら再送出します。離心率を任意の既定値へ置き換えると、別の軌道を計算したうえで
@@ -46,7 +44,7 @@ import recordExample from '../../../../../examples/3.2.0/errors/reproducibility-
 次のrecordは、実際にインストールされたpackageの正確な版、固定時刻、EPV00モデルと
 評価時刻系TT、座標系、中心、単位、provenance、結果値を保存し、許容値の目的も明記します。
 
-<Code code={recordExample} lang="js" title="examples/3.2.0/errors/reproducibility-record.mjs" />
+<TaskExample id="provenance" />
 
 `positionKm: 1e-6`と`velocityKmPerSecond: 1e-12`は、同じ数値計算を再実行するための
 回帰許容値です。天体暦の物理的精度が1 mmまたはその速度尺度であるという意味ではありません。
