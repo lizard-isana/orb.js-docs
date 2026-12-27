@@ -6,8 +6,7 @@ Initial runtime target: `@lizard-isana/orb@3.1.1`
 
 Provenance: adapted on 2026-09-25 from
 `orb.js/.ai/plans/2026-09-25-orb-docs-project-architecture.md` at orb.js commit
-`0c66c04`. The private-until-launch policy below supersedes that document's
-initial assumption that the repository would start public.
+`0c66c04`. The repository stayed private until the coordinated 3.2.0 launch.
 
 ## Purpose and boundaries
 
@@ -38,13 +37,13 @@ live IDE, or the future trace-driven educational visualization site.
 - Built-in Starlight features before community plugins.
 - One stable site, no public version selector initially.
 - Local development may show `draft: true` pages; production excludes them.
-- The repository stays private through D3. At D4, audit history, workflows,
-  and `.ai/` for publishability, then make it public, enable GitHub Pages,
-  verify the site, and only then link it from orb.js.
+- The repository is public. Pushes to main run the full checks and the
+  public release gate before deploying dist through GitHub Pages. Pull
+  requests have read-only permissions and cannot deploy.
 - There is no hosted pull-request or next-version preview initially. Revisit
   Cloudflare Pages or another host only when parallel review justifies it.
 
-The intended public URL after D4 is
+The public URL is
 `https://lizard-isana.github.io/orb.js-docs/`.
 
 ## Version contract

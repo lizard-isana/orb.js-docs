@@ -2,6 +2,8 @@
 
 Documentation site for [`@lizard-isana/orb`](https://github.com/lizard-isana/orb.js).
 
+[English manual](https://lizard-isana.github.io/orb.js-docs/) · [日本語マニュアル](https://lizard-isana.github.io/orb.js-docs/ja/)
+
 ## Find an API · 目的から探す
 
 Start with the [task index](TASKS.md) to choose a calculation by
@@ -43,8 +45,7 @@ Earth and planet tables and enables both observational corrections.
 
 ## Development
 
-Use Node 22.19 or later. For a local build before the npm release, follow
-the [candidate installation procedure](.ai/plans/2026-09-27-d5-3.2-manual-release.md#local-release-checklist).
+Use Node 22.19 or later. CI and `.nvmrc` use Node 22.24.0.
 
 ```sh
 npm ci
@@ -58,3 +59,6 @@ guides. Run `npm run tasks` to regenerate both Markdown indexes and
 `npm run check` to validate them. See the [authoring guide](.ai/CONTENT_GUIDE.md)
 and [version comparison procedure](.ai/decisions/2026-12-27-modular-task-guides.md).
 Project architecture and status are recorded in `.ai/`.
+
+GitHub Pages serves the contents of `dist/` after both checks pass on a push
+to `main`. Pull requests build and validate the site without deploying it.

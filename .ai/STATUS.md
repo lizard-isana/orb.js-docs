@@ -4,18 +4,18 @@ Updated: 2026-12-27
 
 ## Current milestone
 
-D5c complete. D5d coordinated release preparation is local. See the
+D5d coordinated publication of the 3.2.0 manual. See the
 [release checklist](plans/2026-09-27-d5-3.2-manual-release.md#local-release-checklist).
 
 ## Established
 
-- Local repository and private GitHub remote exist on `main`.
+- The GitHub repository is public with default branch `main`.
 - MIT license is present.
 - Runtime target is exactly `@lizard-isana/orb@3.2.0`. The historical 3.1.1 records remain intact.
 - orb.js source tag `v3.1.1` resolves to
   `3681515d138661420295c2b005f702040515fe55`.
 - English root and Japanese `/ja/` topology is accepted.
-- GitHub Pages remains disabled until coordinated publication.
+- GitHub Pages uses a verified production build from main.
 - Source JSDoc and site prose remain separate; traceable annotations are
   release-unassigned experimental work.
 
@@ -365,6 +365,14 @@ the tarball became available. The HTTP 404 was independent of engine warnings.
 The locked undici 8.11.2 requires Node 22.19 or later. Use 22.24.0 for CI and
 .nvmrc, matching the local clean build. This only changes the manual toolchain.
 The standalone HTML example uses its own dependencies.
+
+## D5d publication
+
+The registry tarball matched the candidate and both hashes. A clean runner
+installed the package and passed the manual checks at 5ac96f7 (52077471908).
+After approval to retain the existing Git history, the repository became
+public and GitHub Pages was enabled with Actions as the source. Only the
+deploy job on pushes to main has Pages and OIDC write permissions.
 
 ## Next
 

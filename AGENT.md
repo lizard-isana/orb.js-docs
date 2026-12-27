@@ -18,7 +18,7 @@ Distinguish examples verified for the evidence version from preview-only names.
 - Site stack: Astro and Starlight on Node 22.19 or later
 - Default locale: English at `/`
 - Japanese locale: `/ja/`, using the same page slugs
-- Hosting: private until the coordinated D5 release
+- Hosting: GitHub Pages at https://lizard-isana.github.io/orb.js-docs/
 
 ## Read before changing the project
 
@@ -54,7 +54,7 @@ Distinguish examples verified for the evidence version from preview-only names.
   version.
 - Production builds must exclude drafts. Do not link stable pages to drafts.
 - Preserve English/Japanese slug parity or record an explicit fallback.
-- Do not add a deployment workflow while the repository remains private.
+- Deploy only verified builds from main. Keep deployment permissions out of pull requests.
 
 ## Commands
 
