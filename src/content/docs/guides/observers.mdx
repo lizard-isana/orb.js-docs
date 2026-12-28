@@ -47,8 +47,16 @@ radians in the module API and degrees in the integrated API.
 
 ## Module-API observation
 
-Use radians for latitude/longitude, km for WGS-84 height, and an
-`AstroInstant`. This example explicitly enables light time, annual aberration,
+Use radians for latitude and longitude and specify WGS-84 ellipsoidal height
+in km with `height`. For example, use `height: 0.025` for 25 m. Supply the time
+as an `AstroInstant`.
+
+**Migration note.** The module API ignores the integrated API's `altitude`
+field. If you omit `height`, the site height defaults to 0 km. If you supply
+both fields, `height` takes precedence. Version 3.2.1 gives no warning in
+either case.
+
+This example explicitly enables light time, annual aberration,
 and refraction, then requests provenance metadata.
 
 <TaskExample id="observe" />

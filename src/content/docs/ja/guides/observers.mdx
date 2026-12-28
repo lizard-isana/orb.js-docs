@@ -43,7 +43,14 @@ import TaskExample from '../../../../components/TaskExample.astro';
 
 ## モジュールAPIによる観測
 
-緯度・経度はラジアン、WGS-84 高さは km、時刻は `AstroInstant` です。次の例は
+緯度・経度はラジアン、WGS-84 楕円体からの高さは `height` に km で指定します。
+たとえば高さ 25 m は `height: 0.025` です。時刻には `AstroInstant` を使います。
+
+**移行時の注意**　統合APIで使う `altitude` はモジュールAPIでは無視されます。
+`height` を省略すると高さは 0 km になります。両方を渡した場合は `height` が使われます。
+3.2.1 ではどちらの場合も警告は出ません。
+
+次の例は
 光行時間、年周光行差、大気差を明示的に有効にし、モデルと出典の情報も取得します。
 
 <TaskExample id="observe" />

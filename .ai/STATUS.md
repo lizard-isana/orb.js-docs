@@ -2,6 +2,12 @@
 
 Updated: 2026-12-28
 
+## Observer migration · 2026-12-28
+
+Both observer guides explain the altitude-to-height key change and the
+silent 0 km default. Local npm run check and check:public-release passed.
+The runnable Rigel and ISS example lives in the separate orb.js supplement.
+
 ## 3.2 manual maintenance · 2026-12-28
 
 Removed the planet task preview labels and added solar model selection and
