@@ -96,6 +96,15 @@ heliocentric Earth from EPV00 at two instants one hour apart. Both supply
 velocity in fixed J2000 equatorial axes. Use TT throughout and keep each
 requested instant as `t`, including calls during light-time iteration.
 
+Rounding an absolute Julian date to one number can make light-time iteration
+alternate between two adjacent interpolation times and fail to converge.
+For state vectors, this example subtracts 2451545 from the first part of
+the TT date before adding the fraction, for both samples and queries.
+`time.jd('tt') - 2451545` cannot recover lost digits. Keep the interpolator's
+`jd` private here because it counts days from J2000. Moving the origin close
+to the observation can also cause rounding to flag a regular interval
+exactly at `maxGapSeconds` as a gap.
+
 <TaskExample id="observe-interpolated" />
 
 At the midpoint in Tokyo the solar azimuth is about 318.21° and elevation
@@ -112,7 +121,8 @@ from the original source in `meta.source`.
   first observation is 90 minutes after the first sample and the light
   travel time is four hours, the emission time is 2.5 hours before the table
   starts. Extend the table back beyond the earliest required emission time.
-- The wrapper also works for **TT** element interpolation. Do not pass TT
+- For **TT** elements, use the same origin for samples, queries and any
+  periapsis epoch (`periapsisJD`). Do not pass TT
   dates to a TDB table. `AstroInstant.jd('tdb')` is unsupported. Both
   interpolators already return km and km/s even for AU-D inputs.
 - For a Mars-centered sample, add Mars's heliocentric state at the same time

@@ -183,7 +183,7 @@
         "models.earth-epv00.earthEpv00",
         "models.earth-epv00.sunEpv00"
       ],
-      "example": "observer/observe-interpolated.mjs",
+      "example": "observer/observe-relative-tt.mjs",
       "title": {
         "en": "Observe the Sun using interpolated Sun and Earth states",
         "ja": "太陽と地球の補間結果から太陽の方位角・高度を求める"
@@ -193,7 +193,10 @@
         "ja": "TTで統一し、両方の標本を放射時刻まで確保。"
       },
       "versions": {
-        "3.1.1": null
+        "3.1.1": null,
+        "3.2.0": {
+          "example": "observer/observe-interpolated.mjs"
+        }
       },
       "also": [
         "positions"

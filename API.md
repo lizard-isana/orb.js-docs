@@ -120,7 +120,7 @@ Examples · 実行例　[instant](examples/3.2.1/time/astro-instant.mjs), [scale
 
 `frames.GRAPH_FRAMES` `frames.makeState` `frames.transform` `frames.transformationMatrix`
 
-Examples · 実行例　[observe-interpolated](examples/3.2.1/observer/observe-interpolated.mjs), [frames](examples/3.2.1/frames/transform.mjs), [star-direction](examples/3.2.1/frames/star-direction.mjs)
+Examples · 実行例　[observe-interpolated](examples/3.2.1/observer/observe-relative-tt.mjs), [frames](examples/3.2.1/frames/transform.mjs), [star-direction](examples/3.2.1/frames/star-direction.mjs)
 
 ## 地平座標変換 · Horizontal conversion · horizontal-state
 
@@ -200,7 +200,7 @@ Examples · 実行例　[epv00](examples/3.2.1/models/earth-epv00.mjs)
 
 `observer.createObserver` `observer.observer`
 
-Examples · 実行例　[observe](examples/3.2.1/observer/observe-sun.mjs), [observe-mars](examples/3.2.1/observer/observe-mars.mjs), [observe-interpolated](examples/3.2.1/observer/observe-interpolated.mjs)
+Examples · 実行例　[observe](examples/3.2.1/observer/observe-sun.mjs), [observe-mars](examples/3.2.1/observer/observe-mars.mjs), [observe-interpolated](examples/3.2.1/observer/observe-relative-tt.mjs)
 
 ## 地心状態の準備 · Geocentric state preparation · geocentric-apparent-state
 
@@ -280,7 +280,7 @@ Examples · 実行例　[vocabulary](examples/3.2.1/vocab/tokens.mjs)
 
 `interpolation.createStateInterpolator`
 
-Examples · 実行例　[state-samples](examples/3.2.1/orbits/state.mjs), [observe-interpolated](examples/3.2.1/observer/observe-interpolated.mjs), [mars-velocity](examples/3.2.1/orbits/mars-velocity.mjs)
+Examples · 実行例　[state-samples](examples/3.2.1/orbits/state.mjs), [observe-interpolated](examples/3.2.1/observer/observe-relative-tt.mjs), [mars-velocity](examples/3.2.1/orbits/mars-velocity.mjs)
 
 ## 接触軌道要素の補間 · Interpolate osculating elements · element-interpolation
 

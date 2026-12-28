@@ -2,6 +2,13 @@
 
 Updated: 2026-12-28
 
+## Sampled observations · 2026-12-28
+
+The 3.2.1 example now uses two-part TT dates to compute days from J2000
+inside the state interpolator. The 3.2.0 example stays archived. Both
+guides cover precision, gap boundaries and emission coverage. Local
+npm run check and check:public-release passed. The workaround applies to the published 3.2.1 runtime.
+
 ## Observer migration · 2026-12-28
 
 Both observer guides explain the altitude-to-height key change and the
