@@ -110,8 +110,8 @@
         "ja": "惑星の光行時間と年周光行差を補正する"
       },
       "note": {
-        "en": "3.2 preview. Select Earth and planet tables independently.",
-        "ja": "3.2プレビュー。地球と惑星の係数表を個別に指定"
+        "en": "Select Earth and planet tables independently.",
+        "ja": "地球と惑星の係数表を個別に指定"
       },
       "versions": {
         "3.1.1": null

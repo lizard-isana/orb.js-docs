@@ -43,6 +43,14 @@ The logged `sun`, `moon`, and `mars` objects each contain `ra`, `dec`, and
 `distance`. Do not combine the distances until their different units have
 been converted.
 
+## Choosing a solar model
+
+- Use `new Orb.Sun().radec(date)` for geocentric RA in hours, declination in degrees and distance in au.
+- Use `sunEpv00.state(instant)` for geocentric position in km and velocity in km/s. EPV00 covers 1900–2100.
+- Use `site.observe(sunEpv00, instant)` for local azimuth and elevation in radians. The default direction is geometric. Set `lightTime` and `aberration` to `true` to include light time and annual aberration. Refraction is a separate option.
+
+[EPV00 states](../earth-sun-epv00/) · [Site observations](../observers/) · [Accuracy and sample dates](../../concepts/accuracy-provenance/)
+
 ## Choose the coordinate result
 
 | Method | Center and coordinate system | Units | Typical use |
@@ -56,10 +64,6 @@ been converted.
 is the origin. “Of date” means the coordinate axes follow the equinox for the
 requested date, whereas J2000 uses the fixed standard epoch. These results
 must not be combined as vectors until center, axes, epoch, and units agree.
-
-For module-API Earth and Sun position/velocity vectors with explicit frame,
-center, units, and provenance, see
-[Earth and Sun ephemeris states](../earth-sun-epv00/).
 
 `Orb.Luna` and `Orb.Moon` are aliases. `parallax()` is degrees and `phase()` is
 days since the computed new moon at or before the input.

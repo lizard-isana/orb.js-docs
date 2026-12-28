@@ -38,6 +38,14 @@ import TaskExample from '../../../../components/TaskExample.astro';
 出力される`sun`、`moon`、`mars`には、それぞれ`ra`、`dec`、`distance`が
 含まれます。距離の単位が異なるため、変換せずに互いを比較・合成しないでください。
 
+## 太陽の計算方法を選ぶ
+
+- 地球中心から見た赤経（時）・赤緯（度）・距離（au）には `new Orb.Sun().radec(date)` を使います。
+- 地心の位置（km）・速度（km/s）には `sunEpv00.state(instant)` を使います。EPV00の適用期間は1900〜2100年です。
+- 観測地点での方位角・仰角（ラジアン）には `site.observe(sunEpv00, instant)` を使います。既定は幾何学的な方向です。光行時間と年周光行差は `lightTime` と `aberration` をそれぞれ `true` にして有効にします。大気差は別に指定します。
+
+[EPV00の使い方](../earth-sun-epv00/) · [観測地点での計算](../observers/) · [精度と検証期間](../../concepts/accuracy-provenance/)
+
 ## 必要な座標を選ぶ
 
 | メソッド | 中心と座標系 | 単位 | 主な用途 |
@@ -50,9 +58,6 @@ import TaskExample from '../../../../components/TaskExample.astro';
 地心（geocentric）は地球中心、日心（heliocentric）は太陽中心を原点とすることを意味します。
 「当日」は指定日の分点に軸が従うこと、J2000は標準元期に固定した軸を使うことを表します。ベクトルとして
 組み合わせる前に、中心、軸、元期、単位をそろえる必要があります。
-
-座標系、中心、単位、provenanceを明示した地球・太陽の位置・速度ベクトルは、モジュールAPIの
-[地球・太陽の天体暦状態](../earth-sun-epv00/)を参照してください。
 
 `Orb.Luna`と`Orb.Moon`は別名です。`parallax()`は度、`phase()`は指定時刻以前の
 計算上の新月からの日数を返します。

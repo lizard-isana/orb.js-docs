@@ -1,6 +1,15 @@
 # Status
 
-Updated: 2026-12-27
+Updated: 2026-12-28
+
+## 3.2 manual maintenance · 2026-12-28
+
+Removed the planet task preview labels and added solar model selection and
+sampled direction errors in both languages. Replayed all 12 rows against
+the pinned 3.2.0 installation with the accuracy test from orb.js 30f7734.
+Only sampled maxima are reported. No continuous accuracy bound was established.
+Local npm run check and check:public-release passed. Chromium and WebKit
+rendered both accuracy pages. The site still targets 3.2.0. Deployment pending.
 
 ## Current milestone
 
