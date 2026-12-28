@@ -79,6 +79,16 @@
             "kepler.propagateKepler"
           ],
           "example": "kepler/propagate-two-body.mjs"
+        },
+        "3.2.1": {
+          "primary": [
+            "kepler.propagateTwoBody"
+          ],
+          "related": [
+            "kepler.GM",
+            "kepler.propagateKepler"
+          ],
+          "example": "kepler/propagate-two-body.mjs"
         }
       }
     },

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/provenance.schema.json",
+  "schemaVersion": 1,
+  "package": {
+    "name": "@lizard-isana/orb",
+    "version": "3.2.1",
+    "integrity": "sha512-FGMH955ltvd39I0ZlWz0kt2pB3mX2/D3RJoM3A0NuS4UtigPlLy+KwZdnyqndDf4tjMdT90slNli46RWgqaPVQ==",
+    "tarball": "https://registry.npmjs.org/@lizard-isana/orb/-/orb-3.2.1.tgz",
+    "sha256": "802eb32d5430275c03ee5e8bf9be50e04c60a418ae752b589315d92fc106759d"
+  },
+  "source": {
+    "repository": "https://github.com/lizard-isana/orb.js.git",
+    "tag": "v3.2.1",
+    "commit": "708d41cbec79145679f48db32a98ada8115ffbf3"
+  },
+  "inventory": {
+    "generator": "tools/generate-api-inventory.mjs",
+    "input": "installed npm artifact",
+    "generatedOn": "2026-12-28"
+  }
+}

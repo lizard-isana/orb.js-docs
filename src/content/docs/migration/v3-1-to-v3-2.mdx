@@ -10,9 +10,11 @@ sourceSections:
   - usage.migration-32
 ---
 
-Install `@lizard-isana/orb@3.2.0` and compare saved results using the same
+Install `@lizard-isana/orb@3.2.1` and compare saved results using the same
 dates, frames, units and correction settings. If upgrading from 3.1.3,
 start with the 3.2 changes.
+
+In 3.2.1, editing the original options after constructing a planet leaves its corrections and table selections unchanged. Create a new instance to use different settings.
 
 - 3.1.2 corrected a nutation sign and lunar calculations. Compare stored
   apparent positions and lunar phases together with their package version.
@@ -30,4 +32,4 @@ start with the 3.2 changes.
   and `vsop87a` independently. Both default to `'short'`.
 - When moving from an earlier 3.1 release, also check explicit distance
   units in observations, orbital decay errors in SGP4 and the treatment of
-  endpoints in maximum searches. See the [3.1.3 notes](https://github.com/lizard-isana/orb.js/tree/v3.2.0#numerical-changes-in-313).
+  endpoints in maximum searches. See the [3.1.3 notes](https://github.com/lizard-isana/orb.js/tree/v3.2.1#numerical-changes-in-313).

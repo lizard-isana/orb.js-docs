@@ -12,7 +12,7 @@ const pairs = [
   ['api/schemas/package-exports.schema.json', `api/snapshots/${evidenceVersion}/package-exports.generated.json`],
   ['api/schemas/public-api.schema.json', `api/snapshots/${evidenceVersion}/public-api.json`],
   ['api/schemas/reference-contracts.schema.json', `api/reference/${evidenceVersion}/contracts.json`],
-  ['api/schemas/expected-api.schema.json', 'api/expected/3.2.0.json']
+  ['api/schemas/expected-api.schema.json', 'api/expected/3.2.1.json']
 ];
 
 for (const [schemaPath, dataPath] of pairs) {

@@ -18,7 +18,7 @@ import offlineBuild from '../../../../../tools/offline/build.mjs?raw';
 classic script用の完全版は`dist/orb.js`で、統合APIを`window.Orb`として公開します。
 
 ```html
-<script src="https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb.js"></script>
+<script src="https://unpkg.com/@lizard-isana/orb@3.2.1/dist/orb.js"></script>
 <script>
   const moon = new Orb.Luna().radec(new Date());
 </script>
@@ -33,14 +33,14 @@ classic script用の完全版は`dist/orb.js`で、統合APIを`window.Orb`と�
 
 ```html
 <div id="orb-status"></div>
-<script src="https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb-compat.min.js"></script>
+<script src="https://unpkg.com/@lizard-isana/orb@3.2.1/dist/orb-compat.min.js"></script>
 <script>
   var report = OrbCompatibility.checkCompatibility();
   if (!report.supported) {
     document.getElementById('orb-status').textContent = report.message;
   } else {
     var script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lizard-isana/orb@3.2.0/dist/orb.js';
+    script.src = 'https://unpkg.com/@lizard-isana/orb@3.2.1/dist/orb.js';
     document.head.appendChild(script);
   }
 </script>
@@ -56,7 +56,7 @@ Chrome／Edge 92+、Firefox 90+、Safari／iOS Safari 15.4+、Chrome for Android
 2.5、旧ブラウザは非対応で、組み込み WebView は別途保証しません。
 
 モジュールsubpathにはpackage-aware bundlerを使います。bare importにはimport map
-などが必要で、3.2.0 は CDN URL からの ESM サブパス直接読み込みを対応経路にしていません。
+などが必要で、3.2.1 は CDN URL からの ESM サブパス直接読み込みを対応経路にしていません。
 
 ## 観測結果を単一HTMLにまとめてオフラインで開く
 
@@ -67,7 +67,7 @@ Node.js 22.12 以降を使い、新しい作業ディレクトリに
 
 ```sh
 npm init -y
-npm install --save-exact @lizard-isana/orb@3.2.0
+npm install --save-exact @lizard-isana/orb@3.2.1
 npm install --save-dev --save-exact esbuild@0.28.2
 ```
 

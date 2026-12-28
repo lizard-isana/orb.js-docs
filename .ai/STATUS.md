@@ -9,11 +9,19 @@ sampled direction errors in both languages. Replayed all 12 rows against
 the pinned 3.2.0 installation with the accuracy test from orb.js 30f7734.
 Only sampled maxima are reported. No continuous accuracy bound was established.
 Local npm run check and check:public-release passed. Chromium and WebKit
-rendered both accuracy pages. The site still targets 3.2.0. Deployment pending.
+rendered both accuracy pages.
+
+## 3.2.1 patch · 2026-12-28
+
+Pinned the manual to the verified v3.2.1 archive from 708d41c. Preserved
+3.2.0 examples and snapshots. Documented how to change planet options
+after construction. The clean offline install, archive integrity, all 29
+active examples, bilingual build and public release checks passed.
+See [the artifact record](../api/snapshots/3.2.1/provenance.json).
 
 ## Current milestone
 
-D5d coordinated publication of the 3.2.0 manual. See the
+Maintenance of the bilingual 3.2 manual. See the
 [release checklist](plans/2026-09-27-d5-3.2-manual-release.md#local-release-checklist).
 
 ## Established

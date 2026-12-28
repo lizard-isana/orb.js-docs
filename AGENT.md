@@ -13,8 +13,8 @@ Distinguish examples verified for the evidence version from preview-only names.
 
 ## Current target
 
-- Manual target: 3.2.0 stable, validated for coordinated release (`api/targets/manual.json`)
-- Executable evidence: `@lizard-isana/orb@3.2.0` (`api/targets/evidence.json`)
+- Manual target: 3.2.1 stable, validated for coordinated release (`api/targets/manual.json`)
+- Executable evidence: `@lizard-isana/orb@3.2.1` (`api/targets/evidence.json`)
 - Site stack: Astro and Starlight on Node 22.19 or later
 - Default locale: English at `/`
 - Japanese locale: `/ja/`, using the same page slugs
@@ -36,7 +36,7 @@ Distinguish examples verified for the evidence version from preview-only names.
   version-pinned examples, API snapshots, and the documentation build.
 - Do not generate reference prose from orb.js source comments.
 - Treat `@orbContract traceable` as release-unassigned experimental work, not
-  a 3.2.0 input.
+  a 3.2.1 input.
 
 ## Working rules
 
