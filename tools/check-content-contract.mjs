@@ -8,7 +8,7 @@ const inventory = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version
 const contract = JSON.parse(await fs.readFile(`api/snapshots/${evidence.version}/public-api.json`, 'utf8'));
 const referenceContracts = JSON.parse(await fs.readFile(`api/reference/${evidence.version}/contracts.json`, 'utf8'));
 const sourceManifest = JSON.parse(await fs.readFile(`sources/${evidence.version}/manifest.json`, 'utf8'));
-const expected32 = JSON.parse(await fs.readFile('api/expected/3.2.1.json', 'utf8'));
+const expected32 = JSON.parse(await fs.readFile('api/expected/3.2.2.json', 'utf8'));
 const entries = await contentEntries();
 
 const validApiIds = new Set();

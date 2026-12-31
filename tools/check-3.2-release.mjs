@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { contentEntries } from './content-files.mjs';
 
-const VERSION = '3.2.1';
+const VERSION = '3.2.2';
 const localRequire = createRequire(import.meta.url);
 const installed = localRequire('@lizard-isana/orb/package.json');
 const manual = JSON.parse(await fs.readFile('api/targets/manual.json', 'utf8'));

@@ -53,8 +53,7 @@ as an `AstroInstant`.
 
 **Migration note.** The module API ignores the integrated API's `altitude`
 field. If you omit `height`, the site height defaults to 0 km. If you supply
-both fields, `height` takes precedence. Version 3.2.1 gives no warning in
-either case.
+both fields, `height` takes precedence. Starting in 3.2.2, the module warns once per case when you pass `altitude`.
 
 This example explicitly enables light time, annual aberration,
 and refraction, then requests provenance metadata.

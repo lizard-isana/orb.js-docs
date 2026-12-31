@@ -12,33 +12,33 @@ imports. If you know a symbol, search the [API index](API.md) for its
 module, contract group and related examples.
 [目的・入力](TASKS.md)と[API名](API.md)から実行例と仕様を探せます。
 
-The [manual](api/targets/manual.json), [examples](examples/3.2.1/) and
-[API contracts](api/reference/3.2.1/contracts.json) target `@lizard-isana/orb@3.2.1`.
-Check the [verified artifact](api/snapshots/3.2.1/provenance.json) and
+The [manual](api/targets/manual.json), [examples](examples/3.2.2/) and
+[API contracts](api/reference/3.2.2/contracts.json) target `@lizard-isana/orb@3.2.2`.
+Check the [verified artifact](api/snapshots/3.2.2/provenance.json) and
 [changes since 3.1](src/content/docs/migration/v3-1-to-v3-2.mdx) before
 comparing saved results. The [3.1.1 examples](examples/3.1.1/) are archived.
 
-For a Cartesian state, use [two-body propagation](examples/3.2.1/kepler/propagate-two-body.mjs).
+For a Cartesian state, use [two-body propagation](examples/3.2.2/kepler/propagate-two-body.mjs).
 `propagateKepler` remains an alias of `propagateTwoBody`.
 For a planetary moon, see the examples for
-[interpolating states](examples/3.2.1/orbits/state.mjs),
-[interpolating elements](examples/3.2.1/orbits/elements.mjs) and
-[fitting and replaying mean elements](examples/3.2.1/orbits/mean.mjs).
-The [planet example](examples/3.2.1/vsop87a/apparent-mars.mjs) selects
+[interpolating states](examples/3.2.2/orbits/state.mjs),
+[interpolating elements](examples/3.2.2/orbits/elements.mjs) and
+[fitting and replaying mean elements](examples/3.2.2/orbits/mean.mjs).
+The [planet example](examples/3.2.2/vsop87a/apparent-mars.mjs) selects
 Earth and planet tables and enables both observational corrections.
 
 3.1.3 では Kepler の時刻処理などに変更があります。惑星の衛星の接触軌道要素から
-[平均軌道要素を推定する例](examples/3.2.1/orbits/mean.mjs) と
-[惑星の観測方向を補正する例](examples/3.2.1/vsop87a/apparent-mars.mjs)
-は 3.2.1 で検証しました。人工衛星の TLE には SGP4 を使います。
+[平均軌道要素を推定する例](examples/3.2.2/orbits/mean.mjs) と
+[惑星の観測方向を補正する例](examples/3.2.2/vsop87a/apparent-mars.mjs)
+は 3.2.2 で検証しました。人工衛星の TLE には SGP4 を使います。
 
 ## From data to a local sky · 3.2の星空表示
 
-- [Observe Mars / 火星の方位角・高度](examples/3.2.1/observer/observe-mars.mjs) ·
+- [Observe Mars / 火星の方位角・高度](examples/3.2.2/observer/observe-mars.mjs) ·
   [correction settings](src/content/docs/guides/observers.mdx) ·
   [地球モデルと補正の選択](src/content/docs/ja/guides/observers.mdx)
-- [Observe an interpolated body / 補間した天体を観測](examples/3.2.1/observer/observe-interpolated.mjs)
-- [Rotate star directions / 恒星の地平座標](examples/3.2.1/frames/star-direction.mjs)
+- [Observe an interpolated body / 補間した天体を観測](examples/3.2.2/observer/observe-interpolated.mjs)
+- [Rotate star directions / 恒星の地平座標](examples/3.2.2/frames/star-direction.mjs)
 - [Build a single offline HTML file](src/content/docs/start-here/browser.mdx) ·
   [オフライン用の単一HTMLを作る](src/content/docs/ja/start-here/browser.mdx) ·
   [build.mjs](tools/offline/build.mjs)

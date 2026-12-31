@@ -1,6 +1,14 @@
 # Status
 
-Updated: 2026-12-28
+Updated: 2027-01-01
+
+## 3.2.2 release checks · 2027-01-01
+
+Verified the archive from eef2067 against both recorded hashes. The only
+stdout change across 29 examples was the recorded package version.
+Updated the observer warning and polar precession guidance in both languages.
+The full manual check and public release gate passed against the candidate.
+Keep the previous examples and evidence available for 3.2.1 readers.
 
 ## Sampled observations · 2026-12-28
 

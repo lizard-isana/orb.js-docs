@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "package": "@lizard-isana/orb",
   "manualVersion": "3.2",
-  "releaseVersion": "3.2.1",
+  "releaseVersion": "3.2.2",
   "status": "stable",
   "publishable": true,
   "evidence": "./evidence.json"

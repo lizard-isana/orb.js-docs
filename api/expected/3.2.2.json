@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "package": "@lizard-isana/orb",
+  "version": "3.2.2",
+  "apiEntries": [
+    {
+      "id": "kepler.propagateTwoBody",
+      "subpath": "./kepler",
+      "export": "propagateTwoBody",
+      "kind": "function",
+      "status": "verified",
+      "canonical": true,
+      "compatibilityAlias": "propagateKepler",
+      "sameFunctionObject": true
+    },
+    {
+      "id": "interpolation.createStateInterpolator",
+      "subpath": "./interpolation",
+      "export": "createStateInterpolator",
+      "kind": "function",
+      "status": "verified",
+      "canonical": true
+    },
+    {
+      "id": "interpolation.createElementInterpolator",
+      "subpath": "./interpolation",
+      "export": "createElementInterpolator",
+      "kind": "function",
+      "status": "verified",
+      "canonical": true
+    },
+    {
+      "id": "mean-elements.fit.fitMeanElements",
+      "subpath": "./mean-elements/fit",
+      "export": "fitMeanElements",
+      "kind": "function",
+      "status": "verified",
+      "canonical": true
+    },
+    {
+      "id": "mean-elements.propagateMeanElements",
+      "subpath": "./mean-elements",
+      "export": "propagateMeanElements",
+      "kind": "function",
+      "status": "verified",
+      "canonical": true
+    },
+    {
+      "id": "mean-elements.positionOnEllipse",
+      "subpath": "./mean-elements",
+      "export": "positionOnEllipse",
+      "kind": "function",
+      "status": "verified",
+      "canonical": true
+    }
+  ]
+}
